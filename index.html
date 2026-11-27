@@ -1,6 +1,9 @@
-<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#182419"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><title>Turtle Club Bedrock Companion</title><style>
+<!doctype html><html><head><meta charset="utf-8"><meta name="turtle-club-release" content="1.3.1-1"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#182419"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><title>Turtle Club Bedrock Companion</title><style>
 :root{--bg:#101510;--panel:#182019;--card:#202a21;--line:#354438;--text:#f2f5ee;--muted:#aebbaa;--accent:#79b36a;--gold:#d6b55f;--danger:#d78373}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px system-ui}header{padding:18px 16px 12px;border-bottom:1px solid var(--line);background:var(--panel);position:sticky;top:0;z-index:5}h1{font-size:20px;margin:0}.sub{color:var(--muted);font-size:13px}main{max-width:900px;margin:auto;padding:14px 14px 80px}.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:14px}button,.btn{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:11px;cursor:pointer}.tabs button.active,.filters button.active,.primary{background:var(--accent);color:#0c140c;font-weight:800}.panel{display:none}.panel.active{display:block}.filters,.row{display:flex;gap:7px;overflow:auto;margin-bottom:12px;flex-wrap:wrap}.filters button{white-space:nowrap;padding:8px 12px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:9px}.item{text-align:left;min-height:68px}.detail,.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:12px}.pills{display:flex;flex-wrap:wrap;gap:6px}.pill{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 9px;font-size:13px}.best{border-color:var(--gold)}h2{font-size:19px;margin:0 0 10px}h3{font-size:15px;margin:16px 0 8px;color:var(--gold)}.trade,.gearcheck,.listrow{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.trade input,.gearcheck input,.check input{width:22px;height:22px;accent-color:var(--accent)}.owned{color:var(--accent)}.progress{height:10px;background:#0b0f0b;border-radius:9px;overflow:hidden}.bar{height:100%;background:var(--accent)}.kpi{font-size:28px;font-weight:800;color:var(--gold)}.avail{font-size:12px;margin-left:auto}.yes{color:var(--accent)}.no{color:#d8a27b}.summarygrid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:12px}.summarybox{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px}.doneitem{border-color:var(--accent)!important}.pct{font-size:18px;font-weight:800;color:var(--gold)}a{color:#a9d99d}input,select,textarea{width:100%;background:#0f1510;color:var(--text);border:1px solid var(--line);border-radius:9px;padding:10px;font:inherit}textarea{min-height:90px;resize:vertical}label.field{display:block;margin:10px 0}.field span{display:block;color:var(--muted);font-size:13px;margin-bottom:4px}.twocol{display:grid;grid-template-columns:1fr 1fr;gap:9px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.danger{border-color:var(--danger);color:#ffd8d1}.badge{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:3px 7px;font-size:12px;margin:2px}.project{border-left:4px solid var(--accent)}.task{border-left:4px solid var(--gold)}.mutedbox{background:#111812;border:1px dashed var(--line);padding:12px;border-radius:10px;color:var(--muted)}.right{margin-left:auto}.hidden{display:none!important}.modal{position:fixed;inset:0;background:#000a;z-index:20;display:flex;align-items:flex-end;justify-content:center}.sheet{background:var(--panel);width:min(900px,100%);max-height:92vh;overflow:auto;border-radius:18px 18px 0 0;padding:16px}.sheet h2{position:sticky;top:-16px;background:var(--panel);padding:8px 0;z-index:2}.check{display:flex;align-items:center;gap:8px;margin:7px 0}.tiny{font-size:12px}.stat4{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}.stat4 .summarybox{text-align:center}.stat4 .kpi{font-size:22px}.notice{border:1px solid var(--gold);padding:10px;border-radius:10px;margin-top:10px}.phasehead{font-weight:800;color:var(--gold)}@media(max-width:560px){.tabs{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:repeat(2,1fr)}.twocol{grid-template-columns:1fr}.stat4{grid-template-columns:repeat(2,1fr)}} .topnav{display:flex;align-items:center;gap:9px;margin-bottom:6px}.topnav button{padding:7px 10px}.hero{text-align:center;padding:28px 8px 20px;background:radial-gradient(ellipse at center,#365338 0%,#101510 75%);border-radius:18px}.hero img{width:110px;height:110px;border-radius:26px;box-shadow:0 5px 30px #0008}.hero h1{font-size:30px;letter-spacing:3px;margin:12px 0 2px}.hero p{letter-spacing:3px;color:var(--gold);margin:0}.hero small{color:var(--muted)}.homegrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}.homegrid button{text-align:left;min-height:125px;font-size:28px;background:linear-gradient(140deg,#243d29,#172319);border-color:#4d6b4c}.homegrid b,.homegrid small{display:block;font-size:18px;margin-top:9px}.homegrid small{font-size:12px;color:var(--muted);font-weight:400}.toolcard{margin-top:10px}.toolcard button{margin:5px} @media(max-width:370px){.homegrid{grid-template-columns:1fr}} </style></head><body>
-<header><div class="topnav"><button id="backBtn" onclick="goBack()" class="hidden">← Back</button><button onclick="navigate('home')">⌂ Home</button><b>Turtle Club</b><button class="right" onclick="openSettings()" aria-label="Settings">⚙</button></div><div class="sub">Bedrock Companion • v1.3.0</div></header><main><div id="storageStatus" class="notice hidden" role="status"></div>
+<header><div class="topnav"><button id="backBtn" onclick="goBack()" class="hidden">← Back</button><button onclick="navigate('home')">⌂ Home</button><b>Turtle Club</b><button class="right" onclick="openSettings()" aria-label="Settings">⚙</button></div><div class="sub">Bedrock Companion • v1.3.0</div></header><aside id="pwaUpdate" class="notice hidden" aria-label="App update">
+  <p id="pwaUpdateMessage" role="status"></p>
+  <div class="actions"><button id="pwaUpdateLater">Later</button><button id="pwaUpdateNow" class="primary">Update now</button></div>
+</aside><main><div id="pwaOfflineStatus" class="notice hidden" role="status"></div><div id="storageStatus" class="notice hidden" role="status"></div>
 <section id="home" class="panel active"><div class="hero"><img src="icon-192.png" alt="Turtle shell"><h1>TURTLE CLUB</h1><p>BEDROCK COMPANION</p><small>Plan • Track • Build • Explore</small></div><div class="homegrid"><button onclick="navigate('world')">🌎 <b>My World</b><small>Worlds • Projects • Tasks</small></button><button onclick="navigate('libs')">📚 <b>Library</b><small>Librarians • Books</small></button><button onclick="navigate('gear')">⚔️ <b>God Gear</b><small>Equipment • Progress</small></button><button onclick="navigate('tools')">🧭 <b>World Tools</b><small>Finders • Utilities</small></button></div></section>
 <section id="gear" class="panel active"><div class="card"><h2>God Gear Progress</h2><div class="kpi"><span id="gearPct">0</span>%</div><div class="progress"><div class="bar" id="gearBar"></div></div><div class="summarygrid" id="gearSummary"></div><p class="sub">Check an enchantment after it is actually applied. Librarian ownership is shown separately.</p></div><div class="filters" id="filters"></div><div class="grid" id="items"></div><div class="detail" id="detail"></div></section>
 <section id="libs" class="panel"><div class="card"><h2>Library • 16 Librarians</h2><div class="kpi"><span id="count">0</span>/16</div><div class="progress"><div class="bar" id="bar"></div></div><p class="sub">Tap trades as you lock them. Saved only on this device.</p></div><div class="card" id="trades"></div></section>
@@ -377,8 +380,10 @@ function openSettings(){
     <h3>Recovery</h3><p class="sub">Restore worlds, Library and God Gear together. ${esc(recoveryMessage)}</p>
     <div class="actions"><button id="restorePrevious" ${snapshot?'':'disabled'}>Restore previous state</button>
     ${storageProblem&&savedRaw!==null?'<button id="downloadUnreadable">Download unreadable saved data</button>':''}</div>
+    <button id="showPwaUpdate" ${waitingUpdate?'':'hidden'}>Show app update</button>
     <h3>Preferences</h3><p class="sub">Family synchronization is not enabled. Each device has its own data.</p>
     <button onclick="navigate('updates');closeModal()">Bedrock update notes</button><button onclick="closeModal()">Close</button>`);
+  $('#showPwaUpdate').addEventListener('click',()=>{closeModal();renderUpdate(true)});
   if(snapshot)$('#restorePrevious').addEventListener('click',()=>restorePrevious(snapshot));
   $('#downloadUnreadable')?.addEventListener('click',()=>downloadData(savedRaw,'turtle-club-unreadable-state.json'));
 }
@@ -645,6 +650,151 @@ function goBack(){if($('#modalRoot').children.length){closeModal();return}naviga
 window.addEventListener('popstate',()=>goBack());
 function copyText(value){navigator.clipboard?.writeText(String(value)).then(()=>alert('Copied')).catch(()=>prompt('Copy:',String(value)))}
 const FINDERS=[['Diamond Finder','https://harrisonbored.com/diamond-finder/'],['Netherite Finder','https://harrisonbored.com/netherite-finder/'],['Nether Seed Map','https://harrisonbored.com/netherseedmap/'],['Nether Fortress Finder','https://harrisonbored.com/netherfortress-finder/'],['Slime Chunk Finder','https://www.harrisonbored.com/slime-chunk-finder/']];
-function renderTools(){let root=$('#toolsRoot');if(!root)return;let p=db.profile;root.innerHTML=`<div class="card"><h2>World Tools</h2><p><b>${esc(p.worldName||'Unnamed World')}</b> • ${esc(p.edition||'Bedrock')}</p><p class="sub">External tools may collect information you enter. Seed and coordinates are not automatically transmitted by this app.</p><div class="actions"><button onclick="copyText(db.profile.seed)">Copy Seed</button><button onclick="copyText($('#toolCoords').value)">Copy Coordinates</button></div><label class="field"><span>Location</span><select id="toolLocation" onchange="$('#toolCoords').value=this.value"><option value="">Custom coordinates</option>${(p.locations||[]).map(l=>`<option value="${esc(l.coords)}">${esc(l.name)}</option>`).join('')}${db.tasks.filter(t=>t.coords&&!t.archived).map(t=>`<option value="${esc(t.coords)}">Task: ${esc(t.title)}</option>`).join('')}${db.projects.filter(t=>t.coords&&!t.archived).map(t=>`<option value="${esc(t.coords)}">Project: ${esc(t.name)}</option>`).join('')}</select></label><label class="field"><span>Coordinates</span><input id="toolCoords" placeholder="X, Y, Z"></label></div>${FINDERS.map(([name,url])=>`<div class="card toolcard"><h2>${name}</h2><p class="sub">Copy your seed/coordinates above, then open the external finder.</p><a class="btn" target="_blank" rel="noopener noreferrer" href="${url}">Open ${name} ↗</a></div>`).join('')}`}
-loadState();showStorageStatus();rf();ri();rt();renderWorld();renderTools();navigate('home',false);if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js');
+function renderTools(){let root=$('#toolsRoot');if(!root)return;let p=db.profile;root.innerHTML=`<div class="card"><h2>World Tools</h2><p><b>${esc(p.worldName||'Unnamed World')}</b> • ${esc(p.edition||'Bedrock')}</p><p class="sub">External tools may collect information you enter. Seed and coordinates are not automatically transmitted by this app. External finders need an internet connection.</p><div class="actions"><button onclick="copyText(db.profile.seed)">Copy Seed</button><button onclick="copyText($('#toolCoords').value)">Copy Coordinates</button></div><label class="field"><span>Location</span><select id="toolLocation" onchange="$('#toolCoords').value=this.value"><option value="">Custom coordinates</option>${(p.locations||[]).map(l=>`<option value="${esc(l.coords)}">${esc(l.name)}</option>`).join('')}${db.tasks.filter(t=>t.coords&&!t.archived).map(t=>`<option value="${esc(t.coords)}">Task: ${esc(t.title)}</option>`).join('')}${db.projects.filter(t=>t.coords&&!t.archived).map(t=>`<option value="${esc(t.coords)}">Project: ${esc(t.name)}</option>`).join('')}</select></label><label class="field"><span>Coordinates</span><input id="toolCoords" placeholder="X, Y, Z"></label></div>${FINDERS.map(([name,url])=>`<div class="card toolcard"><h2>${name}</h2><p class="sub">Copy your seed/coordinates above, then open the external finder.</p><a class="btn" target="_blank" rel="noopener noreferrer" href="${url}">Open ${name} ↗</a></div>`).join('')}`}
+const TEST_APP_PATH='/turtle-club-bedrock-test/';
+let testRegistration, waitingUpdate, deferredRelease, activatingUpdate, activationTimer;
+
+function workerRequest(worker,message){
+  return new Promise((resolve,reject)=>{
+    const channel=new MessageChannel();
+    const finish=(callback,value)=>{
+      clearTimeout(timeout);
+      channel.port1.close();
+      callback(value);
+    };
+    const timeout=setTimeout(()=>finish(reject,Error('No response from the update.')),5000);
+    channel.port1.onmessage=event=>finish(resolve,event.data);
+    try{worker.postMessage(message,[channel.port2])}
+    catch(error){finish(reject,error)}
+  });
+}
+
+function renderUpdate(show=false,message='An app update is ready.'){
+  $('#pwaUpdate').classList.toggle('hidden',!waitingUpdate||!show);
+  $('#pwaUpdateMessage').textContent=message;
+  $('#pwaUpdateNow').disabled=!!activatingUpdate;
+  $('#pwaUpdateLater').disabled=!!activatingUpdate;
+  const settingsButton=$('#showPwaUpdate');
+  if(settingsButton)settingsButton.hidden=!waitingUpdate;
+}
+
+async function detectWaitingUpdate(registration){
+  const worker=registration.waiting;
+  if(!worker||!registration.active||worker===waitingUpdate?.worker||activatingUpdate)return;
+  try{
+    const release=await workerRequest(worker,'release');
+    if(registration.waiting!==worker||worker===waitingUpdate?.worker||activatingUpdate)return;
+    waitingUpdate={worker,release};
+    renderUpdate(release!==deferredRelease);
+  }catch{
+    // Older workers may not support the update handshake.
+  }
+}
+
+function deferUpdate(){
+  if(!waitingUpdate||activatingUpdate)return;
+  deferredRelease=waitingUpdate.release;
+  try{sessionStorage.setItem('tc:bedrock-test:deferred-release',deferredRelease)}catch{}
+  renderUpdate();
+}
+
+function updateBlocked(){
+  return saving||!!$('#modalRoot form')||!!$('#toolCoords')?.value.trim();
+}
+
+function setUpdateLock(locked){
+  for(const selector of ['header','main','#modalRoot'])$(selector).inert=locked;
+}
+
+function stopActivation(message){
+  clearTimeout(activationTimer);
+  activatingUpdate=null;
+  setUpdateLock(false);
+  renderUpdate(true,message);
+}
+
+async function applyUpdate(){
+  if(!waitingUpdate||activatingUpdate)return;
+  if(updateBlocked()){
+    renderUpdate(true,'Finish saving or close the editor and copy or clear any coordinates before updating.');
+    return;
+  }
+  const target=waitingUpdate.worker;
+  const serviceWorker=navigator.serviceWorker;
+  if(serviceWorker.controller===target){
+    location.reload();
+    return;
+  }
+  if(testRegistration.waiting!==target){
+    waitingUpdate=null;
+    renderUpdate();
+    detectWaitingUpdate(testRegistration);
+    return;
+  }
+  activatingUpdate=target;
+  setUpdateLock(true);
+  renderUpdate(true,'Applying update…');
+  try{
+    const result=await workerRequest(target,'activate-release');
+    if(activatingUpdate!==target)return;
+    if(result==='other-windows'){
+      stopActivation('Close other Turtle Club test windows, then choose Update now again.');
+    }else if(result!=='accepted'){
+      stopActivation('The update could not be applied. Try again when ready.');
+    }else{
+      activationTimer=setTimeout(()=>stopActivation('The update is taking longer than expected. Try again when ready.'),10000);
+    }
+  }catch{
+    if(activatingUpdate===target)stopActivation('The update could not be applied. Try again when ready.');
+  }
+}
+
+function showOfflineUnavailable(){
+  $('#pwaOfflineStatus').textContent='Offline setup was unavailable. Reopen Turtle Club while online to try again.';
+  $('#pwaOfflineStatus').classList.remove('hidden');
+}
+
+async function setupTestWorker(){
+  if(!('serviceWorker'in navigator)||
+    ![TEST_APP_PATH,TEST_APP_PATH+'index.html'].includes(location.pathname))return;
+  try{deferredRelease=sessionStorage.getItem('tc:bedrock-test:deferred-release')}catch{}
+  const serviceWorker=navigator.serviceWorker;
+  serviceWorker.addEventListener('controllerchange',()=>{
+    if(serviceWorker.controller?.scriptURL===location.origin+TEST_APP_PATH+'sw.js'){
+      $('#pwaOfflineStatus').classList.add('hidden');
+    }
+    if(activatingUpdate&&serviceWorker.controller===activatingUpdate){
+      clearTimeout(activationTimer);
+      location.reload();
+      return;
+    }
+    // Other windows and first-time installs never trigger a reload.
+    if(!activatingUpdate&&waitingUpdate&&serviceWorker.controller===waitingUpdate.worker){
+      renderUpdate(waitingUpdate.release!==deferredRelease,'The update is ready. Reload when you are finished editing.');
+    }
+  });
+  try{
+    const registration=await serviceWorker.register(TEST_APP_PATH+'sw.js',{
+      scope:TEST_APP_PATH,updateViaCache:'none'
+    });
+    testRegistration=registration;
+    const watchInstall=()=>{
+      const installing=registration.installing;
+      installing?.addEventListener('statechange',()=>{
+        if(installing.state==='installed')detectWaitingUpdate(registration);
+        if(installing.state==='redundant'&&!registration.active)showOfflineUnavailable();
+      });
+      detectWaitingUpdate(registration);
+    };
+    registration.addEventListener('updatefound',watchInstall);
+    watchInstall();
+    window.addEventListener('focus',()=>registration.update().catch(()=>{}));
+  }catch{
+    showOfflineUnavailable();
+  }
+}
+$('#pwaUpdateLater').addEventListener('click',deferUpdate);
+$('#pwaUpdateNow').addEventListener('click',applyUpdate);
+loadState();showStorageStatus();rf();ri();rt();renderWorld();renderTools();navigate('home',false);
+setupTestWorker();
 </script></body></html>

@@ -1,7 +1,9 @@
 {
   "name": "Turtle Club Bedrock Companion",
   "short_name": "Turtle Club",
+  "id": "/turtle-club-bedrock-test/",
   "start_url": "./",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#101510",
   "theme_color": "#182419",
