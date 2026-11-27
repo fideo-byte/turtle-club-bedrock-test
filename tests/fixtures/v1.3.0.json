@@ -1,0 +1,123 @@
+{
+  "app": "Turtle Club Bedrock Companion",
+  "exportedAt": "2026-01-02T03:04:05.000Z",
+  "librarians": [
+    "Mending"
+  ],
+  "gearProgress": {
+    "Helmet|Mending": true,
+    "Helmet|Protection IV": false
+  },
+  "exportVersion": 3,
+  "multiWorldDB": {
+    "schemaVersion": 3,
+    "activeWorldId": "fixture-world-alpha",
+    "createdAt": "2026-01-02T03:04:05.000Z",
+    "worlds": [
+      {
+        "id": "fixture-world-alpha",
+        "archived": false,
+        "data": {
+          "dataVersion": 2,
+          "profile": {
+            "worldName": "Fixture Alpha",
+            "edition": "Bedrock",
+            "version": "26.52",
+            "seed": "-9223372036854775808",
+            "locations": [
+              {
+                "id": "fixture-location",
+                "name": "Fixture camp",
+                "dimension": "Overworld",
+                "coords": "-12345678901234567890, 64, 22",
+                "notes": "Synthetic"
+              }
+            ]
+          },
+          "projects": [
+            {
+              "id": "fixture-project",
+              "name": "Fixture build",
+              "description": "Test only",
+              "status": "Planned",
+              "priority": "Normal",
+              "dimension": "Overworld",
+              "coords": "12, 64, 21",
+              "notes": "",
+              "archived": false,
+              "createdAt": "2026-01-02T03:04:05.000Z",
+              "updatedAt": "2026-01-02T03:04:05.000Z",
+              "completedAt": null
+            }
+          ],
+          "phases": [
+            {
+              "id": "fixture-phase",
+              "projectId": "fixture-project",
+              "name": "Fixture phase",
+              "notes": "",
+              "archived": true
+            }
+          ],
+          "tasks": [
+            {
+              "id": "fixture-task",
+              "title": "Fixture task",
+              "projectId": "fixture-project",
+              "phaseId": "fixture-phase",
+              "dependencyIds": [
+                "fixture-archived-task"
+              ],
+              "checklist": [
+                {
+                  "id": "fixture-check",
+                  "text": "Synthetic step",
+                  "done": true
+                }
+              ],
+              "status": "In Progress",
+              "priority": "High",
+              "dimension": "Nether",
+              "coords": "2, 68, 4",
+              "notes": "",
+              "materials": "",
+              "archived": false
+            },
+            {
+              "id": "fixture-archived-task",
+              "title": "Fixture archived task",
+              "archived": true
+            }
+          ],
+          "archive": [],
+          "lastBackup": null,
+          "migrations": {},
+          "createdAt": "2026-01-02T03:04:05.000Z",
+          "updatedAt": "2026-01-02T03:04:05.000Z"
+        }
+      },
+      {
+        "id": "fixture-world-beta",
+        "archived": false,
+        "data": {
+          "dataVersion": 2,
+          "profile": {
+            "worldName": "Fixture Beta",
+            "edition": "Bedrock",
+            "version": "",
+            "seed": "",
+            "locations": []
+          },
+          "projects": [],
+          "tasks": [],
+          "phases": [],
+          "archive": [],
+          "lastBackup": null,
+          "migrations": {},
+          "createdAt": "2026-01-02T03:04:05.000Z",
+          "updatedAt": "2026-01-02T03:04:05.000Z"
+        }
+      }
+    ]
+  }
+}

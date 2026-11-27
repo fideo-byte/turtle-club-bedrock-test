@@ -33,21 +33,68 @@ function saveDB(){db.updatedAt=now();saveMulti();renderWorld()}
 function switchWorld(wid){if($('#modalRoot').children.length&&!confirm('Close the current editor and switch worlds? Unsaved changes will be lost.'))return;closeModal();let entry=multi.worlds.find(w=>w.id===wid);if(!entry)return;multi.activeWorldId=wid;db=entry.data;saveMulti();renderWorld();renderTools()}
 function createWorld(){let name=prompt('New world name');if(!name||!name.trim())return;let w={id:id(),archived:false,data:freshDB()};w.data.profile.worldName=name.trim();multi.worlds.push(w);switchWorld(w.id)}
 function archiveWorld(){let w=currentEntry();if(multi.worlds.filter(x=>!x.archived).length<2){alert('Create another active world before archiving this one.');return}if(!confirm('Archive this world? Its data will be preserved.'))return;w.archived=true;switchWorld(multi.worlds.find(x=>!x.archived).id)}
-function worldPicker(){return `<label class="field"><span>Active world</span><select onchange="switchWorld(this.value)">${multi.worlds.map(w=>`<option value="${esc(w.id)}" ${w.id===multi.activeWorldId?'selected':''}>${w.archived?'[Archived] ':''}${esc(w.data.profile.worldName||'Unnamed World')}</option>`).join('')}</select></label><div class="row"><button onclick="createWorld()">＋ Add World</button><button onclick="openProfile()">Edit World</button><button onclick="archiveWorld()">Archive World</button></div>`}
+function worldPicker(){return `<label class="field"><span>Active world</span><select id="worldPicker"></select></label><div class="row"><button onclick="createWorld()">＋ Add World</button><button onclick="openProfile()">Edit World</button><button onclick="archiveWorld()">Archive World</button></div>`}
 // v1.2.2: World Profile values are local-only. No world-specific recovery values are shipped in public source.
 let worldView='dashboard', worldFilter='Open', searchText=''; function statusBadge(s){return `<span class="badge">${esc(s)}</span>`} function priorityBadge(s){return `<span class="badge">${esc(s||'Normal')}</span>`}
-function renderWorld(){let root=$('#worldHome');if(!root)return;let open=db.tasks.filter(t=>!t.archived&&t.status!=='Complete'),blocked=open.filter(t=>t.status==='Blocked'),done=db.tasks.filter(t=>!t.archived&&t.status==='Complete'),activeP=db.projects.filter(p=>!p.archived&&p.status!=='Complete');root.innerHTML=`<div class="card">${worldPicker()}<div class="row"><button class="primary" onclick="openTask()">＋ Quick Task</button><button onclick="openProject()">＋ Project</button><button onclick="openProfile()">🌎 World Profile</button></div><div class="stat4"><div class="summarybox"><div class="kpi">${activeP.length}</div><span class="sub">Active projects</span></div><div class="summarybox"><div class="kpi">${open.length}</div><span class="sub">Open tasks</span></div><div class="summarybox"><div class="kpi">${blocked.length}</div><span class="sub">Blocked</span></div><div class="summarybox"><div class="kpi">${done.length}</div><span class="sub">Completed</span></div></div><div class="filters"><button class="${worldView==='dashboard'?'active':''}" onclick="worldView='dashboard';renderWorld()">Projects</button><button class="${worldView==='tasks'?'active':''}" onclick="worldView='tasks';renderWorld()">All Tasks</button><button class="${worldView==='locations'?'active':''}" onclick="worldView='locations';renderWorld()">Locations</button><button class="${worldView==='archive'?'active':''}" onclick="worldView='archive';renderWorld()">Archive</button></div></div>${worldView==='dashboard'?projectsHTML():worldView==='tasks'?tasksHTML():worldView==='locations'?locationsHTML():archiveHTML()}`}
-function locationsHTML(){return `<div class="card"><h2>Saved Locations</h2>${(db.profile.locations||[]).map(l=>`<div class="listrow"><div><b>${esc(l.name)}</b><div class="sub">${esc(l.dimension)} • ${esc(l.coords)}</div></div><button onclick="copyText('${'${'}''}')" class="hidden">Copy</button></div>`).join('')||'<p class="sub">No saved locations.</p>'}<button onclick="openProfile()">Edit Locations</button></div>`}
-function projectsHTML(){let ps=db.projects.filter(p=>!p.archived);return `<div class="card"><h2>Projects</h2>${ps.length?ps.map(p=>{let tasks=db.tasks.filter(t=>t.projectId===p.id&&!t.archived),done=tasks.filter(t=>t.status==='Complete').length,ph=db.phases.filter(x=>x.projectId===p.id&&!x.archived);return `<div class="listrow project"><div style="flex:1"><b>${esc(p.name)}</b><br>${statusBadge(p.status)} ${priorityBadge(p.priority)} ${p.dimension?`<span class="badge">${esc(p.dimension)}</span>`:''}<div class="sub">${done}/${tasks.length} tasks complete${ph.length?' • '+ph.length+' phases':''}</div></div><button onclick="viewProject('${p.id}')">Open</button></div>`}).join(''):`<div class="mutedbox">No projects yet. Create one, or use Quick Task for something that does not need a project.</div>`}</div>`}
+function renderWorld(){let root=$('#worldHome');if(!root)return;let open=db.tasks.filter(t=>!t.archived&&t.status!=='Complete'),blocked=open.filter(t=>t.status==='Blocked'),done=db.tasks.filter(t=>!t.archived&&t.status==='Complete'),activeP=db.projects.filter(p=>!p.archived&&p.status!=='Complete');root.innerHTML=`<div class="card">${worldPicker()}<div class="row"><button class="primary" onclick="openTask()">＋ Quick Task</button><button onclick="openProject()">＋ Project</button><button onclick="openProfile()">🌎 World Profile</button></div><div class="stat4"><div class="summarybox"><div class="kpi">${activeP.length}</div><span class="sub">Active projects</span></div><div class="summarybox"><div class="kpi">${open.length}</div><span class="sub">Open tasks</span></div><div class="summarybox"><div class="kpi">${blocked.length}</div><span class="sub">Blocked</span></div><div class="summarybox"><div class="kpi">${done.length}</div><span class="sub">Completed</span></div></div><div class="filters"><button class="${worldView==='dashboard'?'active':''}" onclick="worldView='dashboard';renderWorld()">Projects</button><button class="${worldView==='tasks'?'active':''}" onclick="worldView='tasks';renderWorld()">All Tasks</button><button class="${worldView==='locations'?'active':''}" onclick="worldView='locations';renderWorld()">Locations</button><button class="${worldView==='archive'?'active':''}" onclick="worldView='archive';renderWorld()">Archive</button></div></div>${worldView==='dashboard'?projectsHTML():worldView==='tasks'?tasksHTML():worldView==='locations'?locationsHTML():archiveHTML()}`;
+  const picker=root.querySelector('#worldPicker');
+  for(const world of multi.worlds){
+    const option=document.createElement('option');
+    option.value=world.id;
+    option.textContent=(world.archived?'[Archived] ':'')+(world.data.profile.worldName||'Unnamed World');
+    picker.append(option);
+  }
+  picker.value=multi.activeWorldId;
+  picker.addEventListener('change',()=>switchWorld(picker.value));
+  bindRecordActions(root);
+}
+function locationsHTML(){return `<div class="card"><h2>Saved Locations</h2>${(db.profile.locations||[]).map(l=>`<div class="listrow"><div><b>${esc(l.name)}</b><div class="sub">${esc(l.dimension)} • ${esc(l.coords)}</div></div><button class="hidden">Copy</button></div>`).join('')||'<p class="sub">No saved locations.</p>'}<button onclick="openProfile()">Edit Locations</button></div>`}
+function projectsHTML(){let ps=db.projects.filter(p=>!p.archived);return `<div class="card"><h2>Projects</h2>${ps.length?ps.map(p=>{let tasks=db.tasks.filter(t=>t.projectId===p.id&&!t.archived),done=tasks.filter(t=>t.status==='Complete').length,ph=db.phases.filter(x=>x.projectId===p.id&&!x.archived);return `<div class="listrow project"><div style="flex:1"><b>${esc(p.name)}</b><br>${statusBadge(p.status)} ${priorityBadge(p.priority)} ${p.dimension?`<span class="badge">${esc(p.dimension)}</span>`:''}<div class="sub">${done}/${tasks.length} tasks complete${ph.length?' • '+ph.length+' phases':''}</div></div><button data-record-action="viewProject" data-record-id="${esc(p.id)}">Open</button></div>`}).join(''):`<div class="mutedbox">No projects yet. Create one, or use Quick Task for something that does not need a project.</div>`}</div>`}
 function taskMatches(t){if(worldFilter==='Open'&&t.status==='Complete')return false;if(worldFilter==='In Progress'&&t.status!=='In Progress')return false;if(worldFilter==='Blocked'&&t.status!=='Blocked')return false;if(worldFilter==='Completed'&&t.status!=='Complete')return false;let q=searchText.toLowerCase();return !q||[t.title,t.notes,t.coords,t.materials].join(' ').toLowerCase().includes(q)}
 function tasksHTML(){let ts=db.tasks.filter(t=>!t.archived&&taskMatches(t));return `<div class="card"><h2>Tasks</h2><label class="field"><span>Search</span><input value="${esc(searchText)}" oninput="searchText=this.value;renderWorld()" placeholder="Search tasks, notes, coordinates…"></label><div class="filters">${['Open','In Progress','Blocked','Completed','All'].map(x=>`<button class="${worldFilter===x?'active':''}" onclick="worldFilter='${x}';renderWorld()">${x}</button>`).join('')}</div>${ts.length?ts.map(taskRow).join(''):`<div class="mutedbox">No matching tasks.</div>`}</div>`}
-function taskRow(t){let p=db.projects.find(x=>x.id===t.projectId),phase=db.phases.find(x=>x.id===t.phaseId),deps=(t.dependencyIds||[]).map(x=>db.tasks.find(y=>y.id===x)).filter(Boolean);return `<div class="listrow task"><div style="flex:1"><b>${t.status==='Complete'?'✓ ':''}${esc(t.title)}</b><br>${statusBadge(t.status)} ${priorityBadge(t.priority)}${p?`<span class="badge">${esc(p.name)}</span>`:''}${phase?`<span class="badge">${esc(phase.name)}</span>`:''}${t.coords?`<div class="sub">📍 ${esc(t.coords)}</div>`:''}${deps.length?`<div class="sub">Depends on: ${deps.map(x=>esc(x.title)).join(', ')}</div>`:''}</div><button onclick="openTask('${t.id}')">Edit</button></div>`}
-function archiveHTML(){let ps=db.projects.filter(p=>p.archived),ts=db.tasks.filter(t=>t.archived);return `<div class="card"><h2>Archive</h2>${!ps.length&&!ts.length?'<div class="mutedbox">Nothing archived.</div>':''}${ps.map(p=>`<div class="listrow"><div style="flex:1"><b>Project: ${esc(p.name)}</b></div><button onclick="restoreProject('${p.id}')">Restore</button></div>`).join('')}${ts.map(t=>`<div class="listrow"><div style="flex:1"><b>Task: ${esc(t.title)}</b></div><button onclick="restoreTask('${t.id}')">Restore</button></div>`).join('')}</div>`}
-function modal(html){$('#modalRoot').innerHTML=`<div class="modal" onclick="if(event.target===this)closeModal()"><div class="sheet">${html}</div></div>`} function closeModal(){$('#modalRoot').innerHTML=''}
-function openProject(pid){let p=db.projects.find(x=>x.id===pid)||{id:'',name:'',description:'',status:'Planned',priority:'Normal',dimension:'Overworld',coords:'',notes:''};modal(`<h2>${pid?'Edit':'New'} Project</h2><form id="pf"><label class="field"><span>Name</span><input name="name" required value="${esc(p.name)}"></label><label class="field"><span>Description</span><textarea name="description">${esc(p.description)}</textarea></label><div class="twocol"><label class="field"><span>Status</span><select name="status">${opts(['Planned','In Progress','Blocked','Complete'],p.status)}</select></label><label class="field"><span>Priority</span><select name="priority">${opts(['Low','Normal','High','Critical'],p.priority)}</select></label></div><div class="twocol"><label class="field"><span>Dimension</span><select name="dimension">${opts(['Overworld','Nether','End','Multiple'],p.dimension)}</select></label><label class="field"><span>General coordinates / location</span><input name="coords" value="${esc(p.coords)}"></label></div><label class="field"><span>Notes</span><textarea name="notes">${esc(p.notes)}</textarea></label><div class="actions"><button class="primary" type="submit">Save Project</button><button type="button" onclick="closeModal()">Cancel</button>${pid?`<button type="button" class="danger right" onclick="archiveProject('${pid}')">Archive</button>`:''}</div></form>`);$('#pf').onsubmit=e=>{e.preventDefault();let f=new FormData(e.target),n=Object.fromEntries(f);if(pid)Object.assign(p,n,{updatedAt:now(),completedAt:n.status==='Complete'?(p.completedAt||now()):null});else db.projects.push({...n,id:id(),archived:false,createdAt:now(),updatedAt:now(),completedAt:n.status==='Complete'?now():null});closeModal();saveDB()}}
-function viewProject(pid){let p=db.projects.find(x=>x.id===pid);if(!p)return;let phases=db.phases.filter(x=>x.projectId===pid&&!x.archived),tasks=db.tasks.filter(x=>x.projectId===pid&&!x.archived);modal(`<h2>${esc(p.name)}</h2><p>${esc(p.description||'')}</p><p>${statusBadge(p.status)} ${priorityBadge(p.priority)} ${p.dimension?`<span class="badge">${esc(p.dimension)}</span>`:''}</p>${p.coords?`<p>📍 ${esc(p.coords)}</p>`:''}<div class="actions"><button onclick="closeModal();openProject('${pid}')">Edit Project</button><button class="primary" onclick="closeModal();openTask('', '${pid}')">＋ Task</button><button onclick="openPhase('${pid}')">＋ Phase</button></div><h3>Phases / Milestones</h3>${phases.length?phases.map(ph=>`<div class="listrow"><div style="flex:1"><span class="phasehead">${esc(ph.name)}</span><div class="sub">${esc(ph.notes||'')}</div></div><button onclick="openPhase('${pid}','${ph.id}')">Edit</button></div>`).join(''):'<div class="mutedbox">No phases yet. They are optional.</div>'}<h3>Tasks</h3>${tasks.length?tasks.map(taskRow).join(''):'<div class="mutedbox">No tasks yet.</div>'}${p.notes?`<h3>Notes</h3><p>${esc(p.notes)}</p>`:''}<div class="actions"><button onclick="closeModal()">Close</button></div>`)}
-function openPhase(pid,phid){let ph=db.phases.find(x=>x.id===phid)||{name:'',notes:''};modal(`<h2>${phid?'Edit':'New'} Phase</h2><form id="phasef"><label class="field"><span>Name</span><input name="name" required value="${esc(ph.name)}"></label><label class="field"><span>Notes</span><textarea name="notes">${esc(ph.notes)}</textarea></label><div class="actions"><button class="primary">Save Phase</button><button type="button" onclick="closeModal();viewProject('${pid}')">Cancel</button>${phid?`<button type="button" class="danger right" onclick="archivePhase('${phid}','${pid}')">Archive</button>`:''}</div></form>`);$('#phasef').onsubmit=e=>{e.preventDefault();let n=Object.fromEntries(new FormData(e.target));if(phid)Object.assign(ph,n,{updatedAt:now()});else db.phases.push({...n,id:id(),projectId:pid,archived:false,createdAt:now(),updatedAt:now()});closeModal();saveDB();viewProject(pid)}}
-function openTask(tid,presetPid=''){let t=db.tasks.find(x=>x.id===tid)||{title:'',notes:'',status:'Planned',priority:'Normal',projectId:presetPid,phaseId:'',dimension:'Overworld',coords:'',materials:'',dependencyIds:[],checklist:[]};let projects=db.projects.filter(x=>!x.archived),phases=db.phases.filter(x=>!x.archived&&(!t.projectId||x.projectId===t.projectId)),other=db.tasks.filter(x=>!x.archived&&x.id!==tid);modal(`<h2>${tid?'Edit':'New'} Task</h2><form id="tf"><label class="field"><span>Title</span><input name="title" required value="${esc(t.title)}"></label><div class="twocol"><label class="field"><span>Status</span><select name="status">${opts(['Planned','In Progress','Blocked','Complete'],t.status)}</select></label><label class="field"><span>Priority</span><select name="priority">${opts(['Low','Normal','High','Critical'],t.priority)}</select></label></div><label class="field"><span>Project</span><select name="projectId" id="taskProject"><option value="">Inbox / Unassigned</option>${projects.map(p=>`<option value="${p.id}" ${p.id===t.projectId?'selected':''}>${esc(p.name)}</option>`).join('')}</select></label><label class="field"><span>Phase / Milestone</span><select name="phaseId" id="taskPhase"><option value="">None</option>${phases.map(p=>`<option value="${p.id}" ${p.id===t.phaseId?'selected':''}>${esc(p.name)}</option>`).join('')}</select></label><div class="twocol"><label class="field"><span>Dimension</span><select name="dimension">${opts(['Overworld','Nether','End','Multiple'],t.dimension)}</select></label><label class="field"><span>Coordinates / location</span><input name="coords" value="${esc(t.coords)}"></label></div><label class="field"><span>Notes / instructions</span><textarea name="notes">${esc(t.notes)}</textarea></label><label class="field"><span>Materials / BOM</span><textarea name="materials" placeholder="Example: 64 stone bricks\n16 hoppers">${esc(t.materials)}</textarea></label><label class="field"><span>Checklist / subtasks — one per line; prefix completed lines with [x]</span><textarea name="checklistText">${esc((t.checklist||[]).map(x=>(x.done?'[x] ':'')+x.text).join('\n'))}</textarea></label><h3>Dependencies</h3><div class="mutedbox">${other.length?other.map(x=>`<label class="check"><input type="checkbox" name="deps" value="${x.id}" ${(t.dependencyIds||[]).includes(x.id)?'checked':''}>${esc(x.title)}</label>`).join(''):'No other tasks available.'}</div><div class="actions"><button class="primary" type="submit">Save Task</button><button type="button" onclick="closeModal()">Cancel</button>${tid?`<button type="button" class="danger right" onclick="archiveTask('${tid}')">Archive</button>`:''}</div></form>`);$('#taskProject').onchange=e=>{let pid=e.target.value,ph=db.phases.filter(x=>!x.archived&&x.projectId===pid);$('#taskPhase').innerHTML='<option value="">None</option>'+ph.map(x=>`<option value="${x.id}">${esc(x.name)}</option>`).join('')};$('#tf').onsubmit=e=>{e.preventDefault();let f=new FormData(e.target),n=Object.fromEntries(f);n.dependencyIds=f.getAll('deps');n.checklist=(n.checklistText||'').split('\n').map(s=>s.trim()).filter(Boolean).map(s=>({id:id(),text:s.replace(/^\[x\]\s*/i,''),done:/^\[x\]/i.test(s)}));delete n.checklistText;delete n.deps;if(tid)Object.assign(t,n,{updatedAt:now(),completedAt:n.status==='Complete'?(t.completedAt||now()):null});else db.tasks.push({...n,id:id(),archived:false,createdAt:now(),updatedAt:now(),completedAt:n.status==='Complete'?now():null});closeModal();saveDB()}}
+function taskRow(t){let p=db.projects.find(x=>x.id===t.projectId),phase=db.phases.find(x=>x.id===t.phaseId),deps=(t.dependencyIds||[]).map(x=>db.tasks.find(y=>y.id===x)).filter(Boolean);return `<div class="listrow task"><div style="flex:1"><b>${t.status==='Complete'?'✓ ':''}${esc(t.title)}</b><br>${statusBadge(t.status)} ${priorityBadge(t.priority)}${p?`<span class="badge">${esc(p.name)}</span>`:''}${phase?`<span class="badge">${esc(phase.name)}</span>`:''}${t.coords?`<div class="sub">📍 ${esc(t.coords)}</div>`:''}${deps.length?`<div class="sub">Depends on: ${deps.map(x=>esc(x.title)).join(', ')}</div>`:''}</div><button data-record-action="openTask" data-record-id="${esc(t.id)}">Edit</button></div>`}
+function archiveHTML(){let ps=db.projects.filter(p=>p.archived),ts=db.tasks.filter(t=>t.archived);return `<div class="card"><h2>Archive</h2>${!ps.length&&!ts.length?'<div class="mutedbox">Nothing archived.</div>':''}${ps.map(p=>`<div class="listrow"><div style="flex:1"><b>Project: ${esc(p.name)}</b></div><button data-record-action="restoreProject" data-record-id="${esc(p.id)}">Restore</button></div>`).join('')}${ts.map(t=>`<div class="listrow"><div style="flex:1"><b>Task: ${esc(t.title)}</b></div><button data-record-action="restoreTask" data-record-id="${esc(t.id)}">Restore</button></div>`).join('')}</div>`}
+// Record IDs in action attributes are escaped as opaque data. Only fixed actions are callable.
+function bindRecordActions(root){
+  const actions=new Map([
+    ['viewProject',viewProject],['openTask',openTask],['restoreProject',restoreProject],
+    ['restoreTask',restoreTask],['archiveProject',archiveProject],['archiveTask',archiveTask],
+    ['editProject',pid=>{closeModal();openProject(pid)}],
+    ['newProjectTask',pid=>{closeModal();openTask('',pid)}],
+    ['newPhase',pid=>openPhase(pid)],['editPhase',openPhase],
+    ['backToProject',pid=>{closeModal();viewProject(pid)}],
+    ['archivePhase',(pid,phid)=>archivePhase(phid,pid)]
+  ]);
+  root.querySelectorAll('button[data-record-action]').forEach(button=>{
+    const {recordAction,recordId,phaseId}=button.dataset;
+    const action=actions.get(recordAction);
+    if(action)button.addEventListener('click',()=>action(recordId,phaseId));
+  });
+}
+
+function populateRecordOptions(select,records,selected=''){
+  select.length=1;
+  for(const record of records){
+    const option=document.createElement('option');
+    option.value=record.id;
+    option.textContent=record.name;
+    select.append(option);
+  }
+  select.value=records.some(record=>record.id===selected)?selected:'';
+}
+
+function modal(html){$('#modalRoot').innerHTML=`<div class="modal" onclick="if(event.target===this)closeModal()"><div class="sheet">${html}</div></div>`;bindRecordActions($('#modalRoot'))} function closeModal(){$('#modalRoot').innerHTML=''}
+function openProject(pid){let p=db.projects.find(x=>x.id===pid)||{id:'',name:'',description:'',status:'Planned',priority:'Normal',dimension:'Overworld',coords:'',notes:''};modal(`<h2>${pid?'Edit':'New'} Project</h2><form id="pf"><label class="field"><span>Name</span><input name="name" required value="${esc(p.name)}"></label><label class="field"><span>Description</span><textarea name="description">${esc(p.description)}</textarea></label><div class="twocol"><label class="field"><span>Status</span><select name="status">${opts(['Planned','In Progress','Blocked','Complete'],p.status)}</select></label><label class="field"><span>Priority</span><select name="priority">${opts(['Low','Normal','High','Critical'],p.priority)}</select></label></div><div class="twocol"><label class="field"><span>Dimension</span><select name="dimension">${opts(['Overworld','Nether','End','Multiple'],p.dimension)}</select></label><label class="field"><span>General coordinates / location</span><input name="coords" value="${esc(p.coords)}"></label></div><label class="field"><span>Notes</span><textarea name="notes">${esc(p.notes)}</textarea></label><div class="actions"><button class="primary" type="submit">Save Project</button><button type="button" onclick="closeModal()">Cancel</button>${pid?`<button type="button" class="danger right" data-record-action="archiveProject" data-record-id="${esc(pid)}">Archive</button>`:''}</div></form>`);$('#pf').onsubmit=e=>{e.preventDefault();let f=new FormData(e.target),n=Object.fromEntries(f);if(pid)Object.assign(p,n,{updatedAt:now(),completedAt:n.status==='Complete'?(p.completedAt||now()):null});else db.projects.push({...n,id:id(),archived:false,createdAt:now(),updatedAt:now(),completedAt:n.status==='Complete'?now():null});closeModal();saveDB()}}
+function viewProject(pid){let p=db.projects.find(x=>x.id===pid);if(!p)return;let phases=db.phases.filter(x=>x.projectId===pid&&!x.archived),tasks=db.tasks.filter(x=>x.projectId===pid&&!x.archived);modal(`<h2>${esc(p.name)}</h2><p>${esc(p.description||'')}</p><p>${statusBadge(p.status)} ${priorityBadge(p.priority)} ${p.dimension?`<span class="badge">${esc(p.dimension)}</span>`:''}</p>${p.coords?`<p>📍 ${esc(p.coords)}</p>`:''}<div class="actions"><button data-record-action="editProject" data-record-id="${esc(pid)}">Edit Project</button><button class="primary" data-record-action="newProjectTask" data-record-id="${esc(pid)}">＋ Task</button><button data-record-action="newPhase" data-record-id="${esc(pid)}">＋ Phase</button></div><h3>Phases / Milestones</h3>${phases.length?phases.map(ph=>`<div class="listrow"><div style="flex:1"><span class="phasehead">${esc(ph.name)}</span><div class="sub">${esc(ph.notes||'')}</div></div><button data-record-action="editPhase" data-record-id="${esc(pid)}" data-phase-id="${esc(ph.id)}">Edit</button></div>`).join(''):'<div class="mutedbox">No phases yet. They are optional.</div>'}<h3>Tasks</h3>${tasks.length?tasks.map(taskRow).join(''):'<div class="mutedbox">No tasks yet.</div>'}${p.notes?`<h3>Notes</h3><p>${esc(p.notes)}</p>`:''}<div class="actions"><button onclick="closeModal()">Close</button></div>`)}
+function openPhase(pid,phid){let ph=db.phases.find(x=>x.id===phid)||{name:'',notes:''};modal(`<h2>${phid?'Edit':'New'} Phase</h2><form id="phasef"><label class="field"><span>Name</span><input name="name" required value="${esc(ph.name)}"></label><label class="field"><span>Notes</span><textarea name="notes">${esc(ph.notes)}</textarea></label><div class="actions"><button class="primary">Save Phase</button><button type="button" data-record-action="backToProject" data-record-id="${esc(pid)}">Cancel</button>${phid?`<button type="button" class="danger right" data-record-action="archivePhase" data-record-id="${esc(pid)}" data-phase-id="${esc(phid)}">Archive</button>`:''}</div></form>`);$('#phasef').onsubmit=e=>{e.preventDefault();let n=Object.fromEntries(new FormData(e.target));if(phid)Object.assign(ph,n,{updatedAt:now()});else db.phases.push({...n,id:id(),projectId:pid,archived:false,createdAt:now(),updatedAt:now()});closeModal();saveDB();viewProject(pid)}}
+function openTask(tid,presetPid=''){let t=db.tasks.find(x=>x.id===tid)||{title:'',notes:'',status:'Planned',priority:'Normal',projectId:presetPid,phaseId:'',dimension:'Overworld',coords:'',materials:'',dependencyIds:[],checklist:[]};let projects=db.projects.filter(x=>!x.archived),phases=db.phases.filter(x=>!x.archived&&(!t.projectId||x.projectId===t.projectId)),other=db.tasks.filter(x=>!x.archived&&x.id!==tid);modal(`<h2>${tid?'Edit':'New'} Task</h2><form id="tf"><label class="field"><span>Title</span><input name="title" required value="${esc(t.title)}"></label><div class="twocol"><label class="field"><span>Status</span><select name="status">${opts(['Planned','In Progress','Blocked','Complete'],t.status)}</select></label><label class="field"><span>Priority</span><select name="priority">${opts(['Low','Normal','High','Critical'],t.priority)}</select></label></div><label class="field"><span>Project</span><select name="projectId" id="taskProject"><option value="">Inbox / Unassigned</option></select></label><label class="field"><span>Phase / Milestone</span><select name="phaseId" id="taskPhase"><option value="">None</option></select></label><div class="twocol"><label class="field"><span>Dimension</span><select name="dimension">${opts(['Overworld','Nether','End','Multiple'],t.dimension)}</select></label><label class="field"><span>Coordinates / location</span><input name="coords" value="${esc(t.coords)}"></label></div><label class="field"><span>Notes / instructions</span><textarea name="notes">${esc(t.notes)}</textarea></label><label class="field"><span>Materials / BOM</span><textarea name="materials" placeholder="Example: 64 stone bricks\n16 hoppers">${esc(t.materials)}</textarea></label><label class="field"><span>Checklist / subtasks — one per line; prefix completed lines with [x]</span><textarea name="checklistText">${esc((t.checklist||[]).map(x=>(x.done?'[x] ':'')+x.text).join('\n'))}</textarea></label><h3>Dependencies</h3><div class="mutedbox">${other.length?other.map(x=>`<label class="check"><input type="checkbox" name="deps" ${(t.dependencyIds||[]).includes(x.id)?'checked':''}>${esc(x.title)}</label>`).join(''):'No other tasks available.'}</div><div class="actions"><button class="primary" type="submit">Save Task</button><button type="button" onclick="closeModal()">Cancel</button>${tid?`<button type="button" class="danger right" data-record-action="archiveTask" data-record-id="${esc(tid)}">Archive</button>`:''}</div></form>`);const projectSelect=$('#taskProject'), phaseSelect=$('#taskPhase');
+populateRecordOptions(projectSelect,projects,t.projectId);
+populateRecordOptions(phaseSelect,phases,t.phaseId);
+$('#tf').querySelectorAll('input[name="deps"]').forEach((input,i)=>{input.value=other[i].id});
+projectSelect.addEventListener('change',()=>{
+  populateRecordOptions(phaseSelect,db.phases.filter(x=>!x.archived&&x.projectId===projectSelect.value));
+});
+$('#tf').onsubmit=e=>{e.preventDefault();let f=new FormData(e.target),n=Object.fromEntries(f);n.dependencyIds=f.getAll('deps');n.checklist=(n.checklistText||'').split('\n').map(s=>s.trim()).filter(Boolean).map(s=>({id:id(),text:s.replace(/^\[x\]\s*/i,''),done:/^\[x\]/i.test(s)}));delete n.checklistText;delete n.deps;if(tid)Object.assign(t,n,{updatedAt:now(),completedAt:n.status==='Complete'?(t.completedAt||now()):null});else db.tasks.push({...n,id:id(),archived:false,createdAt:now(),updatedAt:now(),completedAt:n.status==='Complete'?now():null});closeModal();saveDB()}}
 function opts(a,v){return a.map(x=>`<option ${x===v?'selected':''}>${x}</option>`).join('')} function archiveProject(pid){if(!confirm('Archive this project? Its tasks remain available.'))return;db.projects.find(x=>x.id===pid).archived=true;closeModal();saveDB()} function restoreProject(pid){db.projects.find(x=>x.id===pid).archived=false;saveDB()} function archiveTask(tid){if(!confirm('Archive this task?'))return;db.tasks.find(x=>x.id===tid).archived=true;closeModal();saveDB()} function restoreTask(tid){db.tasks.find(x=>x.id===tid).archived=false;saveDB()} function archivePhase(phid,pid){if(!confirm('Archive this phase? Tasks will remain.'))return;db.phases.find(x=>x.id===phid).archived=true;closeModal();saveDB();viewProject(pid)}
 function openProfile(){let p=db.profile;modal(`<h2>Private World Profile</h2><div class="notice tiny">These values are stored locally on this device. They are not written to the public GitHub repository.</div><form id="profilef"><label class="field"><span>World name</span><input name="worldName" value="${esc(p.worldName)}"></label><div class="twocol"><label class="field"><span>Edition</span><input name="edition" value="${esc(p.edition)}"></label><label class="field"><span>World / Bedrock version</span><input name="version" value="${esc(p.version)}"></label></div><label class="field"><span>Seed</span><input name="seed" value="${esc(p.seed)}"></label><h3>Important Locations</h3><div id="locs">${(p.locations||[]).map((x,i)=>locFields(x,i)).join('')}</div><button type="button" onclick="addLoc()">＋ Location</button><div class="actions"><button class="primary">Save Profile</button><button type="button" onclick="closeModal()">Cancel</button></div></form>`);$('#profilef').onsubmit=e=>{e.preventDefault();let f=new FormData(e.target);p.worldName=f.get('worldName');p.edition=f.get('edition');p.version=f.get('version');p.seed=f.get('seed');let names=f.getAll('locName'),dims=f.getAll('locDim'),coords=f.getAll('locCoords'),notes=f.getAll('locNotes'),ids=f.getAll('locId');p.locations=names.map((name,i)=>({id:ids[i]||id(),name,dimension:dims[i],coords:coords[i],notes:notes[i]})).filter(x=>x.name||x.coords);closeModal();saveDB()}}
 function locFields(x={},i='new'){return `<div class="card" style="padding:10px"><input type="hidden" name="locId" value="${esc(x.id||'')}"><label class="field"><span>Name</span><input name="locName" value="${esc(x.name||'')}"></label><div class="twocol"><label class="field"><span>Dimension</span><select name="locDim">${opts(['Overworld','Nether','End'],x.dimension||'Overworld')}</select></label><label class="field"><span>Coordinates</span><input name="locCoords" value="${esc(x.coords||'')}"></label></div><label class="field"><span>Notes</span><input name="locNotes" value="${esc(x.notes||'')}"></label></div>`} function addLoc(){$('#locs').insertAdjacentHTML('beforeend',locFields())}
@@ -55,8 +102,205 @@ function allBackup(){return {app:'Turtle Club Bedrock Companion',exportVersion:3
 function openSettings(){modal(`<h2>⚙ Settings</h2><p>Version 1.3.0 • Offline-first • Data saved on this device</p><div class="actions"><button class="primary" onclick="exportBackup()">⬇ Export all-world backup</button><button onclick="$('#importFile').click()">⬆ Restore backup</button><input class="hidden" id="importFile" type="file" accept="application/json,.json" onchange="importBackup(this.files[0])"></div><h3>Preferences</h3><p class="sub">Family synchronization is not enabled. Each device has its own data.</p><button onclick="navigate('updates');closeModal()">Bedrock update notes</button><button onclick="closeModal()">Close</button>`)}
 function openBackup(){openSettings()}
 function exportBackup(){let data=JSON.stringify(allBackup(),null,2),blob=new Blob([data],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='turtle-club-all-worlds-'+new Date().toISOString().slice(0,10)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
-function normalizeBackup(x){if(!x||x.app!=='Turtle Club Bedrock Companion')throw Error('Unknown backup format');if(x.exportVersion===3){if(!validateMulti(x.multiWorldDB))throw Error('Invalid multi-world structure');return x.multiWorldDB}if(x.exportVersion===1&&validWorld(x.worldDB)){let wid=id();return {schemaVersion:3,activeWorldId:wid,worlds:[{id:wid,archived:false,data:x.worldDB}],migratedFrom:'backup-v1'}}throw Error('Backup structure invalid')}
-async function importBackup(file){if(!file)return;try{if(file.size>20*1024*1024)throw Error('Backup exceeds 20MB');let x=JSON.parse(await file.text()),m=normalizeBackup(x);if(!Array.isArray(x.librarians)||!x.librarians.every(v=>typeof v==='string')||!x.gearProgress||typeof x.gearProgress!=='object'||Array.isArray(x.gearProgress))throw Error('Invalid librarian or gear data');if(!confirm(`Restore ${m.worlds.length} world(s)? This replaces the current V1.3 data. Export a backup first.`))return;let previous={multi:localStorage.getItem(MULTIKEY),libs:localStorage.getItem('tc-libs'),gear:localStorage.getItem('tc-gear-v11')};try{localStorage.setItem('tc-v13-pre-restore',JSON.stringify(previous));localStorage.setItem(MULTIKEY,JSON.stringify(m));localStorage.setItem('tc-libs',JSON.stringify(x.librarians));localStorage.setItem('tc-gear-v11',JSON.stringify(x.gearProgress))}catch(e){for(let [k,v] of [[MULTIKEY,previous.multi],['tc-libs',previous.libs],['tc-gear-v11',previous.gear]]){if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}throw e}multi=m;db=currentEntry().data;owned=x.librarians;gear=x.gearProgress;closeModal();rt();ri();renderWorld();renderTools();alert('Backup restored. Verify your worlds, Library, and God Gear.')}catch(e){alert('Import failed: '+e.message)}}
+function invalidBackup(path,message){
+  throw new Error(path+': '+message);
+}
+
+function backupObject(value,path){
+  if(value===null||typeof value!=='object'||Array.isArray(value)){
+    invalidBackup(path,'expected an object.');
+  }
+}
+
+function backupArray(value,path){
+  if(!Array.isArray(value))invalidBackup(path,'expected a list.');
+}
+
+function backupString(value,path){
+  if(typeof value!=='string')invalidBackup(path,'expected text.');
+}
+
+function backupBoolean(value,path){
+  if(typeof value!=='boolean')invalidBackup(path,'expected true or false.');
+}
+
+function backupId(value,path){
+  backupString(value,path);
+  if(!value.trim()||/[\u0000-\u001f\u007f]/.test(value)){
+    invalidBackup(path,'expected a nonblank identifier without control characters.');
+  }
+}
+
+function backupChoice(value,path,choices){
+  if(!choices.includes(value))invalidBackup(path,'contains an unsupported value.');
+}
+
+function backupTimestamp(value,path){
+  if(typeof value!=='string'||!/^\d{4}-\d{2}-\d{2}T/.test(value)||!Number.isFinite(Date.parse(value))){
+    invalidBackup(path,'expected an ISO date and time.');
+  }
+}
+
+function optionalBackupField(record,field,path,validate){
+  if(Object.hasOwn(record,field))validate(record[field],path+'.'+field);
+}
+
+function backupRecords(records,path,validate){
+  backupArray(records,path);
+  const ids=new Map();
+  records.forEach((record,index)=>{
+    const itemPath=path+'['+index+']';
+    backupObject(record,itemPath);
+    backupId(record.id,itemPath+'.id');
+    if(ids.has(record.id))invalidBackup(itemPath+'.id','identifier is already used in this list.');
+    ids.set(record.id,record);
+    validate(record,itemPath);
+  });
+  return ids;
+}
+
+function backupTextFields(record,path,required,optional=[]){
+  for(const field of required)backupString(record[field],path+'.'+field);
+  for(const field of optional)optionalBackupField(record,field,path,backupString);
+}
+
+function backupRecordMetadata(record,path){
+  optionalBackupField(record,'archived',path,backupBoolean);
+  for(const field of ['createdAt','updatedAt']){
+    optionalBackupField(record,field,path,backupTimestamp);
+  }
+  optionalBackupField(record,'completedAt',path,(value,fieldPath)=>{
+    if(value!==null)backupTimestamp(value,fieldPath);
+  });
+}
+
+function backupReference(value,path,records){
+  backupId(value,path);
+  if(!records.has(value))invalidBackup(path,'references a record that does not exist in this world.');
+}
+
+function validateBackupWorld(world,path){
+  backupObject(world,path);
+  backupChoice(world.dataVersion,path+'.dataVersion',[2]);
+  const profilePath=path+'.profile';
+  backupObject(world.profile,profilePath);
+  backupTextFields(world.profile,profilePath,['worldName','edition','version','seed']);
+  const dimensions=['Overworld','Nether','End','Multiple'];
+  backupRecords(world.profile.locations,profilePath+'.locations',(location,itemPath)=>{
+    backupTextFields(location,itemPath,['name','coords'],['notes']);
+    backupChoice(location.dimension,itemPath+'.dimension',dimensions.slice(0,3));
+  });
+
+  const validateWorkItem=(record,itemPath)=>{
+    backupRecordMetadata(record,itemPath);
+    optionalBackupField(record,'status',itemPath,(value,fieldPath)=>{
+      backupChoice(value,fieldPath,['Planned','In Progress','Blocked','Complete']);
+    });
+    optionalBackupField(record,'priority',itemPath,(value,fieldPath)=>{
+      backupChoice(value,fieldPath,['Low','Normal','High','Critical']);
+    });
+    optionalBackupField(record,'dimension',itemPath,(value,fieldPath)=>{
+      backupChoice(value,fieldPath,dimensions);
+    });
+  };
+  const projects=backupRecords(world.projects,path+'.projects',(project,itemPath)=>{
+    backupTextFields(project,itemPath,['name'],['description','coords','notes']);
+    validateWorkItem(project,itemPath);
+  });
+  const phases=backupRecords(world.phases,path+'.phases',(phase,itemPath)=>{
+    backupTextFields(phase,itemPath,['name'],['notes']);
+    backupRecordMetadata(phase,itemPath);
+    backupReference(phase.projectId,itemPath+'.projectId',projects);
+  });
+  const tasks=backupRecords(world.tasks,path+'.tasks',(task,itemPath)=>{
+    backupTextFields(task,itemPath,['title'],['notes','materials','coords','projectId','phaseId']);
+    validateWorkItem(task,itemPath);
+    if(task.projectId)backupReference(task.projectId,itemPath+'.projectId',projects);
+    if(task.phaseId){
+      backupReference(task.phaseId,itemPath+'.phaseId',phases);
+      if(task.projectId&&phases.get(task.phaseId).projectId!==task.projectId){
+        invalidBackup(itemPath+'.phaseId','belongs to a different project.');
+      }
+    }
+    optionalBackupField(task,'checklist',itemPath,(checklist,fieldPath)=>{
+      backupRecords(checklist,fieldPath,(entry,entryPath)=>{
+        backupString(entry.text,entryPath+'.text');
+        backupBoolean(entry.done,entryPath+'.done');
+      });
+    });
+    optionalBackupField(task,'dependencyIds',itemPath,backupArray);
+  });
+  world.tasks.forEach((task,index)=>{
+    const dependencies=new Set();
+    (task.dependencyIds||[]).forEach((dependency,depIndex)=>{
+      const depPath=path+'.tasks['+index+'].dependencyIds['+depIndex+']';
+      backupReference(dependency,depPath,tasks);
+      if(dependency===task.id)invalidBackup(depPath,'a task cannot depend on itself.');
+      if(dependencies.has(dependency))invalidBackup(depPath,'duplicate task dependency.');
+      dependencies.add(dependency);
+    });
+  });
+  // Historical archive and migration payloads are opaque. Keep their contents intact.
+  optionalBackupField(world,'archive',path,backupArray);
+  optionalBackupField(world,'migrations',path,backupObject);
+  optionalBackupField(world,'lastBackup',path,(value,fieldPath)=>{
+    if(value!==null)backupTimestamp(value,fieldPath);
+  });
+  backupRecordMetadata(world,path);
+}
+
+function normalizeBackup(backup){
+  backupObject(backup,'Backup');
+  if(backup.app!=='Turtle Club Bedrock Companion'){
+    invalidBackup('Backup','not a Turtle Club Bedrock Companion backup.');
+  }
+  backupChoice(backup.exportVersion,'Backup version',[1,3]);
+  optionalBackupField(backup,'exportedAt','Backup',backupTimestamp);
+  let multiWorld;
+  if(backup.exportVersion===3){
+    multiWorld=backup.multiWorldDB;
+    const path='multiWorldDB';
+    backupObject(multiWorld,path);
+    backupChoice(multiWorld.schemaVersion,path+'.schemaVersion',[3]);
+    const worlds=backupRecords(multiWorld.worlds,path+'.worlds',(world,itemPath)=>{
+      backupBoolean(world.archived,itemPath+'.archived');
+      validateBackupWorld(world.data,itemPath+'.data');
+    });
+    backupReference(multiWorld.activeWorldId,path+'.activeWorldId',worlds);
+    optionalBackupField(multiWorld,'createdAt',path,backupTimestamp);
+    optionalBackupField(multiWorld,'migratedFrom',path,backupString);
+    if(Object.hasOwn(multiWorld,'recoveryMode')&&multiWorld.recoveryMode!==false){
+      invalidBackup(path+'.recoveryMode','this export was made from a temporary recovery world.');
+    }
+  }else{
+    validateBackupWorld(backup.worldDB,'worldDB');
+    const worldId=id();
+    multiWorld={schemaVersion:3,activeWorldId:worldId,
+      worlds:[{id:worldId,archived:false,data:backup.worldDB}],migratedFrom:'backup-v1'};
+  }
+
+  backupArray(backup.librarians,'librarians');
+  const acquired=new Set();
+  backup.librarians.forEach((trade,index)=>{
+    const path='librarians['+index+']';
+    backupChoice(trade,path,LIBS);
+    if(acquired.has(trade))invalidBackup(path,'duplicate librarian trade.');
+    acquired.add(trade);
+  });
+  backupObject(backup.gearProgress,'gearProgress');
+  const gearKeys=new Set(DATA.flatMap(item=>item.best.map(enchantment=>key(item.name,enchantment))));
+  Object.entries(backup.gearProgress).forEach(([gearKey,value],index)=>{
+    const path='gearProgress entry '+(index+1);
+    if(!gearKeys.has(gearKey))invalidBackup(path,'unknown equipment or enchantment.');
+    backupBoolean(value,path);
+  });
+  return multiWorld;
+}
+async function importBackup(file){if(!file)return;try{if(file.size>20*1024*1024)throw Error('Backup exceeds 20MB');const text=await file.text();
+    let x;
+    try{x=JSON.parse(text)}catch{throw Error('The selected file is not valid JSON. Choose a Turtle Club backup file.')}
+    const m=normalizeBackup(x);
+    if(!confirm(`Restore ${m.worlds.length} world(s)? This replaces the current V1.3 data. Export a backup first.`))return;let previous={multi:localStorage.getItem(MULTIKEY),libs:localStorage.getItem('tc-libs'),gear:localStorage.getItem('tc-gear-v11')};try{localStorage.setItem('tc-v13-pre-restore',JSON.stringify(previous));localStorage.setItem(MULTIKEY,JSON.stringify(m));localStorage.setItem('tc-libs',JSON.stringify(x.librarians));localStorage.setItem('tc-gear-v11',JSON.stringify(x.gearProgress))}catch(e){for(let [k,v] of [[MULTIKEY,previous.multi],['tc-libs',previous.libs],['tc-gear-v11',previous.gear]]){if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}throw e}multi=m;db=currentEntry().data;owned=x.librarians;gear=x.gearProgress;closeModal();rt();ri();renderWorld();renderTools();alert('Backup restored. Verify your worlds, Library, and God Gear.')}catch(e){alert('Import failed: '+e.message)}}
 let activePage='home',historyStack=[];
 function navigate(page,record=true){if(!document.getElementById(page))return;if(record&&activePage!==page)historyStack.push(activePage);activePage=page;document.querySelectorAll('main>.panel').forEach(p=>p.classList.toggle('active',p.id===page));$('#backBtn').classList.toggle('hidden',page==='home');window.scrollTo(0,0);if(page==='tools')renderTools()}
 function goBack(){if($('#modalRoot').children.length){closeModal();return}navigate(historyStack.pop()||'home',false)}

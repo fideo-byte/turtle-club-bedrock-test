@@ -1,0 +1,85 @@
+{
+  "app": "Turtle Club Bedrock Companion",
+  "exportVersion": 1,
+  "exportedAt": "2026-01-03T12:00:00.000Z",
+  "worldDB": {
+    "dataVersion": 2,
+    "profile": {
+      "worldName": "Historical Test World",
+      "edition": "Bedrock",
+      "version": "",
+      "seed": "1234567890123456789",
+      "locations": [
+        {
+          "id": "65a0f9ec-ffae-4b4e-95fc-43e24df8a78b",
+          "name": "Test Location 1",
+          "dimension": "Overworld",
+          "coords": "-100, 64, 200",
+          "notes": ""
+        },
+        {
+          "id": "f1e8a7bc-c245-443e-8403-1b1172e9db53",
+          "name": "Test Location 2",
+          "dimension": "Overworld",
+          "coords": "-20, 68, 300",
+          "notes": ""
+        },
+        {
+          "id": "11038d2c-f90d-4d32-9e42-89f3cf464275",
+          "name": "Test Location 3",
+          "dimension": "Overworld",
+          "coords": "-30, 67, 400",
+          "notes": ""
+        },
+        {
+          "id": "50351b74-b07d-4743-a5e4-9e960756dd78",
+          "name": "Test Location 4",
+          "dimension": "Overworld",
+          "coords": "120,62,-200",
+          "notes": "Synthetic note"
+        },
+        {
+          "id": "f42a4bd0-b17d-4eab-9e6e-a9b3e48ed2fd",
+          "name": "Test Location 5",
+          "dimension": "Overworld",
+          "coords": "50,62,-100",
+          "notes": ""
+        }
+      ]
+    },
+    "projects": [],
+    "tasks": [],
+    "phases": [],
+    "archive": [],
+    "lastBackup": "2026-01-02T12:00:00.000Z",
+    "migrations": {
+      "v1.2.1-recovery": "complete",
+      "lastSuccessful": "v1.2.1-recovery",
+      "completedAt": "2026-01-01T12:00:00.000Z"
+    },
+    "createdAt": "2026-01-01T11:59:59.000Z",
+    "updatedAt": "2026-01-02T13:00:00.000Z"
+  },
+  "librarians": [
+    "Unbreaking III",
+    "Silk Touch",
+    "Aqua Affinity",
+    "Efficiency V",
+    "Feather Falling IV",
+    "Fire Aspect II",
+    "Mending",
+    "Fortune III",
+    "Punch II",
+    "Protection IV"
+  ],
+  "gearProgress": {
+    "Pickaxe — Silk Touch|Mending": true,
+    "Helmet|Protection IV": false,
+    "Pickaxe — Silk Touch|Silk Touch": true,
+    "Pickaxe — Silk Touch|Unbreaking III": true,
+    "Pickaxe — Fortune|Mending": true,
+    "Pickaxe — Fortune|Unbreaking III": true,
+    "Pickaxe — Fortune|Fortune III": true,
+    "Pickaxe — Silk Touch|Efficiency V": true
+  }
+}
