@@ -1,6 +1,6 @@
 <!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#182419"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><title>Turtle Club Bedrock Companion</title><style>
 :root{--bg:#101510;--panel:#182019;--card:#202a21;--line:#354438;--text:#f2f5ee;--muted:#aebbaa;--accent:#79b36a;--gold:#d6b55f;--danger:#d78373}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px system-ui}header{padding:18px 16px 12px;border-bottom:1px solid var(--line);background:var(--panel);position:sticky;top:0;z-index:5}h1{font-size:20px;margin:0}.sub{color:var(--muted);font-size:13px}main{max-width:900px;margin:auto;padding:14px 14px 80px}.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:14px}button,.btn{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:11px;cursor:pointer}.tabs button.active,.filters button.active,.primary{background:var(--accent);color:#0c140c;font-weight:800}.panel{display:none}.panel.active{display:block}.filters,.row{display:flex;gap:7px;overflow:auto;margin-bottom:12px;flex-wrap:wrap}.filters button{white-space:nowrap;padding:8px 12px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:9px}.item{text-align:left;min-height:68px}.detail,.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:12px}.pills{display:flex;flex-wrap:wrap;gap:6px}.pill{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 9px;font-size:13px}.best{border-color:var(--gold)}h2{font-size:19px;margin:0 0 10px}h3{font-size:15px;margin:16px 0 8px;color:var(--gold)}.trade,.gearcheck,.listrow{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.trade input,.gearcheck input,.check input{width:22px;height:22px;accent-color:var(--accent)}.owned{color:var(--accent)}.progress{height:10px;background:#0b0f0b;border-radius:9px;overflow:hidden}.bar{height:100%;background:var(--accent)}.kpi{font-size:28px;font-weight:800;color:var(--gold)}.avail{font-size:12px;margin-left:auto}.yes{color:var(--accent)}.no{color:#d8a27b}.summarygrid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:12px}.summarybox{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px}.doneitem{border-color:var(--accent)!important}.pct{font-size:18px;font-weight:800;color:var(--gold)}a{color:#a9d99d}input,select,textarea{width:100%;background:#0f1510;color:var(--text);border:1px solid var(--line);border-radius:9px;padding:10px;font:inherit}textarea{min-height:90px;resize:vertical}label.field{display:block;margin:10px 0}.field span{display:block;color:var(--muted);font-size:13px;margin-bottom:4px}.twocol{display:grid;grid-template-columns:1fr 1fr;gap:9px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.danger{border-color:var(--danger);color:#ffd8d1}.badge{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:3px 7px;font-size:12px;margin:2px}.project{border-left:4px solid var(--accent)}.task{border-left:4px solid var(--gold)}.mutedbox{background:#111812;border:1px dashed var(--line);padding:12px;border-radius:10px;color:var(--muted)}.right{margin-left:auto}.hidden{display:none!important}.modal{position:fixed;inset:0;background:#000a;z-index:20;display:flex;align-items:flex-end;justify-content:center}.sheet{background:var(--panel);width:min(900px,100%);max-height:92vh;overflow:auto;border-radius:18px 18px 0 0;padding:16px}.sheet h2{position:sticky;top:-16px;background:var(--panel);padding:8px 0;z-index:2}.check{display:flex;align-items:center;gap:8px;margin:7px 0}.tiny{font-size:12px}.stat4{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}.stat4 .summarybox{text-align:center}.stat4 .kpi{font-size:22px}.notice{border:1px solid var(--gold);padding:10px;border-radius:10px;margin-top:10px}.phasehead{font-weight:800;color:var(--gold)}@media(max-width:560px){.tabs{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:repeat(2,1fr)}.twocol{grid-template-columns:1fr}.stat4{grid-template-columns:repeat(2,1fr)}} .topnav{display:flex;align-items:center;gap:9px;margin-bottom:6px}.topnav button{padding:7px 10px}.hero{text-align:center;padding:28px 8px 20px;background:radial-gradient(ellipse at center,#365338 0%,#101510 75%);border-radius:18px}.hero img{width:110px;height:110px;border-radius:26px;box-shadow:0 5px 30px #0008}.hero h1{font-size:30px;letter-spacing:3px;margin:12px 0 2px}.hero p{letter-spacing:3px;color:var(--gold);margin:0}.hero small{color:var(--muted)}.homegrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}.homegrid button{text-align:left;min-height:125px;font-size:28px;background:linear-gradient(140deg,#243d29,#172319);border-color:#4d6b4c}.homegrid b,.homegrid small{display:block;font-size:18px;margin-top:9px}.homegrid small{font-size:12px;color:var(--muted);font-weight:400}.toolcard{margin-top:10px}.toolcard button{margin:5px} @media(max-width:370px){.homegrid{grid-template-columns:1fr}} </style></head><body>
-<header><div class="topnav"><button id="backBtn" onclick="goBack()" class="hidden">← Back</button><button onclick="navigate('home')">⌂ Home</button><b>Turtle Club</b><button class="right" onclick="openSettings()" aria-label="Settings">⚙</button></div><div class="sub">Bedrock Companion • v1.3.0</div></header><main>
+<header><div class="topnav"><button id="backBtn" onclick="goBack()" class="hidden">← Back</button><button onclick="navigate('home')">⌂ Home</button><b>Turtle Club</b><button class="right" onclick="openSettings()" aria-label="Settings">⚙</button></div><div class="sub">Bedrock Companion • v1.3.0</div></header><main><div id="storageStatus" class="notice hidden" role="status"></div>
 <section id="home" class="panel active"><div class="hero"><img src="icon-192.png" alt="Turtle shell"><h1>TURTLE CLUB</h1><p>BEDROCK COMPANION</p><small>Plan • Track • Build • Explore</small></div><div class="homegrid"><button onclick="navigate('world')">🌎 <b>My World</b><small>Worlds • Projects • Tasks</small></button><button onclick="navigate('libs')">📚 <b>Library</b><small>Librarians • Books</small></button><button onclick="navigate('gear')">⚔️ <b>God Gear</b><small>Equipment • Progress</small></button><button onclick="navigate('tools')">🧭 <b>World Tools</b><small>Finders • Utilities</small></button></div></section>
 <section id="gear" class="panel active"><div class="card"><h2>God Gear Progress</h2><div class="kpi"><span id="gearPct">0</span>%</div><div class="progress"><div class="bar" id="gearBar"></div></div><div class="summarygrid" id="gearSummary"></div><p class="sub">Check an enchantment after it is actually applied. Librarian ownership is shown separately.</p></div><div class="filters" id="filters"></div><div class="grid" id="items"></div><div class="detail" id="detail"></div></section>
 <section id="libs" class="panel"><div class="card"><h2>Library • 16 Librarians</h2><div class="kpi"><span id="count">0</span>/16</div><div class="progress"><div class="bar" id="bar"></div></div><p class="sub">Tap trades as you lock them. Saved only on this device.</p></div><div class="card" id="trades"></div></section>
@@ -8,31 +8,229 @@
 <section id="tools" class="panel"><div id="toolsRoot"></div></section><section id="updates" class="panel"><div class="card"><h2>Bedrock update status</h2><div class="kpi">26.52</div><p>Verification baseline for this build: <b>26.52</b>.</p><p class="sub">Update intelligence will expand in a later release. Turtle Club will flag mechanics for review rather than silently changing your build plans.</p><p><a href="https://feedback.minecraft.net/hc/en-us/sections/360001186971-Release-Changelogs" target="_blank">Official Bedrock changelogs ↗</a></p></div></section>
 </main><div id="modalRoot"></div><script>
 const DATA=[
-{name:"Helmet",cat:"Armor",best:["Protection IV","Respiration III","Aqua Affinity","Unbreaking III","Mending"],all:["Protection IV","Fire Protection IV","Blast Protection IV","Projectile Protection IV","Respiration III","Aqua Affinity","Thorns III","Unbreaking III","Mending"],note:"Thorns III optional."},{name:"Chestplate",cat:"Armor",best:["Protection IV","Unbreaking III","Mending"],all:["Protection IV","Fire Protection IV","Blast Protection IV","Projectile Protection IV","Thorns III","Unbreaking III","Mending"],note:"Thorns III optional."},{name:"Leggings",cat:"Armor",best:["Protection IV","Swift Sneak III","Unbreaking III","Mending"],all:["Protection IV","Fire Protection IV","Blast Protection IV","Projectile Protection IV","Swift Sneak III","Thorns III","Unbreaking III","Mending"],note:"Swift Sneak III is the standout leggings enchantment."},{name:"Boots",cat:"Armor",best:["Protection IV","Feather Falling IV","Depth Strider III","Soul Speed III","Unbreaking III","Mending"],all:["Protection IV","Fire Protection IV","Blast Protection IV","Projectile Protection IV","Feather Falling IV","Depth Strider III","Frost Walker II","Soul Speed III","Thorns III","Unbreaking III","Mending"],note:"Depth Strider III and Frost Walker II conflict."},{name:"Sword",cat:"Weapons",best:["Sharpness V","Looting III","Fire Aspect II","Unbreaking III","Mending"],all:["Sharpness V","Smite V","Bane of Arthropods V","Looting III","Fire Aspect II","Knockback II","Unbreaking III","Mending"],note:"Knockback II optional; choose one primary damage enchantment."},{name:"Bow",cat:"Weapons",best:["Power V","Punch II","Flame I","Unbreaking III","Mending"],all:["Power V","Punch II","Flame I","Infinity I","Unbreaking III","Mending"],note:"Mending build; Infinity is the alternative and conflicts with Mending."},{name:"Crossbow",cat:"Weapons",best:["Quick Charge III","Multishot I","Unbreaking III","Mending"],all:["Quick Charge III","Multishot I","Piercing IV","Unbreaking III","Mending"],note:"Multishot and Piercing conflict."},{name:"Trident",cat:"Weapons",best:["Impaling V","Loyalty III","Channeling I","Unbreaking III","Mending"],all:["Impaling V","Loyalty III","Channeling I","Riptide III","Unbreaking III","Mending"],note:"Riptide is the mobility alternative and conflicts with Loyalty/Channeling."},{name:"Mace",cat:"Weapons",best:["Density V","Wind Burst III","Fire Aspect II","Unbreaking III","Mending"],all:["Density V","Breach IV","Wind Burst III","Smite V","Bane of Arthropods V","Fire Aspect II","Unbreaking III","Mending"],note:"Density and Breach are mutually exclusive."},{name:"Pickaxe — Fortune",cat:"Tools",best:["Efficiency V","Fortune III","Unbreaking III","Mending"],all:["Efficiency V","Fortune III","Unbreaking III","Mending"],note:"Primary mining pickaxe."},{name:"Pickaxe — Silk Touch",cat:"Tools",best:["Efficiency V","Silk Touch","Unbreaking III","Mending"],all:["Efficiency V","Silk Touch","Unbreaking III","Mending"],note:"Second pickaxe for intact blocks."},{name:"Axe",cat:"Tools",best:["Efficiency V","Sharpness V","Unbreaking III","Mending"],all:["Efficiency V","Fortune III","Silk Touch","Sharpness V","Smite V","Bane of Arthropods V","Unbreaking III","Mending"],note:"Combat and harvesting alternatives listed."},{name:"Shovel",cat:"Tools",best:["Efficiency V","Silk Touch","Unbreaking III","Mending"],all:["Efficiency V","Fortune III","Silk Touch","Unbreaking III","Mending"],note:"Fortune is the flint alternative."},{name:"Hoe",cat:"Tools",best:["Efficiency V","Fortune III","Unbreaking III","Mending"],all:["Efficiency V","Fortune III","Silk Touch","Unbreaking III","Mending"],note:"Fortune is the general harvesting build."},{name:"Shears",cat:"Tools",best:["Efficiency V","Unbreaking III","Mending"],all:["Efficiency V","Unbreaking III","Mending"],note:"Max utility setup."},{name:"Elytra",cat:"Gear",best:["Unbreaking III","Mending"],all:["Unbreaking III","Mending"],note:"Both recommended."},{name:"Fishing Rod",cat:"Gear",best:["Luck of the Sea III","Lure III","Unbreaking III","Mending"],all:["Luck of the Sea III","Lure III","Unbreaking III","Mending"],note:"All four work together."},{name:"Shield",cat:"Gear",best:["Unbreaking III","Mending"],all:["Unbreaking III","Mending"],note:"General-purpose shield setup."}],LIBS=["Mending","Unbreaking III","Silk Touch","Aqua Affinity","Protection IV","Feather Falling IV","Respiration III","Efficiency V","Fortune III","Sharpness V","Looting III","Fire Aspect II","Power V","Infinity I","Punch II","Flame I"],PRE=["Unbreaking III","Silk Touch","Aqua Affinity"];
+{name:"Helmet",cat:"Armor",best:["Protection IV","Respiration III","Aqua Affinity","Unbreaking III","Mending"],all:["Protection IV","Fire Protection IV","Blast Protection IV","Projectile Protection IV","Respiration III","Aqua Affinity","Thorns III","Unbreaking III","Mending"],note:"Thorns III optional."},{name:"Chestplate",cat:"Armor",best:["Protection IV","Unbreaking III","Mending"],all:["Protection IV","Fire Protection IV","Blast Protection IV","Projectile Protection IV","Thorns III","Unbreaking III","Mending"],note:"Thorns III optional."},{name:"Leggings",cat:"Armor",best:["Protection IV","Swift Sneak III","Unbreaking III","Mending"],all:["Protection IV","Fire Protection IV","Blast Protection IV","Projectile Protection IV","Swift Sneak III","Thorns III","Unbreaking III","Mending"],note:"Swift Sneak III is the standout leggings enchantment."},{name:"Boots",cat:"Armor",best:["Protection IV","Feather Falling IV","Depth Strider III","Soul Speed III","Unbreaking III","Mending"],all:["Protection IV","Fire Protection IV","Blast Protection IV","Projectile Protection IV","Feather Falling IV","Depth Strider III","Frost Walker II","Soul Speed III","Thorns III","Unbreaking III","Mending"],note:"Depth Strider III and Frost Walker II conflict."},{name:"Sword",cat:"Weapons",best:["Sharpness V","Looting III","Fire Aspect II","Unbreaking III","Mending"],all:["Sharpness V","Smite V","Bane of Arthropods V","Looting III","Fire Aspect II","Knockback II","Unbreaking III","Mending"],note:"Knockback II optional; choose one primary damage enchantment."},{name:"Bow",cat:"Weapons",best:["Power V","Punch II","Flame I","Unbreaking III","Mending"],all:["Power V","Punch II","Flame I","Infinity I","Unbreaking III","Mending"],note:"Mending build; Infinity is the alternative and conflicts with Mending."},{name:"Crossbow",cat:"Weapons",best:["Quick Charge III","Multishot I","Unbreaking III","Mending"],all:["Quick Charge III","Multishot I","Piercing IV","Unbreaking III","Mending"],note:"Multishot and Piercing conflict."},{name:"Trident",cat:"Weapons",best:["Impaling V","Loyalty III","Channeling I","Unbreaking III","Mending"],all:["Impaling V","Loyalty III","Channeling I","Riptide III","Unbreaking III","Mending"],note:"Riptide is the mobility alternative and conflicts with Loyalty/Channeling."},{name:"Mace",cat:"Weapons",best:["Density V","Wind Burst III","Fire Aspect II","Unbreaking III","Mending"],all:["Density V","Breach IV","Wind Burst III","Smite V","Bane of Arthropods V","Fire Aspect II","Unbreaking III","Mending"],note:"Density and Breach are mutually exclusive."},{name:"Pickaxe — Fortune",cat:"Tools",best:["Efficiency V","Fortune III","Unbreaking III","Mending"],all:["Efficiency V","Fortune III","Unbreaking III","Mending"],note:"Primary mining pickaxe."},{name:"Pickaxe — Silk Touch",cat:"Tools",best:["Efficiency V","Silk Touch","Unbreaking III","Mending"],all:["Efficiency V","Silk Touch","Unbreaking III","Mending"],note:"Second pickaxe for intact blocks."},{name:"Axe",cat:"Tools",best:["Efficiency V","Sharpness V","Unbreaking III","Mending"],all:["Efficiency V","Fortune III","Silk Touch","Sharpness V","Smite V","Bane of Arthropods V","Unbreaking III","Mending"],note:"Combat and harvesting alternatives listed."},{name:"Shovel",cat:"Tools",best:["Efficiency V","Silk Touch","Unbreaking III","Mending"],all:["Efficiency V","Fortune III","Silk Touch","Unbreaking III","Mending"],note:"Fortune is the flint alternative."},{name:"Hoe",cat:"Tools",best:["Efficiency V","Fortune III","Unbreaking III","Mending"],all:["Efficiency V","Fortune III","Silk Touch","Unbreaking III","Mending"],note:"Fortune is the general harvesting build."},{name:"Shears",cat:"Tools",best:["Efficiency V","Unbreaking III","Mending"],all:["Efficiency V","Unbreaking III","Mending"],note:"Max utility setup."},{name:"Elytra",cat:"Gear",best:["Unbreaking III","Mending"],all:["Unbreaking III","Mending"],note:"Both recommended."},{name:"Fishing Rod",cat:"Gear",best:["Luck of the Sea III","Lure III","Unbreaking III","Mending"],all:["Luck of the Sea III","Lure III","Unbreaking III","Mending"],note:"All four work together."},{name:"Shield",cat:"Gear",best:["Unbreaking III","Mending"],all:["Unbreaking III","Mending"],note:"General-purpose shield setup."}],LIBS=["Mending","Unbreaking III","Silk Touch","Aqua Affinity","Protection IV","Feather Falling IV","Respiration III","Efficiency V","Fortune III","Sharpness V","Looting III","Fire Aspect II","Power V","Infinity I","Punch II","Flame I"];
 const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); const now=()=>new Date().toISOString(), id=()=>crypto.randomUUID?crypto.randomUUID():'tc-'+Date.now()+'-'+Math.random().toString(16).slice(2);
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id===b.dataset.tab));if(b.dataset.tab==='world')renderWorld()});
-let owned;try{owned=JSON.parse(localStorage.getItem('tc-libs'))||PRE}catch(e){owned=PRE} let gear={};try{gear=JSON.parse(localStorage.getItem('tc-gear-v11'))||{}}catch(e){gear={}}
+let owned,gear;
 const key=(item,ench)=>item+'|'+ench;let cat='All',sel=DATA[0],cats=['All','Armor','Weapons','Tools','Gear'];
 function rf(){$('#filters').innerHTML=cats.map(c=>`<button class="${c===cat?'active':''}" data-c="${c}">${c}</button>`).join('');document.querySelectorAll('#filters button').forEach(b=>b.onclick=()=>{cat=b.dataset.c;rf();ri()})} function itemDone(x){return x.best.every(e=>gear[key(x.name,e)])}
 function updateGearProgress(){let total=0,done=0;DATA.forEach(x=>x.best.forEach(e=>{total++;if(gear[key(x.name,e)])done++}));let pct=total?Math.round(done/total*100):0;$('#gearPct').textContent=pct;$('#gearBar').style.width=pct+'%';$('#gearSummary').innerHTML=cats.slice(1).map(c=>{let a=DATA.filter(x=>x.cat===c),n=a.filter(itemDone).length;return `<div class="summarybox"><b>${c}</b><br><span class="pct">${n}/${a.length}</span> <span class="sub">items complete</span></div>`}).join('')}
 function ri(){let d=cat==='All'?DATA:DATA.filter(x=>x.cat===cat);$('#items').innerHTML=d.map(x=>`<button class="item ${itemDone(x)?'doneitem':''}" data-n="${x.name}"><b>${itemDone(x)?'✓ ':''}${x.name}</b><br><span class="sub">${x.cat}</span></button>`).join('');document.querySelectorAll('.item').forEach(b=>b.onclick=()=>{sel=DATA.find(x=>x.name===b.dataset.n);rd()});rd();updateGearProgress()} function pills(a){return a.map(x=>`<span class="pill">${x}</span>`).join('')}
-function rd(){let checks=sel.best.map((e,i)=>{let has=owned.includes(e);return `<div class="gearcheck"><input id="g${i}" type="checkbox" data-e="${e}" ${gear[key(sel.name,e)]?'checked':''}><label for="g${i}"><b>${e}</b></label><span class="avail ${has?'yes':'no'}">${has?'📚 Librarian owned':'○ Librarian not tracked'}</span></div>`}).join('');$('#detail').innerHTML=`<h2>${sel.name}</h2><h3>⭐ Recommended God roll</h3>${checks}<h3>Compatible / alternative enchantments</h3><div class="pills">${pills(sel.all)}</div><p class="sub">${sel.note}</p>`;document.querySelectorAll('#detail .gearcheck input').forEach(el=>el.onchange=()=>{gear[key(sel.name,el.dataset.e)]=el.checked;localStorage.setItem('tc-gear-v11',JSON.stringify(gear));ri()})}
-function rt(){$('#trades').innerHTML=LIBS.map((x,i)=>`<div class="trade"><input id="t${i}" type="checkbox" ${owned.includes(x)?'checked':''}><label for="t${i}" class="${owned.includes(x)?'owned':''}">Stall ${i+1}: <b>${x}</b></label></div>`).join('');document.querySelectorAll('#trades input').forEach((el,i)=>el.onchange=()=>{let x=LIBS[i];owned=el.checked?[...new Set([...owned,x])]:owned.filter(y=>y!==x);localStorage.setItem('tc-libs',JSON.stringify(owned));rt();rd()});$('#count').textContent=owned.length;$('#bar').style.width=(owned.length/16*100)+'%'}
-// My World v1.2 database. Personal records stay in localStorage and are never written back to GitHub.
-const DBKEY='tc-world-db-v12', MULTIKEY='tc-worlds-v13';
-function freshDB(){return {dataVersion:2,profile:{worldName:'',edition:'Bedrock',version:'',seed:'',locations:[]},projects:[],tasks:[],phases:[],archive:[],lastBackup:null,migrations:{},createdAt:now(),updatedAt:now()}}
-function validWorld(w){return w&&typeof w==='object'&&w.profile&&typeof w.profile==='object'&&Array.isArray(w.profile.locations)&&Array.isArray(w.projects)&&Array.isArray(w.tasks)&&Array.isArray(w.phases)&&w.projects.every(p=>p&&typeof p.id==='string')&&w.tasks.every(t=>t&&typeof t.id==='string')}
-function validateMulti(m){return m&&m.schemaVersion===3&&Array.isArray(m.worlds)&&m.worlds.length>0&&m.worlds.every(w=>w&&typeof w.id==='string'&&validWorld(w.data))&&m.worlds.some(w=>w.id===m.activeWorldId)&&new Set(m.worlds.map(w=>w.id)).size===m.worlds.length}
+function rd(){let checks=sel.best.map((e,i)=>{let has=owned.includes(e);return `<div class="gearcheck"><input id="g${i}" type="checkbox" data-e="${e}" ${gear[key(sel.name,e)]?'checked':''}><label for="g${i}"><b>${e}</b></label><span class="avail ${has?'yes':'no'}">${has?'📚 Librarian owned':'○ Librarian not tracked'}</span></div>`}).join('');$('#detail').innerHTML=`<h2>${sel.name}</h2><h3>⭐ Recommended God roll</h3>${checks}<h3>Compatible / alternative enchantments</h3><div class="pills">${pills(sel.all)}</div><p class="sub">${sel.note}</p>`;document.querySelectorAll('#detail .gearcheck input').forEach(el=>el.onchange=async()=>{
+  const enchantment=key(sel.name,el.dataset.e), checked=el.checked;
+  el.checked=!!gear[enchantment];
+  if(await commitState(candidate=>{candidate.gearProgress[enchantment]=checked}))ri();
+})}
+function rt(){$('#trades').innerHTML=LIBS.map((x,i)=>`<div class="trade"><input id="t${i}" type="checkbox" ${owned.includes(x)?'checked':''}><label for="t${i}" class="${owned.includes(x)?'owned':''}">Stall ${i+1}: <b>${x}</b></label></div>`).join('');document.querySelectorAll('#trades input').forEach((el,i)=>el.onchange=async()=>{
+  const trade=LIBS[i], checked=el.checked;
+  el.checked=owned.includes(trade);
+  if(await commitState(candidate=>{
+    candidate.librarians=checked?[...new Set([...candidate.librarians,trade])]
+      :candidate.librarians.filter(value=>value!==trade);
+  })){rt();rd()}
+});$('#count').textContent=owned.length;$('#bar').style.width=(owned.length/16*100)+'%'}
+// These keys belong to the test deployment. Shared legacy keys are never consulted.
+const STATE_KEY='turtle-club:bedrock-test:state:v1';
+const RECOVERY_KEY='turtle-club:bedrock-test:recovery:v1';
+const WRITE_LOCK='turtle-club:bedrock-test:write';
+let savedRaw=null, savedState=null, storageProblem='', saving=false;
 let multi,db;
-try{let saved=localStorage.getItem(MULTIKEY);if(saved){let parsed=JSON.parse(saved);if(!validateMulti(parsed))throw Error('Invalid existing V1.3 database');multi=parsed}else{let legacy=localStorage.getItem(DBKEY),original=legacy?JSON.parse(legacy):freshDB();if(!validWorld(original))throw Error('Legacy database invalid: migration stopped');let wid=id();multi={schemaVersion:3,activeWorldId:wid,worlds:[{id:wid,archived:false,data:original}],createdAt:now(),migratedFrom:legacy?'v1.2':'fresh'};localStorage.setItem(MULTIKEY,JSON.stringify(multi))}}catch(e){alert('Storage migration could not be completed. Your previous records were not deleted. '+e.message);multi=null}
-if(!multi){multi={schemaVersion:3,activeWorldId:'recovery',worlds:[{id:'recovery',archived:false,data:freshDB()}],recoveryMode:true}}
-function currentEntry(){return multi.worlds.find(w=>w.id===multi.activeWorldId)}
-db=currentEntry().data;
-function saveMulti(){if(multi.recoveryMode){alert('Recovery mode: saving disabled until storage is repaired.');return false}try{localStorage.setItem(MULTIKEY,JSON.stringify(multi));return true}catch(e){alert('Could not save: '+e.message);return false}}
-function saveDB(){db.updatedAt=now();saveMulti();renderWorld()}
-function switchWorld(wid){if($('#modalRoot').children.length&&!confirm('Close the current editor and switch worlds? Unsaved changes will be lost.'))return;closeModal();let entry=multi.worlds.find(w=>w.id===wid);if(!entry)return;multi.activeWorldId=wid;db=entry.data;saveMulti();renderWorld();renderTools()}
-function createWorld(){let name=prompt('New world name');if(!name||!name.trim())return;let w={id:id(),archived:false,data:freshDB()};w.data.profile.worldName=name.trim();multi.worlds.push(w);switchWorld(w.id)}
-function archiveWorld(){let w=currentEntry();if(multi.worlds.filter(x=>!x.archived).length<2){alert('Create another active world before archiving this one.');return}if(!confirm('Archive this world? Its data will be preserved.'))return;w.archived=true;switchWorld(multi.worlds.find(x=>!x.archived).id)}
+
+function freshDB(){return {dataVersion:2,profile:{worldName:'',edition:'Bedrock',version:'',seed:'',locations:[]},projects:[],tasks:[],phases:[],archive:[],lastBackup:null,migrations:{},createdAt:now(),updatedAt:now()}}
+
+function freshState(){
+  const worldId=id();
+  return {
+    storageVersion:1, revision:id(), recoveryId:null,
+    multiWorldDB:{schemaVersion:3,activeWorldId:worldId,
+      worlds:[{id:worldId,archived:false,data:freshDB()}],createdAt:now(),migratedFrom:'fresh'},
+    librarians:[],gearProgress:{}
+  };
+}
+
+function validateSavedState(state){
+  backupObject(state,'Saved data');
+  backupChoice(state.storageVersion,'Saved data version',[1]);
+  backupId(state.revision,'Saved revision');
+  if(state.recoveryId!==null)backupId(state.recoveryId,'Recovery identifier');
+  normalizeBackup({app:'Turtle Club Bedrock Companion',exportVersion:3,
+    multiWorldDB:state.multiWorldDB,librarians:state.librarians,gearProgress:state.gearProgress});
+}
+
+function displayState(state){
+  multi=state.multiWorldDB;
+  db=multi.worlds.find(world=>world.id===multi.activeWorldId).data;
+  owned=state.librarians;
+  gear=state.gearProgress;
+}
+
+function loadState(){
+  const empty=freshState();
+  try{
+    savedRaw=localStorage.getItem(STATE_KEY);
+    if(savedRaw!==null){
+      const candidate=JSON.parse(savedRaw);
+      validateSavedState(candidate);
+      savedState=candidate;
+    }else{
+      const recoveryRaw=localStorage.getItem(RECOVERY_KEY);
+      if(recoveryRaw!==null){
+        const recovery=JSON.parse(recoveryRaw);
+        if(recovery.committed||recovery.snapshot||recovery.previous){
+          storageProblem='The saved state is missing. This empty view is unsaved. Use Settings to restore a previous state or import a backup.';
+        }
+      }
+    }
+  }catch(error){
+    storageProblem=savedRaw===null
+      ? 'Browser storage could not be read. This empty view is unsaved. Reopen the app after allowing browser storage.'
+      : 'Saved data could not be read. This empty view is unsaved. Use Settings to download the unreadable record or restore a valid backup.';
+  }
+  displayState(savedState||empty);
+}
+
+function showStorageStatus(){
+  const notice=$('#storageStatus');
+  notice.textContent=storageProblem;
+  notice.classList.toggle('hidden',!storageProblem);
+}
+
+function readableStorageError(error){
+  if(error.name==='QuotaExceededError')return 'Browser storage is full. Changes were not saved. Free space outside Turtle Club or export a backup.';
+  if(error.name==='SecurityError')return 'Browser storage is unavailable. Allow browser storage and try again.';
+  return error.message||'Browser storage could not be accessed.';
+}
+
+function readRecovery(current){
+  const raw=localStorage.getItem(RECOVERY_KEY);
+  if(raw===null)return null;
+  const entry=JSON.parse(raw);
+  backupObject(entry,'Recovery record');
+  backupChoice(entry.version,'Recovery version',[1]);
+  backupId(entry.id,'Recovery identifier');
+  // A journal entry becomes visible only when the state write references it.
+  const matching=current?.recoveryId===entry.id;
+  const snapshot=matching||entry.committed===true
+    ? entry.snapshot : current ? entry.previous : entry.snapshot||entry.previous;
+  if(snapshot===null)return null;
+  backupObject(snapshot,'Recovery snapshot');
+  backupTimestamp(snapshot.savedAt,'Recovery snapshot date');
+  validateSavedState(snapshot.state);
+  return snapshot;
+}
+
+async function commitState(change,{replacement=false,expectedRaw=savedRaw}={}){
+  if(saving){alert('A save is already in progress. Wait and try again.');return false}
+  if(!navigator.locks){alert('This browser cannot safely coordinate saved changes. Use a browser with Web Locks.');return false}
+  saving=true;
+  try{
+    const result=await navigator.locks.request(WRITE_LOCK,()=>{
+      if(localStorage.getItem(STATE_KEY)!==expectedRaw){
+        throw Error('Another tab changed saved data. Your changes were not saved. Copy any unsaved edits before reopening the app.');
+      }
+      if(storageProblem&&!replacement)throw Error(storageProblem);
+      const current=savedState;
+      const candidate=structuredClone(current||{
+        storageVersion:1,revision:id(),recoveryId:null,multiWorldDB:multi,librarians:owned,gearProgress:gear
+      });
+      change(candidate,current);
+      candidate.revision=id();
+      let recovery;
+      if(replacement){
+        const previous=readRecovery(current);
+        const snapshot=current?{savedAt:now(),state:current}:previous;
+        candidate.recoveryId=id();
+        recovery={version:1,id:candidate.recoveryId,snapshot,previous,committed:false};
+        // Keep the unreadable original available if the user explicitly replaces it.
+        if(storageProblem&&expectedRaw!==null)recovery.unreadable=expectedRaw;
+      }
+      validateSavedState(candidate);
+      const raw=JSON.stringify(candidate);
+      if(recovery)localStorage.setItem(RECOVERY_KEY,JSON.stringify(recovery));
+      localStorage.setItem(STATE_KEY,raw);
+      // Compaction drops the fallback only after the replacement has committed.
+      // If interrupted, recovery still resolves through the new state's identifier.
+      if(recovery){
+        delete recovery.previous;
+        recovery.committed=true;
+        try{localStorage.setItem(RECOVERY_KEY,JSON.stringify(recovery))}catch{}
+      }
+      return {candidate,raw};
+    });
+    savedState=result.candidate;
+    savedRaw=result.raw;
+    storageProblem='';
+    displayState(savedState);
+    showStorageStatus();
+    return true;
+  }catch(error){
+    alert('Could not save. '+readableStorageError(error));
+    return false;
+  }finally{
+    saving=false;
+  }
+}
+
+async function changeWorldData(change,afterSave){
+  const editor=$('#modalRoot').firstElementChild;
+  if(saving){alert('A save is already in progress. Wait and try again.');return false}
+  if(editor)editor.inert=true;
+  const ok=await commitState(candidate=>{
+    const world=candidate.multiWorldDB.worlds.find(item=>item.id===candidate.multiWorldDB.activeWorldId);
+    change(world.data);
+    world.data.updatedAt=now();
+  });
+  if(editor)editor.inert=false;
+  if(ok){
+    renderWorld();
+    renderTools();
+    if(afterSave&&$('#modalRoot').firstElementChild===editor)afterSave();
+  }
+  return ok;
+}
+
+async function switchWorld(wid){
+  const picker=$('#worldPicker');
+  picker.value=multi.activeWorldId;
+  const editor=$('#modalRoot').firstElementChild;
+  if(editor&&!confirm('Close the current editor and switch worlds? Unsaved changes will be lost.'))return;
+  if(!multi.worlds.some(world=>world.id===wid)||wid===multi.activeWorldId)return;
+  if(await commitState(candidate=>{candidate.multiWorldDB.activeWorldId=wid})){
+    if($('#modalRoot').firstElementChild===editor)closeModal();
+    renderWorld();
+    renderTools();
+  }
+}
+
+async function createWorld(){
+  const name=prompt('New world name');
+  if(!name||!name.trim())return;
+  if(await commitState(candidate=>{
+    const world={id:id(),archived:false,data:freshDB()};
+    world.data.profile.worldName=name.trim();
+    candidate.multiWorldDB.worlds.push(world);
+    candidate.multiWorldDB.activeWorldId=world.id;
+  })){
+    renderWorld();
+    renderTools();
+  }
+}
+
+async function archiveWorld(){
+  if(multi.worlds.filter(world=>!world.archived).length<2){
+    alert('Create another active world before archiving this one.');
+    return;
+  }
+  if(!confirm('Archive this world? Its data will be preserved.'))return;
+  if(await commitState(candidate=>{
+    const model=candidate.multiWorldDB;
+    model.worlds.find(world=>world.id===model.activeWorldId).archived=true;
+    model.activeWorldId=model.worlds.find(world=>!world.archived).id;
+  })){
+    renderWorld();
+    renderTools();
+  }
+}
 function worldPicker(){return `<label class="field"><span>Active world</span><select id="worldPicker"></select></label><div class="row"><button onclick="createWorld()">＋ Add World</button><button onclick="openProfile()">Edit World</button><button onclick="archiveWorld()">Archive World</button></div>`}
 // v1.2.2: World Profile values are local-only. No world-specific recovery values are shipped in public source.
 let worldView='dashboard', worldFilter='Open', searchText=''; function statusBadge(s){return `<span class="badge">${esc(s)}</span>`} function priorityBadge(s){return `<span class="badge">${esc(s||'Normal')}</span>`}
@@ -83,10 +281,29 @@ function populateRecordOptions(select,records,selected=''){
   select.value=records.some(record=>record.id===selected)?selected:'';
 }
 
-function modal(html){$('#modalRoot').innerHTML=`<div class="modal" onclick="if(event.target===this)closeModal()"><div class="sheet">${html}</div></div>`;bindRecordActions($('#modalRoot'))} function closeModal(){$('#modalRoot').innerHTML=''}
-function openProject(pid){let p=db.projects.find(x=>x.id===pid)||{id:'',name:'',description:'',status:'Planned',priority:'Normal',dimension:'Overworld',coords:'',notes:''};modal(`<h2>${pid?'Edit':'New'} Project</h2><form id="pf"><label class="field"><span>Name</span><input name="name" required value="${esc(p.name)}"></label><label class="field"><span>Description</span><textarea name="description">${esc(p.description)}</textarea></label><div class="twocol"><label class="field"><span>Status</span><select name="status">${opts(['Planned','In Progress','Blocked','Complete'],p.status)}</select></label><label class="field"><span>Priority</span><select name="priority">${opts(['Low','Normal','High','Critical'],p.priority)}</select></label></div><div class="twocol"><label class="field"><span>Dimension</span><select name="dimension">${opts(['Overworld','Nether','End','Multiple'],p.dimension)}</select></label><label class="field"><span>General coordinates / location</span><input name="coords" value="${esc(p.coords)}"></label></div><label class="field"><span>Notes</span><textarea name="notes">${esc(p.notes)}</textarea></label><div class="actions"><button class="primary" type="submit">Save Project</button><button type="button" onclick="closeModal()">Cancel</button>${pid?`<button type="button" class="danger right" data-record-action="archiveProject" data-record-id="${esc(pid)}">Archive</button>`:''}</div></form>`);$('#pf').onsubmit=e=>{e.preventDefault();let f=new FormData(e.target),n=Object.fromEntries(f);if(pid)Object.assign(p,n,{updatedAt:now(),completedAt:n.status==='Complete'?(p.completedAt||now()):null});else db.projects.push({...n,id:id(),archived:false,createdAt:now(),updatedAt:now(),completedAt:n.status==='Complete'?now():null});closeModal();saveDB()}}
+function modal(html){$('#modalRoot').innerHTML=`<div class="modal" onclick="if(event.target===this)closeModal()"><div class="sheet">${html}</div></div>`;bindRecordActions($('#modalRoot'))} function closeModal(){if(!saving)$('#modalRoot').innerHTML=''}
+function openProject(pid){let p=db.projects.find(x=>x.id===pid)||{id:'',name:'',description:'',status:'Planned',priority:'Normal',dimension:'Overworld',coords:'',notes:''};modal(`<h2>${pid?'Edit':'New'} Project</h2><form id="pf"><label class="field"><span>Name</span><input name="name" required value="${esc(p.name)}"></label><label class="field"><span>Description</span><textarea name="description">${esc(p.description)}</textarea></label><div class="twocol"><label class="field"><span>Status</span><select name="status">${opts(['Planned','In Progress','Blocked','Complete'],p.status)}</select></label><label class="field"><span>Priority</span><select name="priority">${opts(['Low','Normal','High','Critical'],p.priority)}</select></label></div><div class="twocol"><label class="field"><span>Dimension</span><select name="dimension">${opts(['Overworld','Nether','End','Multiple'],p.dimension)}</select></label><label class="field"><span>General coordinates / location</span><input name="coords" value="${esc(p.coords)}"></label></div><label class="field"><span>Notes</span><textarea name="notes">${esc(p.notes)}</textarea></label><div class="actions"><button class="primary" type="submit">Save Project</button><button type="button" onclick="closeModal()">Cancel</button>${pid?`<button type="button" class="danger right" data-record-action="archiveProject" data-record-id="${esc(pid)}">Archive</button>`:''}</div></form>`);$('#pf').onsubmit=e=>{
+  e.preventDefault();
+  const values=Object.fromEntries(new FormData(e.target));
+  changeWorldData(world=>{
+    const record=pid?world.projects.find(item=>item.id===pid):null;
+    const date=now();
+    const completedAt=values.status==='Complete'?(record?.completedAt||date):null;
+    if(record)Object.assign(record,values,{updatedAt:date,completedAt});
+    else world.projects.push({...values,id:id(),archived:false,createdAt:date,updatedAt:date,completedAt});
+  },closeModal);
+}}
 function viewProject(pid){let p=db.projects.find(x=>x.id===pid);if(!p)return;let phases=db.phases.filter(x=>x.projectId===pid&&!x.archived),tasks=db.tasks.filter(x=>x.projectId===pid&&!x.archived);modal(`<h2>${esc(p.name)}</h2><p>${esc(p.description||'')}</p><p>${statusBadge(p.status)} ${priorityBadge(p.priority)} ${p.dimension?`<span class="badge">${esc(p.dimension)}</span>`:''}</p>${p.coords?`<p>📍 ${esc(p.coords)}</p>`:''}<div class="actions"><button data-record-action="editProject" data-record-id="${esc(pid)}">Edit Project</button><button class="primary" data-record-action="newProjectTask" data-record-id="${esc(pid)}">＋ Task</button><button data-record-action="newPhase" data-record-id="${esc(pid)}">＋ Phase</button></div><h3>Phases / Milestones</h3>${phases.length?phases.map(ph=>`<div class="listrow"><div style="flex:1"><span class="phasehead">${esc(ph.name)}</span><div class="sub">${esc(ph.notes||'')}</div></div><button data-record-action="editPhase" data-record-id="${esc(pid)}" data-phase-id="${esc(ph.id)}">Edit</button></div>`).join(''):'<div class="mutedbox">No phases yet. They are optional.</div>'}<h3>Tasks</h3>${tasks.length?tasks.map(taskRow).join(''):'<div class="mutedbox">No tasks yet.</div>'}${p.notes?`<h3>Notes</h3><p>${esc(p.notes)}</p>`:''}<div class="actions"><button onclick="closeModal()">Close</button></div>`)}
-function openPhase(pid,phid){let ph=db.phases.find(x=>x.id===phid)||{name:'',notes:''};modal(`<h2>${phid?'Edit':'New'} Phase</h2><form id="phasef"><label class="field"><span>Name</span><input name="name" required value="${esc(ph.name)}"></label><label class="field"><span>Notes</span><textarea name="notes">${esc(ph.notes)}</textarea></label><div class="actions"><button class="primary">Save Phase</button><button type="button" data-record-action="backToProject" data-record-id="${esc(pid)}">Cancel</button>${phid?`<button type="button" class="danger right" data-record-action="archivePhase" data-record-id="${esc(pid)}" data-phase-id="${esc(phid)}">Archive</button>`:''}</div></form>`);$('#phasef').onsubmit=e=>{e.preventDefault();let n=Object.fromEntries(new FormData(e.target));if(phid)Object.assign(ph,n,{updatedAt:now()});else db.phases.push({...n,id:id(),projectId:pid,archived:false,createdAt:now(),updatedAt:now()});closeModal();saveDB();viewProject(pid)}}
+function openPhase(pid,phid){let ph=db.phases.find(x=>x.id===phid)||{name:'',notes:''};modal(`<h2>${phid?'Edit':'New'} Phase</h2><form id="phasef"><label class="field"><span>Name</span><input name="name" required value="${esc(ph.name)}"></label><label class="field"><span>Notes</span><textarea name="notes">${esc(ph.notes)}</textarea></label><div class="actions"><button class="primary">Save Phase</button><button type="button" data-record-action="backToProject" data-record-id="${esc(pid)}">Cancel</button>${phid?`<button type="button" class="danger right" data-record-action="archivePhase" data-record-id="${esc(pid)}" data-phase-id="${esc(phid)}">Archive</button>`:''}</div></form>`);$('#phasef').onsubmit=e=>{
+  e.preventDefault();
+  const values=Object.fromEntries(new FormData(e.target));
+  changeWorldData(world=>{
+    const record=phid?world.phases.find(item=>item.id===phid):null;
+    const date=now();
+    if(record)Object.assign(record,values,{updatedAt:date});
+    else world.phases.push({...values,id:id(),projectId:pid,archived:false,createdAt:date,updatedAt:date});
+  },()=>viewProject(pid));
+}}
 function openTask(tid,presetPid=''){let t=db.tasks.find(x=>x.id===tid)||{title:'',notes:'',status:'Planned',priority:'Normal',projectId:presetPid,phaseId:'',dimension:'Overworld',coords:'',materials:'',dependencyIds:[],checklist:[]};let projects=db.projects.filter(x=>!x.archived),phases=db.phases.filter(x=>!x.archived&&(!t.projectId||x.projectId===t.projectId)),other=db.tasks.filter(x=>!x.archived&&x.id!==tid);modal(`<h2>${tid?'Edit':'New'} Task</h2><form id="tf"><label class="field"><span>Title</span><input name="title" required value="${esc(t.title)}"></label><div class="twocol"><label class="field"><span>Status</span><select name="status">${opts(['Planned','In Progress','Blocked','Complete'],t.status)}</select></label><label class="field"><span>Priority</span><select name="priority">${opts(['Low','Normal','High','Critical'],t.priority)}</select></label></div><label class="field"><span>Project</span><select name="projectId" id="taskProject"><option value="">Inbox / Unassigned</option></select></label><label class="field"><span>Phase / Milestone</span><select name="phaseId" id="taskPhase"><option value="">None</option></select></label><div class="twocol"><label class="field"><span>Dimension</span><select name="dimension">${opts(['Overworld','Nether','End','Multiple'],t.dimension)}</select></label><label class="field"><span>Coordinates / location</span><input name="coords" value="${esc(t.coords)}"></label></div><label class="field"><span>Notes / instructions</span><textarea name="notes">${esc(t.notes)}</textarea></label><label class="field"><span>Materials / BOM</span><textarea name="materials" placeholder="Example: 64 stone bricks\n16 hoppers">${esc(t.materials)}</textarea></label><label class="field"><span>Checklist / subtasks — one per line; prefix completed lines with [x]</span><textarea name="checklistText">${esc((t.checklist||[]).map(x=>(x.done?'[x] ':'')+x.text).join('\n'))}</textarea></label><h3>Dependencies</h3><div class="mutedbox">${other.length?other.map(x=>`<label class="check"><input type="checkbox" name="deps" ${(t.dependencyIds||[]).includes(x.id)?'checked':''}>${esc(x.title)}</label>`).join(''):'No other tasks available.'}</div><div class="actions"><button class="primary" type="submit">Save Task</button><button type="button" onclick="closeModal()">Cancel</button>${tid?`<button type="button" class="danger right" data-record-action="archiveTask" data-record-id="${esc(tid)}">Archive</button>`:''}</div></form>`);const projectSelect=$('#taskProject'), phaseSelect=$('#taskPhase');
 populateRecordOptions(projectSelect,projects,t.projectId);
 populateRecordOptions(phaseSelect,phases,t.phaseId);
@@ -94,14 +311,90 @@ $('#tf').querySelectorAll('input[name="deps"]').forEach((input,i)=>{input.value=
 projectSelect.addEventListener('change',()=>{
   populateRecordOptions(phaseSelect,db.phases.filter(x=>!x.archived&&x.projectId===projectSelect.value));
 });
-$('#tf').onsubmit=e=>{e.preventDefault();let f=new FormData(e.target),n=Object.fromEntries(f);n.dependencyIds=f.getAll('deps');n.checklist=(n.checklistText||'').split('\n').map(s=>s.trim()).filter(Boolean).map(s=>({id:id(),text:s.replace(/^\[x\]\s*/i,''),done:/^\[x\]/i.test(s)}));delete n.checklistText;delete n.deps;if(tid)Object.assign(t,n,{updatedAt:now(),completedAt:n.status==='Complete'?(t.completedAt||now()):null});else db.tasks.push({...n,id:id(),archived:false,createdAt:now(),updatedAt:now(),completedAt:n.status==='Complete'?now():null});closeModal();saveDB()}}
-function opts(a,v){return a.map(x=>`<option ${x===v?'selected':''}>${x}</option>`).join('')} function archiveProject(pid){if(!confirm('Archive this project? Its tasks remain available.'))return;db.projects.find(x=>x.id===pid).archived=true;closeModal();saveDB()} function restoreProject(pid){db.projects.find(x=>x.id===pid).archived=false;saveDB()} function archiveTask(tid){if(!confirm('Archive this task?'))return;db.tasks.find(x=>x.id===tid).archived=true;closeModal();saveDB()} function restoreTask(tid){db.tasks.find(x=>x.id===tid).archived=false;saveDB()} function archivePhase(phid,pid){if(!confirm('Archive this phase? Tasks will remain.'))return;db.phases.find(x=>x.id===phid).archived=true;closeModal();saveDB();viewProject(pid)}
-function openProfile(){let p=db.profile;modal(`<h2>Private World Profile</h2><div class="notice tiny">These values are stored locally on this device. They are not written to the public GitHub repository.</div><form id="profilef"><label class="field"><span>World name</span><input name="worldName" value="${esc(p.worldName)}"></label><div class="twocol"><label class="field"><span>Edition</span><input name="edition" value="${esc(p.edition)}"></label><label class="field"><span>World / Bedrock version</span><input name="version" value="${esc(p.version)}"></label></div><label class="field"><span>Seed</span><input name="seed" value="${esc(p.seed)}"></label><h3>Important Locations</h3><div id="locs">${(p.locations||[]).map((x,i)=>locFields(x,i)).join('')}</div><button type="button" onclick="addLoc()">＋ Location</button><div class="actions"><button class="primary">Save Profile</button><button type="button" onclick="closeModal()">Cancel</button></div></form>`);$('#profilef').onsubmit=e=>{e.preventDefault();let f=new FormData(e.target);p.worldName=f.get('worldName');p.edition=f.get('edition');p.version=f.get('version');p.seed=f.get('seed');let names=f.getAll('locName'),dims=f.getAll('locDim'),coords=f.getAll('locCoords'),notes=f.getAll('locNotes'),ids=f.getAll('locId');p.locations=names.map((name,i)=>({id:ids[i]||id(),name,dimension:dims[i],coords:coords[i],notes:notes[i]})).filter(x=>x.name||x.coords);closeModal();saveDB()}}
+$('#tf').onsubmit=e=>{
+  e.preventDefault();
+  const fields=new FormData(e.target), values=Object.fromEntries(fields);
+  values.dependencyIds=fields.getAll('deps');
+  values.checklist=(values.checklistText||'').split('\n').map(text=>text.trim()).filter(Boolean)
+    .map(text=>({id:id(),text:text.replace(/^\[x\]\s*/i,''),done:/^\[x\]/i.test(text)}));
+  delete values.checklistText;
+  delete values.deps;
+  changeWorldData(world=>{
+    const record=tid?world.tasks.find(item=>item.id===tid):null;
+    const date=now();
+    const completedAt=values.status==='Complete'?(record?.completedAt||date):null;
+    if(record)Object.assign(record,values,{updatedAt:date,completedAt});
+    else world.tasks.push({...values,id:id(),archived:false,createdAt:date,updatedAt:date,completedAt});
+  },closeModal);
+}}
+function opts(a,v){return a.map(x=>`<option ${x===v?'selected':''}>${x}</option>`).join('')}
+function archiveProject(pid){
+  if(confirm('Archive this project? Its tasks remain available.')){
+    changeWorldData(world=>{world.projects.find(item=>item.id===pid).archived=true},closeModal);
+  }
+}
+function restoreProject(pid){
+  changeWorldData(world=>{world.projects.find(item=>item.id===pid).archived=false});
+}
+function archiveTask(tid){
+  if(confirm('Archive this task?')){
+    changeWorldData(world=>{world.tasks.find(item=>item.id===tid).archived=true},closeModal);
+  }
+}
+function restoreTask(tid){
+  changeWorldData(world=>{world.tasks.find(item=>item.id===tid).archived=false});
+}
+function archivePhase(phid,pid){
+  if(confirm('Archive this phase? Tasks will remain.')){
+    changeWorldData(world=>{world.phases.find(item=>item.id===phid).archived=true},()=>viewProject(pid));
+  }
+}
+function openProfile(){let p=db.profile;modal(`<h2>Private World Profile</h2><div class="notice tiny">These values are stored locally on this device. They are not written to the public GitHub repository.</div><form id="profilef"><label class="field"><span>World name</span><input name="worldName" value="${esc(p.worldName)}"></label><div class="twocol"><label class="field"><span>Edition</span><input name="edition" value="${esc(p.edition)}"></label><label class="field"><span>World / Bedrock version</span><input name="version" value="${esc(p.version)}"></label></div><label class="field"><span>Seed</span><input name="seed" value="${esc(p.seed)}"></label><h3>Important Locations</h3><div id="locs">${(p.locations||[]).map((x,i)=>locFields(x,i)).join('')}</div><button type="button" onclick="addLoc()">＋ Location</button><div class="actions"><button class="primary">Save Profile</button><button type="button" onclick="closeModal()">Cancel</button></div></form>`);$('#profilef').onsubmit=e=>{
+  e.preventDefault();
+  const fields=new FormData(e.target);
+  const names=fields.getAll('locName'), dimensions=fields.getAll('locDim');
+  const coordinates=fields.getAll('locCoords'), notes=fields.getAll('locNotes'), ids=fields.getAll('locId');
+  changeWorldData(world=>{
+    for(const field of ['worldName','edition','version','seed'])world.profile[field]=fields.get(field);
+    world.profile.locations=names.map((name,i)=>({
+      id:ids[i]||id(),name,dimension:dimensions[i],coords:coordinates[i],notes:notes[i]
+    })).filter(location=>location.name||location.coords);
+  },closeModal);
+}}
 function locFields(x={},i='new'){return `<div class="card" style="padding:10px"><input type="hidden" name="locId" value="${esc(x.id||'')}"><label class="field"><span>Name</span><input name="locName" value="${esc(x.name||'')}"></label><div class="twocol"><label class="field"><span>Dimension</span><select name="locDim">${opts(['Overworld','Nether','End'],x.dimension||'Overworld')}</select></label><label class="field"><span>Coordinates</span><input name="locCoords" value="${esc(x.coords||'')}"></label></div><label class="field"><span>Notes</span><input name="locNotes" value="${esc(x.notes||'')}"></label></div>`} function addLoc(){$('#locs').insertAdjacentHTML('beforeend',locFields())}
 function allBackup(){return {app:'Turtle Club Bedrock Companion',exportVersion:3,exportedAt:now(),multiWorldDB:multi,librarians:owned,gearProgress:gear}}
-function openSettings(){modal(`<h2>⚙ Settings</h2><p>Version 1.3.0 • Offline-first • Data saved on this device</p><div class="actions"><button class="primary" onclick="exportBackup()">⬇ Export all-world backup</button><button onclick="$('#importFile').click()">⬆ Restore backup</button><input class="hidden" id="importFile" type="file" accept="application/json,.json" onchange="importBackup(this.files[0])"></div><h3>Preferences</h3><p class="sub">Family synchronization is not enabled. Each device has its own data.</p><button onclick="navigate('updates');closeModal()">Bedrock update notes</button><button onclick="closeModal()">Close</button>`)}
+function openSettings(){
+  let snapshot=null, recoveryMessage='No previous saved state is available.';
+  try{
+    snapshot=readRecovery(savedState);
+    if(snapshot)recoveryMessage='Snapshot saved '+new Date(snapshot.savedAt).toLocaleString()+'.';
+  }catch{
+    recoveryMessage='The recovery record could not be read.';
+  }
+  modal(`<h2>⚙ Settings</h2><p>Version 1.3.0 • Offline-first • Data saved on this device</p>
+    <div class="actions"><button class="primary" onclick="exportBackup()" ${storageProblem?'disabled':''}>⬇ Export all-world backup</button>
+    <button onclick="$('#importFile').click()">⬆ Restore backup</button><input class="hidden" id="importFile" type="file" accept="application/json,.json" onchange="importBackup(this.files[0])"></div>
+    <h3>Recovery</h3><p class="sub">Restore worlds, Library and God Gear together. ${esc(recoveryMessage)}</p>
+    <div class="actions"><button id="restorePrevious" ${snapshot?'':'disabled'}>Restore previous state</button>
+    ${storageProblem&&savedRaw!==null?'<button id="downloadUnreadable">Download unreadable saved data</button>':''}</div>
+    <h3>Preferences</h3><p class="sub">Family synchronization is not enabled. Each device has its own data.</p>
+    <button onclick="navigate('updates');closeModal()">Bedrock update notes</button><button onclick="closeModal()">Close</button>`);
+  if(snapshot)$('#restorePrevious').addEventListener('click',()=>restorePrevious(snapshot));
+  $('#downloadUnreadable')?.addEventListener('click',()=>downloadData(savedRaw,'turtle-club-unreadable-state.json'));
+}
 function openBackup(){openSettings()}
-function exportBackup(){let data=JSON.stringify(allBackup(),null,2),blob=new Blob([data],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='turtle-club-all-worlds-'+new Date().toISOString().slice(0,10)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+function downloadData(data,filename){
+  const url=URL.createObjectURL(new Blob([data],{type:'application/json'}));
+  const link=document.createElement('a');
+  link.href=url;
+  link.download=filename;
+  link.click();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+function exportBackup(){
+  if(storageProblem)return;
+  downloadData(JSON.stringify(allBackup(),null,2),'turtle-club-all-worlds-'+now().slice(0,10)+'.json');
+}
 function invalidBackup(path,message){
   throw new Error(path+': '+message);
 }
@@ -296,11 +589,56 @@ function normalizeBackup(backup){
   });
   return multiWorld;
 }
-async function importBackup(file){if(!file)return;try{if(file.size>20*1024*1024)throw Error('Backup exceeds 20MB');const text=await file.text();
-    let x;
-    try{x=JSON.parse(text)}catch{throw Error('The selected file is not valid JSON. Choose a Turtle Club backup file.')}
-    const m=normalizeBackup(x);
-    if(!confirm(`Restore ${m.worlds.length} world(s)? This replaces the current V1.3 data. Export a backup first.`))return;let previous={multi:localStorage.getItem(MULTIKEY),libs:localStorage.getItem('tc-libs'),gear:localStorage.getItem('tc-gear-v11')};try{localStorage.setItem('tc-v13-pre-restore',JSON.stringify(previous));localStorage.setItem(MULTIKEY,JSON.stringify(m));localStorage.setItem('tc-libs',JSON.stringify(x.librarians));localStorage.setItem('tc-gear-v11',JSON.stringify(x.gearProgress))}catch(e){for(let [k,v] of [[MULTIKEY,previous.multi],['tc-libs',previous.libs],['tc-gear-v11',previous.gear]]){if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}throw e}multi=m;db=currentEntry().data;owned=x.librarians;gear=x.gearProgress;closeModal();rt();ri();renderWorld();renderTools();alert('Backup restored. Verify your worlds, Library, and God Gear.')}catch(e){alert('Import failed: '+e.message)}}
+function refreshAfterRestore(message){
+  closeModal();
+  rt();
+  ri();
+  renderWorld();
+  renderTools();
+  alert(message);
+}
+
+async function importBackup(file){
+  if(!file)return;
+  const input=$('#importFile');
+  const expectedRaw=savedRaw;
+  try{
+    if(file.size>20*1024*1024)throw Error('Backup exceeds 20MB');
+    const text=await file.text();
+    let backup;
+    try{backup=JSON.parse(text)}catch{throw Error('The selected file is not valid JSON. Choose a Turtle Club backup file.')}
+    const worlds=normalizeBackup(backup);
+    if(input!==$('#importFile'))return;
+    const detail=storageProblem&&expectedRaw!==null
+      ? 'This explicitly replaces the unreadable test data. Download that record first if you want a separate copy.'
+      : 'This replaces the current worlds, Library and God Gear. Export a backup first.';
+    if(!confirm(`Restore ${worlds.worlds.length} world(s)? ${detail}`))return;
+    const ok=await commitState(candidate=>{
+      candidate.multiWorldDB=worlds;
+      candidate.librarians=backup.librarians;
+      candidate.gearProgress=backup.gearProgress;
+    },{replacement:true,expectedRaw});
+    if(ok)refreshAfterRestore('Backup restored. Verify your worlds, Library, and God Gear.');
+  }catch(error){
+    alert('Import failed: '+error.message);
+  }finally{
+    if(input)input.value='';
+  }
+}
+
+async function restorePrevious(snapshot){
+  if(!confirm('Restore previous state? This replaces your current worlds, Library and God Gear together.'))return;
+  const ok=await commitState((candidate,current)=>{
+    const latest=readRecovery(current);
+    if(!latest||JSON.stringify(latest)!==JSON.stringify(snapshot)){
+      throw Error('The recovery snapshot changed. Reopen Settings and review it before trying again.');
+    }
+    candidate.multiWorldDB=latest.state.multiWorldDB;
+    candidate.librarians=latest.state.librarians;
+    candidate.gearProgress=latest.state.gearProgress;
+  },{replacement:true});
+  if(ok)refreshAfterRestore('Previous state restored. Worlds, Library and God Gear were restored together.');
+}
 let activePage='home',historyStack=[];
 function navigate(page,record=true){if(!document.getElementById(page))return;if(record&&activePage!==page)historyStack.push(activePage);activePage=page;document.querySelectorAll('main>.panel').forEach(p=>p.classList.toggle('active',p.id===page));$('#backBtn').classList.toggle('hidden',page==='home');window.scrollTo(0,0);if(page==='tools')renderTools()}
 function goBack(){if($('#modalRoot').children.length){closeModal();return}navigate(historyStack.pop()||'home',false)}
@@ -308,5 +646,5 @@ window.addEventListener('popstate',()=>goBack());
 function copyText(value){navigator.clipboard?.writeText(String(value)).then(()=>alert('Copied')).catch(()=>prompt('Copy:',String(value)))}
 const FINDERS=[['Diamond Finder','https://harrisonbored.com/diamond-finder/'],['Netherite Finder','https://harrisonbored.com/netherite-finder/'],['Nether Seed Map','https://harrisonbored.com/netherseedmap/'],['Nether Fortress Finder','https://harrisonbored.com/netherfortress-finder/'],['Slime Chunk Finder','https://www.harrisonbored.com/slime-chunk-finder/']];
 function renderTools(){let root=$('#toolsRoot');if(!root)return;let p=db.profile;root.innerHTML=`<div class="card"><h2>World Tools</h2><p><b>${esc(p.worldName||'Unnamed World')}</b> • ${esc(p.edition||'Bedrock')}</p><p class="sub">External tools may collect information you enter. Seed and coordinates are not automatically transmitted by this app.</p><div class="actions"><button onclick="copyText(db.profile.seed)">Copy Seed</button><button onclick="copyText($('#toolCoords').value)">Copy Coordinates</button></div><label class="field"><span>Location</span><select id="toolLocation" onchange="$('#toolCoords').value=this.value"><option value="">Custom coordinates</option>${(p.locations||[]).map(l=>`<option value="${esc(l.coords)}">${esc(l.name)}</option>`).join('')}${db.tasks.filter(t=>t.coords&&!t.archived).map(t=>`<option value="${esc(t.coords)}">Task: ${esc(t.title)}</option>`).join('')}${db.projects.filter(t=>t.coords&&!t.archived).map(t=>`<option value="${esc(t.coords)}">Project: ${esc(t.name)}</option>`).join('')}</select></label><label class="field"><span>Coordinates</span><input id="toolCoords" placeholder="X, Y, Z"></label></div>${FINDERS.map(([name,url])=>`<div class="card toolcard"><h2>${name}</h2><p class="sub">Copy your seed/coordinates above, then open the external finder.</p><a class="btn" target="_blank" rel="noopener noreferrer" href="${url}">Open ${name} ↗</a></div>`).join('')}`}
-rf();ri();rt();renderWorld();renderTools();navigate('home',false);if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js');
+loadState();showStorageStatus();rf();ri();rt();renderWorld();renderTools();navigate('home',false);if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js');
 </script></body></html>

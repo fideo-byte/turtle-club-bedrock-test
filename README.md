@@ -37,3 +37,19 @@ The owner-provided `v1.2.1-historical-sanitized.json` was derived from an actual
 ### Running the Phase 1 checks
 
 With Node.js, Playwright and Chromium already available, run `node --test tests/phase1.test.cjs`. Set `PHASE1_PLAYWRIGHT` to a Playwright module path if it is installed outside Node's usual module search path, and set `PHASE1_CHROMIUM` to an existing Chromium executable if needed. The tests use a loopback server, separate Chromium contexts, blocked service workers and no live site data. Android Chrome, installed PWA and offline acceptance are separate.
+
+## V1.3.1 Phase 2 test data and recovery
+
+The test app stores worlds, global Library and God Gear together in `turtle-club:bedrock-test:state:v1`. It validates the whole record before every save. A deployment-specific Web Lock serializes cooperating tabs, and each writer compares the stored record with the version it opened. If the data changed, the app keeps the editor open and asks the user to preserve the draft before reopening the app. Browsers without Web Locks can read and export data, and saving is disabled.
+
+A new test instance opens a blank world with zero Library or God Gear progress. The blank world is saved on the first successful edit. This version has no earlier deployment-owned storage schema to migrate in place. To bring data over from V1.2.1 or V1.3.0, restore a JSON backup explicitly. Restoring the same backup again replaces the state as a unit. The app never reads, overwrites or deletes the shared keys used by earlier builds.
+
+Settings shows **Restore previous state** and its snapshot date when available. Import and undo stage a recovery record under `turtle-club:bedrock-test:recovery:v1` before writing the replacement. Until the replacement commits, the earlier snapshot stays usable. The saved state's recovery identifier selects the new snapshot after commit, even if the browser closes before cleanup. After cleanup, one previous saved state remains. Undo follows the same process, so it can itself be undone. If startup finds unreadable saved data, the app labels the empty view as unsaved. Settings can download the original bytes, and a confirmed recovery or backup restore retains those bytes in the recovery record until a later successful replacement.
+
+Storage keys scoped by deployment prevent accidental collisions. GitHub Pages paths on the same origin share browser storage and do not provide a browser security boundary. Web Locks protect cooperating app tabs on that origin. They cannot coordinate older builds, developer tools, or other scripts that ignore the lock. Browser eviction, profile deletion, and device failures can remove both records. A failed quota write can also prevent a restore when there is too little space for the recovery record. Keep an exported JSON backup outside browser storage.
+
+### Future production migration
+
+Use a separate, owner-approved production namespace. Before rollout, export a backup from the current production app. In the production build only, offer a confirmed migration when the destination is absent. Prefer the validated multi-world record and fall back to a validated single-world record only if the multi-world key is absent. Validate Library and Gear as part of the same candidate. Recheck the destination under the production lock, write once, and preserve every source key. A valid destination makes a retry a no-op. If source validation or persistence fails, retain the source and offer explicit backup restore. Until legacy writers are retired, close older production tabs before migration because they cannot participate in the new lock.
+
+The Phase 1 test command above now also runs Phase 2 storage and recovery tests in isolated Chromium contexts.
