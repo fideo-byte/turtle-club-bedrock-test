@@ -45,14 +45,20 @@ async function withApp(run, init) {
   const dialogs = [];
   const errors = [];
   let worldName = '';
+  let acceptConfirmation = true;
   page.on('dialog', async dialog => {
     dialogs.push(dialog.message());
-    await dialog.accept(dialog.type() === 'prompt' ? worldName : undefined);
+    if (dialog.type() === 'confirm' && !acceptConfirmation) await dialog.dismiss();
+    else await dialog.accept(dialog.type() === 'prompt' ? worldName : undefined);
   });
   page.on('pageerror', error => errors.push(error.message));
   try {
     await page.goto(url);
-    await run({ page, context, dialogs, setWorldName: value => { worldName = value; } });
+    await run({
+      page, context, dialogs,
+      setWorldName: value => { worldName = value; },
+      setConfirmation: value => { acceptConfirmation = value; }
+    });
     assert.deepEqual(errors, []);
   } finally {
     await context.close();
@@ -573,5 +579,186 @@ test('browsers without Web Locks can read but cannot make an uncoordinated save'
     assert.deepEqual(await state(page), {});
   }, () => {
     Object.defineProperty(navigator, 'locks', { value: undefined });
+  });
+});
+
+test('4A relationship: notes-only edit retains archived project, phase and multiple dependencies', async () => {
+  await withApp(async ({ page, dialogs }) => {
+    const backup = fixture('v1.3.0');
+    const world = worldOf(backup);
+    world.projects[0].archived = true;
+    world.tasks.push({ id: 'another-active-task', title: 'Another active task' });
+    const edited = world.tasks[0];
+    edited.dependencyIds.unshift('another-active-task');
+    await expectRestored(page, dialogs, backup);
+
+    const openTaskEditor = async () => {
+      await page.getByRole('button', { name: /My World/ }).click();
+      await page.getByRole('button', { name: 'All Tasks', exact: true }).click();
+      await page.locator('.task').filter({ hasText: edited.title }).getByRole('button', { name: 'Edit' }).click();
+    };
+    const saveEditor = async () => {
+      await page.getByRole('button', { name: 'Save Task' }).click();
+      await page.locator('#tf').waitFor({ state: 'detached' });
+    };
+    const storedTask = async () => worldOf(await persisted(page)).tasks.find(task => task.id === edited.id);
+
+    await openTaskEditor();
+    assert.match(await page.locator('#taskProject option:checked').innerText(), /^\[Archived\]/);
+    assert.match(await page.locator('#taskPhase option:checked').innerText(), /^\[Archived\]/);
+    assert.ok(await page.getByRole('checkbox', { name: /^\[Archived\]/ }).isChecked());
+    await page.locator('#tf [name="notes"]').fill('Synthetic notes-only change');
+    await saveEditor();
+    await page.reload();
+    let saved = await storedTask();
+    assert.equal(saved.projectId, edited.projectId);
+    assert.equal(saved.phaseId, edited.phaseId);
+    assert.deepEqual(saved.dependencyIds, edited.dependencyIds);
+    assert.equal(saved.notes, 'Synthetic notes-only change');
+
+    const roundTrip = async () => {
+      await openSettings(page);
+      const download = page.waitForEvent('download');
+      await page.getByRole('button', { name: /Export all-world backup/ }).click();
+      const exported = readFileSync(await (await download).path(), 'utf8');
+      await page.getByRole('button', { name: 'Close', exact: true }).click();
+      await expectRestored(page, dialogs, exported);
+      await page.reload();
+      assert.deepEqual(await storedTask(), saved);
+    };
+    await roundTrip();
+
+    await openTaskEditor();
+    await page.locator('#taskProject').selectOption('');
+    await page.locator('#taskPhase').selectOption('');
+    await page.getByRole('checkbox', { name: /^\[Archived\]/ }).uncheck();
+    await saveEditor();
+    saved = await storedTask();
+    assert.equal(saved.projectId, '');
+    assert.equal(saved.phaseId, '');
+    assert.deepEqual(saved.dependencyIds, ['another-active-task']);
+
+    await roundTrip();
+  });
+});
+
+test('4A relationship: changing to an incompatible project requires explicit phase removal', async () => {
+  await withApp(async ({ page, dialogs, setConfirmation }) => {
+    const backup = fixture('v1.3.0');
+    worldOf(backup).projects.push({ id: 'unrelated-project', name: 'Unrelated project' });
+    await expectRestored(page, dialogs, backup);
+    await page.getByRole('button', { name: /My World/ }).click();
+    await page.getByRole('button', { name: 'All Tasks', exact: true }).click();
+    await page.locator('.task').first().getByRole('button', { name: 'Edit' }).click();
+    setConfirmation(false);
+    await page.locator('#taskProject').selectOption('unrelated-project');
+    assert.match(dialogs.at(-1), /remove the phase link/);
+    assert.equal(await page.locator('#taskProject').inputValue(), 'fixture-project');
+    assert.equal(await page.locator('#taskPhase').inputValue(), 'fixture-phase');
+    setConfirmation(true);
+    await page.locator('#taskProject').selectOption('unrelated-project');
+    assert.equal(await page.locator('#taskProject').inputValue(), 'unrelated-project');
+    assert.equal(await page.locator('#taskPhase').inputValue(), '');
+    await page.getByRole('button', { name: 'Save Task' }).click();
+    await page.locator('#tf').waitFor({ state: 'detached' });
+    const saved = worldOf(await persisted(page)).tasks[0];
+    assert.equal(saved.projectId, 'unrelated-project');
+    assert.equal(saved.phaseId, '');
+    assert.deepEqual(saved.dependencyIds, ['fixture-archived-task']);
+  });
+});
+
+test('4A search: typing, deleting, replacing, pasting and clearing preserve the focused input', async () => {
+  await withApp(async ({ page, context, dialogs }) => {
+    const backup = fixture('v1.3.0');
+    worldOf(backup).tasks.push({ id: 'another-task', title: 'Another task', notes: 'Synthetic note' });
+    await expectRestored(page, dialogs, backup);
+    await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+    await page.getByRole('button', { name: /My World/ }).click();
+    await page.getByRole('button', { name: 'All Tasks', exact: true }).click();
+    const search = page.getByRole('textbox', { name: 'Search' });
+    await search.click();
+    const original = await search.elementHandle();
+    await page.keyboard.type('Fixre');
+    await page.keyboard.press('ArrowLeft');
+    await page.keyboard.press('ArrowLeft');
+    await page.keyboard.type('tu');
+    assert.equal(await search.inputValue(), 'Fixture');
+    assert.equal(await search.evaluate(input => input.selectionStart), 5);
+    assert.equal(await page.locator('.task').count(), 1);
+    await page.keyboard.press('Backspace');
+    assert.equal(await search.inputValue(), 'Fixtre');
+    assert.equal(await page.locator('.task').count(), 0);
+    await page.keyboard.press('Control+a');
+    await page.keyboard.type('Another');
+    assert.match(await page.locator('.task').innerText(), /Another task/);
+    await page.evaluate(() => navigator.clipboard.writeText('Synthetic note'));
+    await page.keyboard.press('Control+a');
+    await page.keyboard.press('Control+v');
+    assert.equal(await search.inputValue(), 'Synthetic note');
+    assert.match(await page.locator('.task').innerText(), /Another task/);
+    await page.keyboard.press('Control+a');
+    await page.keyboard.press('Delete');
+    assert.equal(await search.inputValue(), '');
+    assert.equal(await page.locator('.task').count(), 2);
+    assert.equal(await original.evaluate(input => input.isConnected && input === document.activeElement), true);
+  });
+});
+
+test('4A modal: named dialogs contain focus and cancellation keeps the draft', async () => {
+  await withApp(async ({ page, dialogs, setConfirmation }) => {
+    await page.getByRole('button', { name: /My World/ }).click();
+    const trigger = page.getByRole('button', { name: /Quick Task/ });
+    await trigger.focus();
+    await page.keyboard.press('Enter');
+    const dialog = page.getByRole('dialog', { name: 'New Task' });
+    assert.ok(await dialog.isVisible());
+    assert.equal(await page.evaluate(() => document.activeElement.textContent), 'New Task');
+    // Native modal inertness prevents mouse interaction with the underlying controls.
+    const home = page.getByRole('button', { name: /Home/, exact: false }).first();
+    await assert.rejects(home.click({ timeout: 300 }), /Timeout/);
+    await page.keyboard.press('Shift+Tab');
+    assert.equal(await page.evaluate(() => document.activeElement.textContent), 'Cancel');
+    await page.keyboard.press('Tab');
+    assert.equal(await page.evaluate(() => document.activeElement.name), 'title');
+    await page.keyboard.type('Synthetic preserved draft');
+    setConfirmation(false);
+    await page.keyboard.press('Escape');
+    assert.match(dialogs.at(-1), /Discard unsaved changes/);
+    assert.equal(await dialog.getByRole('textbox', { name: 'Title' }).inputValue(), 'Synthetic preserved draft');
+    await dialog.getByRole('button', { name: 'Cancel' }).click();
+    assert.equal(await dialog.getByRole('textbox', { name: 'Title' }).inputValue(), 'Synthetic preserved draft');
+    setConfirmation(true);
+    await page.keyboard.press('Escape');
+    await dialog.waitFor({ state: 'detached' });
+    assert.equal(await trigger.evaluate(button => button === document.activeElement), true);
+    await openSettings(page);
+    assert.ok(await page.getByRole('dialog', { name: /Settings/ }).isVisible());
+    await page.keyboard.press('Escape');
+    assert.equal(await page.evaluate(() => document.activeElement.getAttribute('aria-label')), 'Settings');
+  });
+});
+
+test('4A modal: profile, project and phase dialogs share the behavior and fallback focus', async () => {
+  await withApp(async ({ page }) => {
+    await page.getByRole('button', { name: /My World/ }).click();
+    await page.getByRole('button', { name: /World Profile/ }).click();
+    assert.ok(await page.getByRole('dialog', { name: 'Private World Profile' }).isVisible());
+    await page.keyboard.press('Escape');
+    await page.getByRole('button', { name: '＋ Project', exact: true }).click();
+    const editor = page.getByRole('dialog', { name: 'New Project' });
+    await editor.getByRole('textbox', { name: 'Name' }).fill('Synthetic focus project');
+    await editor.getByRole('button', { name: 'Save Project' }).click();
+    await editor.waitFor({ state: 'detached' });
+    assert.equal(await page.evaluate(() => document.activeElement.id), 'worldPicker');
+    await page.getByRole('button', { name: 'Open', exact: true }).click();
+    await page.getByRole('button', { name: '＋ Phase', exact: true }).click();
+    const phase = page.getByRole('dialog', { name: 'New Phase' });
+    assert.ok(await phase.isVisible());
+    assert.equal(await page.evaluate(() => document.activeElement.textContent), 'New Phase');
+    await phase.getByRole('button', { name: 'Cancel' }).click();
+    assert.ok(await page.getByRole('dialog', { name: 'Synthetic focus project' }).isVisible());
+    await page.keyboard.press('Escape');
+    assert.equal(await page.evaluate(() => document.activeElement.textContent), 'Open');
   });
 });
