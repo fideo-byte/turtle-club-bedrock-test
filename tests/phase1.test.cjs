@@ -65,11 +65,16 @@ async function withApp(run, init) {
   }
 }
 
-const STATE_KEY = 'turtle-club:bedrock-test:state:v1';
-const RECOVERY_KEY = 'turtle-club:bedrock-test:recovery:v1';
+const LEGACY_STATE_KEY = 'turtle-club:bedrock-test:state:v1';
+const LEGACY_RECOVERY_KEY = 'turtle-club:bedrock-test:recovery:v1';
+const STATE_KEY = 'turtle-club:bedrock-test:state:v2';
+const RECOVERY_KEY = 'turtle-club:bedrock-test:recovery:v2';
 const state = page => page.evaluate(() => Object.fromEntries(Object.entries(localStorage)));
 const persisted = async page => JSON.parse((await state(page))[STATE_KEY]);
-const backupContents = ({ multiWorldDB, librarians, gearProgress }) => ({ multiWorldDB, librarians, gearProgress });
+const backupContents = ({ multiWorldDB }) => ({ multiWorldDB });
+const activeProgress = ({ multiWorldDB }) =>
+  multiWorldDB.worlds.find(world => world.id === multiWorldDB.activeWorldId).progress;
+const emptyProgress = { librarians: [], gearProgress: {} };
 const openSettings = page => page.getByRole('button', { name: 'Settings', exact: true }).click();
 
 async function importFile(page, value, raw = false) {
@@ -115,12 +120,12 @@ test('version 1 fixture imports through Settings and preserves seed and coordina
     assert.equal(multi.worlds.length, 1);
     assert.equal(multi.activeWorldId, multi.worlds[0].id);
     assert.deepEqual(multi.worlds[0].data, legacy.worldDB);
-    assert.deepEqual(saved.librarians, legacy.librarians);
-    assert.deepEqual(saved.gearProgress, legacy.gearProgress);
+    assert.deepEqual(activeProgress(saved).librarians, legacy.librarians);
+    assert.deepEqual(activeProgress(saved).gearProgress, legacy.gearProgress);
   });
 });
 
-test('sanitized historical V1.2.1 export survives restore, version 3 round trip and reload', async () => {
+test('sanitized historical V1.2.1 export survives restore, version 4 round trip and reload', async () => {
   await withApp(async ({ page, dialogs }) => {
     const historical = readFileSync(path.join(__dirname, 'fixtures/v1.2.1-historical-sanitized.json'));
     const backup = JSON.parse(historical);
@@ -136,8 +141,8 @@ test('sanitized historical V1.2.1 export survives restore, version 3 round trip 
     assert.ok(world.profile.locations.every(location => typeof location.coords === 'string'));
     assert.deepEqual(world, backup.worldDB);
 
-    const librarians = imported.librarians;
-    const gearProgress = imported.gearProgress;
+    const librarians = activeProgress(imported).librarians;
+    const gearProgress = activeProgress(imported).gearProgress;
     assert.equal(librarians.length, 10);
     assert.deepEqual(librarians, backup.librarians);
     const flags = Object.values(gearProgress);
@@ -151,10 +156,10 @@ test('sanitized historical V1.2.1 export survives restore, version 3 round trip 
     await page.getByRole('button', { name: /Export all-world backup/ }).click();
     const exportedText = readFileSync(await (await download).path(), 'utf8');
     const exported = JSON.parse(exportedText);
-    assert.equal(exported.exportVersion, 3);
+    assert.equal(exported.exportVersion, 4);
     assert.deepEqual(exported.multiWorldDB, multi);
-    assert.deepEqual(exported.librarians, librarians);
-    assert.deepEqual(exported.gearProgress, gearProgress);
+    assert.equal(Object.hasOwn(exported, 'librarians'), false);
+    assert.equal(Object.hasOwn(exported, 'gearProgress'), false);
 
     await page.evaluate(() => localStorage.clear());
     await page.reload();
@@ -168,7 +173,7 @@ test('sanitized historical V1.2.1 export survives restore, version 3 round trip 
   });
 });
 
-test('version 3 imports and exports an equivalent backup through Settings', async () => {
+test('version 3 imports and exports a version 4 backup with progress only in the destination', async () => {
   await withApp(async ({ page, dialogs }) => {
     const backup = fixture('v1.3.0');
     await expectRestored(page, dialogs, backup);
@@ -177,7 +182,13 @@ test('version 3 imports and exports an equivalent backup through Settings', asyn
     await page.getByRole('button', { name: /Export all-world backup/ }).click();
     const exported = JSON.parse(readFileSync(await (await download).path(), 'utf8'));
     assert.match(exported.exportedAt, /^\d{4}-\d{2}-\d{2}T/);
-    assert.deepEqual({ ...exported, exportedAt: backup.exportedAt }, backup);
+    assert.match(dialogs[0], /stored Library and God Gear progress globally.*Fixture Alpha/);
+    assert.equal(exported.exportVersion, 4);
+    assert.equal(exported.multiWorldDB.schemaVersion, 4);
+    assert.equal(exported.multiWorldDB.activeWorldId, backup.multiWorldDB.activeWorldId);
+    assert.deepEqual(exported.multiWorldDB.worlds.map(({ progress, ...world }) => world), backup.multiWorldDB.worlds);
+    assert.deepEqual(activeProgress(exported), { librarians: backup.librarians, gearProgress: backup.gearProgress });
+    assert.deepEqual(exported.multiWorldDB.worlds[1].progress, emptyProgress);
   });
 });
 
@@ -314,8 +325,8 @@ test('dashboard navigation, world management, Library and God Gear work at phone
     assert.equal(await page.getByRole('link', { name: /Open .* Finder/ }).count(), 4);
     await page.reload();
     const saved = await persisted(page);
-    assert.ok(saved.librarians.includes('Mending'));
-    assert.equal(saved.gearProgress['Helmet|Protection IV'], true);
+    assert.ok(activeProgress(saved).librarians.includes('Mending'));
+    assert.equal(activeProgress(saved).gearProgress['Helmet|Protection IV'], true);
     assert.equal(saved.multiWorldDB.worlds.length, 2);
   });
 });
@@ -354,8 +365,8 @@ test('fresh test startup ignores and preserves shared production-style keys', as
     const afterSave = await state(page);
     delete afterSave[STATE_KEY];
     assert.deepEqual(afterSave, original);
-    assert.deepEqual((await persisted(page)).librarians, []);
-    assert.deepEqual((await persisted(page)).gearProgress, {});
+    assert.deepEqual(activeProgress(await persisted(page)).librarians, []);
+    assert.deepEqual(activeProgress(await persisted(page)).gearProgress, {});
   }, () => {
     localStorage.setItem('tc-world-db-v12', '{"profile":{"worldName":"Synthetic production sentinel"}}');
     localStorage.setItem('tc-worlds-v13', '{"worlds":[{"id":"synthetic-production-sentinel"}]}');
@@ -525,7 +536,7 @@ test('concurrent tabs serialize writes, reject the stale draft and keep it in th
   });
 });
 
-test('explicit historical migration is repeatable and progress stays global across worlds', async () => {
+test('explicit historical migration is repeatable and progress remains isolated across worlds', async () => {
   await withApp(async ({ page, dialogs }) => {
     const historical = fixture('v1.2.1-historical-sanitized');
     await expectRestored(page, dialogs, historical);
@@ -550,8 +561,8 @@ test('explicit historical migration is repeatable and progress stays global acro
     await page.waitForFunction(() => document.querySelector('#worldPicker').value === 'fixture-world-alpha');
     await page.getByRole('button', { name: /Back/ }).click();
     await page.getByRole('button', { name: /Library/ }).click();
-    assert.equal(await page.locator('#t1').isChecked(), true);
-    assert.deepEqual((await persisted(page)).gearProgress, fixture('v1.3.0').gearProgress);
+    assert.equal(await page.locator('#t1').isChecked(), false);
+    assert.deepEqual(activeProgress(await persisted(page)).gearProgress, fixture('v1.3.0').gearProgress);
   });
 });
 
@@ -760,5 +771,255 @@ test('4A modal: profile, project and phase dialogs share the behavior and fallba
     assert.ok(await page.getByRole('dialog', { name: 'Synthetic focus project' }).isVisible());
     await page.keyboard.press('Escape');
     assert.equal(await page.evaluate(() => document.activeElement.textContent), 'Open');
+  });
+});
+
+function deployedState() {
+  const { multiWorldDB, librarians, gearProgress } = fixture('v1.3.0');
+  return { storageVersion: 1, revision: 'synthetic-deployed-revision', recoveryId: null,
+    multiWorldDB, librarians, gearProgress };
+}
+
+async function writeDeployedState(page) {
+  const record = deployedState();
+  await page.evaluate(([key, record]) => localStorage.setItem(key, JSON.stringify(record)), [LEGACY_STATE_KEY, record]);
+  await page.reload();
+  return record;
+}
+
+test('5A new worlds start empty and display independent Library and Gear progress immediately', async () => {
+  await withApp(async ({ page, dialogs, setWorldName }) => {
+    await expectRestored(page, dialogs, fixture('v1.3.0'));
+    await page.getByRole('button', { name: /My World/ }).click();
+    setWorldName('Synthetic empty world');
+    await page.getByRole('button', { name: /Add World/ }).click();
+    await page.locator('#worldPicker option').nth(2).waitFor({ state: 'attached' });
+    assert.deepEqual(activeProgress(await persisted(page)), emptyProgress);
+    async function openProgress(name) {
+      await page.getByRole('button', { name: /Back/ }).click();
+      await page.getByRole('button', { name, exact: false }).click();
+    }
+    await openProgress(/Library/);
+    assert.match(await page.locator('#libraryWorld').innerText(), /Synthetic empty world/);
+    assert.equal(await page.locator('#count').innerText(), '0');
+    await page.locator('#t1').click();
+    await page.locator('#t1:checked').waitFor();
+    await openProgress(/God Gear/);
+    assert.match(await page.locator('#gearWorld').innerText(), /Synthetic empty world/);
+    assert.equal(await page.locator('#gearPct').innerText(), '0');
+    await page.locator('#g0').click();
+    await page.locator('#g0:checked').waitFor();
+    await openProgress(/My World/);
+    await page.locator('#worldPicker').selectOption({ label: 'Fixture Alpha' });
+    await page.waitForFunction(() => document.querySelector('#worldPicker').value === 'fixture-world-alpha');
+    await openProgress(/Library/);
+    assert.match(await page.locator('#libraryWorld').innerText(), /Fixture Alpha/);
+    assert.equal(await page.locator('#t1').isChecked(), false);
+    await openProgress(/God Gear/);
+    assert.equal(await page.locator('#g0').isChecked(), false);
+    await page.reload();
+    const saved = await persisted(page);
+    assert.deepEqual(saved.multiWorldDB.worlds[1].progress, emptyProgress);
+    assert.deepEqual(saved.multiWorldDB.worlds[2].progress,
+      { librarians: ['Unbreaking III'], gearProgress: { 'Helmet|Protection IV': true } });
+  });
+});
+
+test('5A archived progress survives restore and confirmed deletion can be undone', async () => {
+  await withApp(async ({ page, dialogs, setConfirmation }) => {
+    await expectRestored(page, dialogs, fixture('v1.3.0'));
+    const original = activeProgress(await persisted(page));
+    await page.getByRole('button', { name: /My World/ }).click();
+    await page.getByRole('button', { name: 'Archive World' }).click();
+    await page.locator('#worldPicker').selectOption({ label: '[Archived] Fixture Alpha' });
+    await page.waitForFunction(() => document.querySelector('#worldPicker').value === 'fixture-world-alpha');
+    await page.getByRole('button', { name: /Back/ }).click();
+    await page.getByRole('button', { name: /Library/ }).click();
+    assert.equal(await page.locator('#t0').isChecked(), true);
+    assert.equal(await page.locator('#t0').isDisabled(), true);
+    assert.match(await page.locator('#libraryWorld').innerText(), /Restore this world/);
+    await page.getByRole('button', { name: /Back/ }).click();
+    await page.getByRole('button', { name: /My World/ }).click();
+    await page.getByRole('button', { name: 'Restore World' }).click();
+    await page.getByRole('button', { name: 'Archive World' }).waitFor();
+    setConfirmation(false);
+    await page.getByRole('button', { name: 'Delete World' }).click();
+    assert.equal((await persisted(page)).multiWorldDB.worlds.length, 2);
+    setConfirmation(true);
+    await page.getByRole('button', { name: 'Delete World' }).click();
+    await page.waitForFunction(() => document.querySelector('#worldPicker').options.length === 1);
+    assert.deepEqual(activeProgress(await persisted(page)), emptyProgress);
+    await page.reload();
+    await restorePreviousState(page, dialogs);
+    assert.deepEqual(activeProgress(await persisted(page)), original);
+    assert.equal((await persisted(page)).multiWorldDB.worlds.length, 2);
+  });
+});
+
+test('5A invalid saved data disables both progress editors with recovery guidance', async () => {
+  await withApp(async ({ page }) => {
+    await page.evaluate(key => localStorage.setItem(key, '{"storageVersion":2}'), STATE_KEY);
+    await page.reload();
+    const before = await state(page);
+    await page.getByRole('button', { name: /Library/ }).click();
+    assert.equal(await page.locator('#t0').isDisabled(), true);
+    assert.match(await page.locator('#libraryWorld').innerText(), /Select or create a world.*Settings/);
+    await page.getByRole('button', { name: /Back/ }).click();
+    await page.getByRole('button', { name: /God Gear/ }).click();
+    assert.equal(await page.locator('#g0').isDisabled(), true);
+    assert.match(await page.locator('#gearWorld').innerText(), /Select or create a world.*Settings/);
+    assert.deepEqual(await state(page), before);
+  });
+});
+
+test('5A deployed saved-state migration is confirmed, cancelable and recoverable across schemas', async () => {
+  await withApp(async ({ page, dialogs, setConfirmation }) => {
+    const legacy = await writeDeployedState(page);
+    const original = await state(page);
+    assert.match(await page.locator('#storageStatus').innerText(), /globally.*Fixture Alpha/);
+    await openSettings(page);
+    setConfirmation(false);
+    await page.getByRole('button', { name: 'Migrate saved progress' }).click();
+    assert.match(dialogs.at(-1), /globally.*Fixture Alpha/);
+    assert.deepEqual(await state(page), original);
+    await importFile(page, fixture('v1.3.0'));
+    await page.waitForFunction(() => !document.querySelector('#importFile').value);
+    assert.match(dialogs.at(-1), /globally.*Fixture Alpha/);
+    assert.deepEqual(await state(page), original);
+    setConfirmation(true);
+    await page.getByRole('button', { name: 'Migrate saved progress' }).click();
+    await page.locator('#modalRoot .modal').waitFor({ state: 'detached' });
+    const migrated = await persisted(page);
+    assert.equal(migrated.storageVersion, 2);
+    assert.equal((await state(page))[LEGACY_STATE_KEY], original[LEGACY_STATE_KEY]);
+    assert.deepEqual(activeProgress(migrated), { librarians: legacy.librarians, gearProgress: legacy.gearProgress });
+    assert.deepEqual(migrated.multiWorldDB.worlds[1].progress, emptyProgress);
+    assert.deepEqual(JSON.parse((await state(page))[RECOVERY_KEY]).snapshot.state, legacy);
+    await page.reload();
+    assert.deepEqual(await persisted(page), migrated);
+    await restorePreviousState(page, dialogs);
+    assert.deepEqual(backupContents(await persisted(page)), backupContents(migrated));
+    assert.equal(JSON.parse((await state(page))[RECOVERY_KEY]).snapshot.state.storageVersion, 2);
+  });
+});
+
+test('5A failed migration state write keeps the old state and retries without duplicating progress', async () => {
+  await withApp(async ({ page, dialogs }) => {
+    const legacy = await writeDeployedState(page);
+    const original = await state(page);
+    await failWrite(page, STATE_KEY);
+    await openSettings(page);
+    const start = dialogs.length;
+    const failed = page.waitForEvent('dialog', { predicate: dialog => dialog.type() === 'alert' });
+    await page.getByRole('button', { name: 'Migrate saved progress' }).click();
+    assert.match((await failed).message(), /storage is full/);
+    assert.match(dialogs[start], /Fixture Alpha/);
+    const interrupted = await state(page);
+    assert.equal(Object.hasOwn(interrupted, STATE_KEY), false);
+    assert.equal(interrupted[LEGACY_STATE_KEY], original[LEGACY_STATE_KEY]);
+    assert.equal(JSON.parse(interrupted[RECOVERY_KEY]).committed, false);
+    await page.reload();
+    assert.deepEqual(JSON.parse((await state(page))[LEGACY_STATE_KEY]), legacy);
+    await openSettings(page);
+    await page.getByRole('button', { name: 'Migrate saved progress' }).click();
+    await page.locator('#modalRoot .modal').waitFor({ state: 'detached' });
+    assert.deepEqual((await persisted(page)).multiWorldDB.worlds[1].progress, emptyProgress);
+  });
+});
+
+test('5A invalid version 4 progress is rejected before changing saved data', async () => {
+  await withApp(async ({ page, dialogs }) => {
+    await expectRestored(page, dialogs, fixture('v1.3.0'));
+    const makeBackup = async () => ({
+      app: 'Turtle Club Bedrock Companion', exportVersion: 4,
+      multiWorldDB: (await persisted(page)).multiWorldDB
+    });
+    const invalid = await makeBackup();
+    invalid.multiWorldDB.worlds[1].progress.gearProgress['Helmet|Mending'] = 'true';
+    await expectRejected(page, dialogs, invalid, /worlds\[1\].progress.gearProgress.*true or false/);
+    const missing = await makeBackup();
+    delete missing.multiWorldDB.worlds[1].progress;
+    await expectRejected(page, dialogs, missing, /worlds\[1\].progress.*object/);
+    const mixed = await makeBackup();
+    mixed.librarians = [];
+    await expectRejected(page, dialogs, mixed, /version 4 stores progress inside each world/);
+  });
+});
+
+test('5B corrupt revised record never falls back to a valid legacy primary', async () => {
+  await withApp(async ({ page }) => {
+    await writeDeployedState(page);
+    await page.evaluate(key => localStorage.setItem(key, '{"storageVersion":2}'), STATE_KEY);
+    await page.reload();
+    const before = await state(page);
+    assert.match(await page.locator('#storageStatus').innerText(), /Saved data could not be read/);
+    await openSettings(page);
+    assert.equal(await page.getByRole('button', { name: 'Migrate saved progress' }).count(), 0);
+    assert.deepEqual(await state(page), before);
+  });
+});
+
+test('5B concurrent migration and changed legacy source cannot replace newer data', async () => {
+  await withApp(async ({ page, context }) => {
+    const legacy = await writeDeployedState(page);
+    const second = await context.newPage();
+    second.on('dialog', dialog => dialog.accept());
+    await second.goto(url);
+    await openSettings(page);
+    await openSettings(second);
+    await page.getByRole('button', { name: 'Migrate saved progress' }).click();
+    await page.locator('#modalRoot .modal').waitFor({ state: 'detached' });
+    const before = await state(page);
+    const error = second.waitForEvent('dialog', { predicate: dialog => dialog.type() === 'alert' });
+    await second.getByRole('button', { name: 'Migrate saved progress' }).click();
+    assert.match((await error).message(), /Another tab changed saved data/);
+    assert.deepEqual(await state(second), before);
+    assert.deepEqual(JSON.parse(before[LEGACY_STATE_KEY]), legacy);
+    await second.close();
+  });
+  await withApp(async ({ page }) => {
+    await writeDeployedState(page);
+    await openSettings(page);
+    await page.evaluate(key => {
+      const state = JSON.parse(localStorage.getItem(key));
+      state.revision = 'synthetic-other-tab-change';
+      localStorage.setItem(key, JSON.stringify(state));
+    }, LEGACY_STATE_KEY);
+    const before = await state(page);
+    const error = page.waitForEvent('dialog', { predicate: dialog => dialog.type() === 'alert' });
+    await page.getByRole('button', { name: 'Migrate saved progress' }).click();
+    assert.match((await error).message(), /changed the legacy saved data/);
+    assert.deepEqual(await state(page), before);
+  });
+});
+
+test('5B historical recovery remains independently available with explicit migration confirmation', async () => {
+  await withApp(async ({ page, dialogs, setConfirmation }) => {
+    const legacy = await writeDeployedState(page);
+    const history = structuredClone(legacy);
+    history.revision = 'synthetic-older-revision';
+    history.librarians = ['Unbreaking III'];
+    const record = { version: 1, id: 'synthetic-legacy-recovery', committed: true,
+      snapshot: { savedAt: '2026-01-01T12:00:00.000Z', state: history } };
+    await page.evaluate(([key, record]) => localStorage.setItem(key, JSON.stringify(record)), [LEGACY_RECOVERY_KEY, record]);
+    const before = await state(page);
+    await openSettings(page);
+    await page.getByRole('button', { name: 'Migrate saved progress' }).click();
+    await page.locator('#modalRoot .modal').waitFor({ state: 'detached' });
+    const migrated = await persisted(page);
+    assert.equal((await state(page))[LEGACY_RECOVERY_KEY], before[LEGACY_RECOVERY_KEY]);
+    await openSettings(page);
+    setConfirmation(false);
+    await page.getByRole('button', { name: 'Restore legacy recovery snapshot' }).click();
+    assert.match(dialogs.at(-1), /globally.*Fixture Alpha/);
+    assert.deepEqual(await persisted(page), migrated);
+    setConfirmation(true);
+    await page.getByRole('button', { name: 'Restore legacy recovery snapshot' }).click();
+    await page.locator('#modalRoot .modal').waitFor({ state: 'detached' });
+    assert.deepEqual(activeProgress(await persisted(page)).librarians, ['Unbreaking III']);
+    const afterRestore = await state(page);
+    assert.equal(afterRestore[LEGACY_STATE_KEY], before[LEGACY_STATE_KEY]);
+    assert.equal(afterRestore[LEGACY_RECOVERY_KEY], before[LEGACY_RECOVERY_KEY]);
+    assert.deepEqual(JSON.parse(afterRestore[RECOVERY_KEY]).snapshot.state, migrated);
   });
 });

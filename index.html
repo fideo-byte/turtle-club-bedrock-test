@@ -1,12 +1,12 @@
-<!doctype html><html><head><meta charset="utf-8"><meta name="turtle-club-release" content="1.3.1-1"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#182419"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><title>Turtle Club Bedrock Companion</title><style>
+<!doctype html><html><head><meta charset="utf-8"><meta name="turtle-club-release" content="1.3.1-2"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#182419"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><title>Turtle Club Bedrock Companion</title><style>
 :root{--bg:#101510;--panel:#182019;--card:#202a21;--line:#354438;--text:#f2f5ee;--muted:#aebbaa;--accent:#79b36a;--gold:#d6b55f;--danger:#d78373}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px system-ui}header{padding:18px 16px 12px;border-bottom:1px solid var(--line);background:var(--panel);position:sticky;top:0;z-index:5}h1{font-size:20px;margin:0}.sub{color:var(--muted);font-size:13px}main{max-width:900px;margin:auto;padding:14px 14px 80px}.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:14px}button,.btn{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:11px;cursor:pointer}.tabs button.active,.filters button.active,.primary{background:var(--accent);color:#0c140c;font-weight:800}.panel{display:none}.panel.active{display:block}.filters,.row{display:flex;gap:7px;overflow:auto;margin-bottom:12px;flex-wrap:wrap}.filters button{white-space:nowrap;padding:8px 12px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:9px}.item{text-align:left;min-height:68px}.detail,.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:12px}.pills{display:flex;flex-wrap:wrap;gap:6px}.pill{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 9px;font-size:13px}.best{border-color:var(--gold)}h2{font-size:19px;margin:0 0 10px}h3{font-size:15px;margin:16px 0 8px;color:var(--gold)}.trade,.gearcheck,.listrow{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.trade input,.gearcheck input,.check input{width:22px;height:22px;accent-color:var(--accent)}.owned{color:var(--accent)}.progress{height:10px;background:#0b0f0b;border-radius:9px;overflow:hidden}.bar{height:100%;background:var(--accent)}.kpi{font-size:28px;font-weight:800;color:var(--gold)}.avail{font-size:12px;margin-left:auto}.yes{color:var(--accent)}.no{color:#d8a27b}.summarygrid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:12px}.summarybox{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px}.doneitem{border-color:var(--accent)!important}.pct{font-size:18px;font-weight:800;color:var(--gold)}a{color:#a9d99d}input,select,textarea{width:100%;background:#0f1510;color:var(--text);border:1px solid var(--line);border-radius:9px;padding:10px;font:inherit}textarea{min-height:90px;resize:vertical}label.field{display:block;margin:10px 0}.field span{display:block;color:var(--muted);font-size:13px;margin-bottom:4px}.twocol{display:grid;grid-template-columns:1fr 1fr;gap:9px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.danger{border-color:var(--danger);color:#ffd8d1}.badge{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:3px 7px;font-size:12px;margin:2px}.project{border-left:4px solid var(--accent)}.task{border-left:4px solid var(--gold)}.mutedbox{background:#111812;border:1px dashed var(--line);padding:12px;border-radius:10px;color:var(--muted)}.right{margin-left:auto}.hidden{display:none!important}.modal{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;color:inherit;background:#000a;z-index:20;display:flex;align-items:flex-end;justify-content:center}.modal::backdrop{background:transparent}.sheet{background:var(--panel);width:min(900px,100%);max-height:92vh;overflow:auto;border-radius:18px 18px 0 0;padding:16px}.sheet h2{position:sticky;top:-16px;background:var(--panel);padding:8px 0;z-index:2}.check{display:flex;align-items:center;gap:8px;margin:7px 0}.tiny{font-size:12px}.stat4{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}.stat4 .summarybox{text-align:center}.stat4 .kpi{font-size:22px}.notice{border:1px solid var(--gold);padding:10px;border-radius:10px;margin-top:10px}.phasehead{font-weight:800;color:var(--gold)}@media(max-width:560px){.tabs{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:repeat(2,1fr)}.twocol{grid-template-columns:1fr}.stat4{grid-template-columns:repeat(2,1fr)}} .topnav{display:flex;align-items:center;gap:9px;margin-bottom:6px}.topnav button{padding:7px 10px}.hero{text-align:center;padding:28px 8px 20px;background:radial-gradient(ellipse at center,#365338 0%,#101510 75%);border-radius:18px}.hero img{width:110px;height:110px;border-radius:26px;box-shadow:0 5px 30px #0008}.hero h1{font-size:30px;letter-spacing:3px;margin:12px 0 2px}.hero p{letter-spacing:3px;color:var(--gold);margin:0}.hero small{color:var(--muted)}.homegrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}.homegrid button{text-align:left;min-height:125px;font-size:28px;background:linear-gradient(140deg,#243d29,#172319);border-color:#4d6b4c}.homegrid b,.homegrid small{display:block;font-size:18px;margin-top:9px}.homegrid small{font-size:12px;color:var(--muted);font-weight:400}.toolcard{margin-top:10px}.toolcard button{margin:5px} @media(max-width:370px){.homegrid{grid-template-columns:1fr}} </style></head><body>
-<header><div class="topnav"><button id="backBtn" onclick="goBack()" class="hidden">← Back</button><button onclick="navigate('home')">⌂ Home</button><b>Turtle Club</b><button class="right" onclick="openSettings()" aria-label="Settings">⚙</button></div><div class="sub">Bedrock Companion • v1.3.0</div></header><aside id="pwaUpdate" class="notice hidden" aria-label="App update">
+<header><div class="topnav"><button id="backBtn" onclick="goBack()" class="hidden">← Back</button><button onclick="navigate('home')">⌂ Home</button><b>Turtle Club</b><button class="right" onclick="openSettings()" aria-label="Settings">⚙</button></div><div class="sub">Bedrock Companion • v1.3.1</div></header><aside id="pwaUpdate" class="notice hidden" aria-label="App update">
   <p id="pwaUpdateMessage" role="status"></p>
   <div class="actions"><button id="pwaUpdateLater">Later</button><button id="pwaUpdateNow" class="primary">Update now</button></div>
 </aside><main><div id="pwaOfflineStatus" class="notice hidden" role="status"></div><div id="storageStatus" class="notice hidden" role="status"></div>
 <section id="home" class="panel active"><div class="hero"><img src="icon-192.png" alt="Turtle shell"><h1>TURTLE CLUB</h1><p>BEDROCK COMPANION</p><small>Plan • Track • Build • Explore</small></div><div class="homegrid"><button onclick="navigate('world')">🌎 <b>My World</b><small>Worlds • Projects • Tasks</small></button><button onclick="navigate('libs')">📚 <b>Library</b><small>Librarians • Books</small></button><button onclick="navigate('gear')">⚔️ <b>God Gear</b><small>Equipment • Progress</small></button><button onclick="navigate('tools')">🧭 <b>World Tools</b><small>Finders • Utilities</small></button></div></section>
-<section id="gear" class="panel active"><div class="card"><h2>God Gear Progress</h2><div class="kpi"><span id="gearPct">0</span>%</div><div class="progress"><div class="bar" id="gearBar"></div></div><div class="summarygrid" id="gearSummary"></div><p class="sub">Check an enchantment after it is actually applied. Librarian ownership is shown separately.</p></div><div class="filters" id="filters"></div><div class="grid" id="items"></div><div class="detail" id="detail"></div></section>
-<section id="libs" class="panel"><div class="card"><h2>Library • 16 Librarians</h2><div class="kpi"><span id="count">0</span>/16</div><div class="progress"><div class="bar" id="bar"></div></div><p class="sub">Tap trades as you lock them. Saved only on this device.</p></div><div class="card" id="trades"></div></section>
+<section id="gear" class="panel active"><div class="card"><h2>God Gear Progress</h2><p id="gearWorld" class="sub"></p><div class="kpi"><span id="gearPct">0</span>%</div><div class="progress"><div class="bar" id="gearBar"></div></div><div class="summarygrid" id="gearSummary"></div><p class="sub">Check an enchantment after it is actually applied. Librarian ownership is shown separately.</p></div><div class="filters" id="filters"></div><div class="grid" id="items"></div><div class="detail" id="detail"></div></section>
+<section id="libs" class="panel"><div class="card"><h2>Library • 16 Librarians</h2><p id="libraryWorld" class="sub"></p><div class="kpi"><span id="count">0</span>/16</div><div class="progress"><div class="bar" id="bar"></div></div><p class="sub">Tap trades as you lock them. Saved only on this device.</p></div><div class="card" id="trades"></div></section>
 <section id="world" class="panel"><div id="worldHome"></div></section>
 <section id="tools" class="panel"><div id="toolsRoot"></div></section><section id="updates" class="panel"><div class="card"><h2>Bedrock update status</h2><div class="kpi">26.52</div><p>Verification baseline for this build: <b>26.52</b>.</p><p class="sub">Update intelligence will expand in a later release. Turtle Club will flag mechanics for review rather than silently changing your build plans.</p><p><a href="https://feedback.minecraft.net/hc/en-us/sections/360001186971-Release-Changelogs" target="_blank">Official Bedrock changelogs ↗</a></p></div></section>
 </main><div id="modalRoot"></div><script>
@@ -19,52 +19,83 @@ const key=(item,ench)=>item+'|'+ench;let cat='All',sel=DATA[0],cats=['All','Armo
 function rf(){$('#filters').innerHTML=cats.map(c=>`<button class="${c===cat?'active':''}" data-c="${c}">${c}</button>`).join('');document.querySelectorAll('#filters button').forEach(b=>b.onclick=()=>{cat=b.dataset.c;rf();ri()})} function itemDone(x){return x.best.every(e=>gear[key(x.name,e)])}
 function updateGearProgress(){let total=0,done=0;DATA.forEach(x=>x.best.forEach(e=>{total++;if(gear[key(x.name,e)])done++}));let pct=total?Math.round(done/total*100):0;$('#gearPct').textContent=pct;$('#gearBar').style.width=pct+'%';$('#gearSummary').innerHTML=cats.slice(1).map(c=>{let a=DATA.filter(x=>x.cat===c),n=a.filter(itemDone).length;return `<div class="summarybox"><b>${c}</b><br><span class="pct">${n}/${a.length}</span> <span class="sub">items complete</span></div>`}).join('')}
 function ri(){let d=cat==='All'?DATA:DATA.filter(x=>x.cat===cat);$('#items').innerHTML=d.map(x=>`<button class="item ${itemDone(x)?'doneitem':''}" data-n="${x.name}"><b>${itemDone(x)?'✓ ':''}${x.name}</b><br><span class="sub">${x.cat}</span></button>`).join('');document.querySelectorAll('.item').forEach(b=>b.onclick=()=>{sel=DATA.find(x=>x.name===b.dataset.n);rd()});rd();updateGearProgress()} function pills(a){return a.map(x=>`<span class="pill">${x}</span>`).join('')}
-function rd(){let checks=sel.best.map((e,i)=>{let has=owned.includes(e);return `<div class="gearcheck"><input id="g${i}" type="checkbox" data-e="${e}" ${gear[key(sel.name,e)]?'checked':''}><label for="g${i}"><b>${e}</b></label><span class="avail ${has?'yes':'no'}">${has?'📚 Librarian owned':'○ Librarian not tracked'}</span></div>`}).join('');$('#detail').innerHTML=`<h2>${sel.name}</h2><h3>⭐ Recommended God roll</h3>${checks}<h3>Compatible / alternative enchantments</h3><div class="pills">${pills(sel.all)}</div><p class="sub">${sel.note}</p>`;document.querySelectorAll('#detail .gearcheck input').forEach(el=>el.onchange=async()=>{
+function rd(){$('#gearWorld').textContent=progressLabel();let checks=sel.best.map((e,i)=>{let has=owned.includes(e);return `<div class="gearcheck"><input id="g${i}" type="checkbox" data-e="${e}" ${!progressWorld()||progressWorld().archived?'disabled':''} ${gear[key(sel.name,e)]?'checked':''}><label for="g${i}"><b>${e}</b></label><span class="avail ${has?'yes':'no'}">${has?'📚 Librarian owned':'○ Librarian not tracked'}</span></div>`}).join('');$('#detail').innerHTML=`<h2>${sel.name}</h2><h3>⭐ Recommended God roll</h3>${checks}<h3>Compatible / alternative enchantments</h3><div class="pills">${pills(sel.all)}</div><p class="sub">${sel.note}</p>`;document.querySelectorAll('#detail .gearcheck input').forEach(el=>el.onchange=async()=>{
   const enchantment=key(sel.name,el.dataset.e), checked=el.checked;
   el.checked=!!gear[enchantment];
-  if(await commitState(candidate=>{candidate.gearProgress[enchantment]=checked}))ri();
+  if(!progressWorld()||progressWorld().archived)return;
+  await commitState(candidate=>{activeEntry(candidate.multiWorldDB).progress.gearProgress[enchantment]=checked});
 })}
-function rt(){$('#trades').innerHTML=LIBS.map((x,i)=>`<div class="trade"><input id="t${i}" type="checkbox" ${owned.includes(x)?'checked':''}><label for="t${i}" class="${owned.includes(x)?'owned':''}">Stall ${i+1}: <b>${x}</b></label></div>`).join('');document.querySelectorAll('#trades input').forEach((el,i)=>el.onchange=async()=>{
+function rt(){$('#libraryWorld').textContent=progressLabel();$('#trades').innerHTML=LIBS.map((x,i)=>`<div class="trade"><input id="t${i}" type="checkbox" ${!progressWorld()||progressWorld().archived?'disabled':''} ${owned.includes(x)?'checked':''}><label for="t${i}" class="${owned.includes(x)?'owned':''}">Stall ${i+1}: <b>${x}</b></label></div>`).join('');document.querySelectorAll('#trades input').forEach((el,i)=>el.onchange=async()=>{
   const trade=LIBS[i], checked=el.checked;
   el.checked=owned.includes(trade);
-  if(await commitState(candidate=>{
-    candidate.librarians=checked?[...new Set([...candidate.librarians,trade])]
-      :candidate.librarians.filter(value=>value!==trade);
-  })){rt();rd()}
+  if(!progressWorld()||progressWorld().archived)return;
+  await commitState(candidate=>{
+    const progress=activeEntry(candidate.multiWorldDB).progress;
+    progress.librarians=checked?[...new Set([...progress.librarians,trade])]
+      :progress.librarians.filter(value=>value!==trade);
+  });
 });$('#count').textContent=owned.length;$('#bar').style.width=(owned.length/16*100)+'%'}
-// These keys belong to the test deployment. Shared legacy keys are never consulted.
-const STATE_KEY='turtle-club:bedrock-test:state:v1';
-const RECOVERY_KEY='turtle-club:bedrock-test:recovery:v1';
+// Deployment and schema isolation. The older test keys are read-only here.
+const STATE_KEY='turtle-club:bedrock-test:state:v2';
+const RECOVERY_KEY='turtle-club:bedrock-test:recovery:v2';
+const LEGACY_STATE_KEY='turtle-club:bedrock-test:state:v1';
+const LEGACY_RECOVERY_KEY='turtle-club:bedrock-test:recovery:v1';
 const WRITE_LOCK='turtle-club:bedrock-test:write';
-let savedRaw=null, savedState=null, storageProblem='', saving=false;
+let savedRaw=null, legacyRaw=null, savedState=null, storageProblem='', saving=false;
 let multi,db;
+const blankProgress=()=>({librarians:[],gearProgress:{}});
+const activeEntry=model=>model.worlds.find(world=>world.id===model.activeWorldId);
+
+function progressWorld(){
+  return !storageProblem&&savedState?.storageVersion!==1 ? activeEntry(multi) : null;
+}
+
+function progressLabel(){
+  const world=progressWorld();
+  if(!world)return 'Select or create a world to track progress. If migration or recovery is pending, open Settings.';
+  return 'Active world: '+worldName(world)+(world.archived?' (archived). Restore this world to change progress.':'');
+}
+
+function worldName(world){return world.data.profile.worldName||'Unnamed World'}
+function refreshProgress(){rt();ri()}
+
 
 function freshDB(){return {dataVersion:2,profile:{worldName:'',edition:'Bedrock',version:'',seed:'',locations:[]},projects:[],tasks:[],phases:[],archive:[],lastBackup:null,migrations:{},createdAt:now(),updatedAt:now()}}
 
 function freshState(){
   const worldId=id();
   return {
-    storageVersion:1, revision:id(), recoveryId:null,
-    multiWorldDB:{schemaVersion:3,activeWorldId:worldId,
-      worlds:[{id:worldId,archived:false,data:freshDB()}],createdAt:now(),migratedFrom:'fresh'},
-    librarians:[],gearProgress:{}
+    storageVersion:2, revision:id(), recoveryId:null,
+    multiWorldDB:{schemaVersion:4,activeWorldId:worldId,
+      worlds:[{id:worldId,archived:false,data:freshDB(),progress:blankProgress()}],createdAt:now(),migratedFrom:'fresh'}
   };
 }
 
 function validateSavedState(state){
   backupObject(state,'Saved data');
-  backupChoice(state.storageVersion,'Saved data version',[1]);
+  backupChoice(state.storageVersion,'Saved data version',[1,2]);
   backupId(state.revision,'Saved revision');
   if(state.recoveryId!==null)backupId(state.recoveryId,'Recovery identifier');
-  normalizeBackup({app:'Turtle Club Bedrock Companion',exportVersion:3,
-    multiWorldDB:state.multiWorldDB,librarians:state.librarians,gearProgress:state.gearProgress});
+  if(state.storageVersion===2&&(Object.hasOwn(state,'librarians')||Object.hasOwn(state,'gearProgress'))){
+    invalidBackup('Saved data','version 2 stores progress inside each world.');
+  }
+  normalizeBackup(backupForState(state));
 }
 
 function displayState(state){
   multi=state.multiWorldDB;
-  db=multi.worlds.find(world=>world.id===multi.activeWorldId).data;
-  owned=state.librarians;
-  gear=state.gearProgress;
+  const world=activeEntry(multi);
+  db=world.data;
+  const progress=state.storageVersion===1?state:world.progress;
+  owned=progress.librarians;
+  gear=progress.gearProgress;
+}
+
+function readState(raw,version){
+  const state=JSON.parse(raw);
+  validateSavedState(state);
+  backupChoice(state.storageVersion,'Saved data version',[version]);
+  return state;
 }
 
 function loadState(){
@@ -72,30 +103,36 @@ function loadState(){
   try{
     savedRaw=localStorage.getItem(STATE_KEY);
     if(savedRaw!==null){
-      const candidate=JSON.parse(savedRaw);
-      validateSavedState(candidate);
-      savedState=candidate;
+      savedState=readState(savedRaw,2);
     }else{
       const recoveryRaw=localStorage.getItem(RECOVERY_KEY);
-      if(recoveryRaw!==null){
-        const recovery=JSON.parse(recoveryRaw);
-        if(recovery.committed||recovery.snapshot||recovery.previous){
-          storageProblem='The saved state is missing. This empty view is unsaved. Use Settings to restore a previous state or import a backup.';
-        }
+      const recovery=recoveryRaw===null?null:JSON.parse(recoveryRaw);
+      if(recovery&&(recovery.committed||recovery.snapshot?.state?.storageVersion===2||recovery.previous)){
+        storageProblem='The saved state is missing. This empty view is unsaved. Use Settings to restore a previous state or import a backup.';
+      }else{
+        // An interrupted first write may leave an uncommitted journal. Nothing
+        // migrates until the user confirms again and the source is rechecked.
+        legacyRaw=localStorage.getItem(LEGACY_STATE_KEY);
+        if(legacyRaw!==null)savedState=readState(legacyRaw,1);
       }
     }
-  }catch(error){
-    storageProblem=savedRaw===null
-      ? 'Browser storage could not be read. This empty view is unsaved. Reopen the app after allowing browser storage.'
-      : 'Saved data could not be read. This empty view is unsaved. Use Settings to download the unreadable record or restore a valid backup.';
+  }catch{
+    if(savedRaw!==null){
+      storageProblem='Saved data could not be read. This empty view is unsaved. Use Settings to download the unreadable record or restore a valid backup.';
+    }else if(legacyRaw!==null){
+      storageProblem='Legacy saved data could not be read. It has been retained. Use Settings to import a valid backup.';
+    }else{
+      storageProblem='Browser storage could not be read. This empty view is unsaved. Reopen the app after allowing browser storage.';
+    }
   }
   displayState(savedState||empty);
 }
 
 function showStorageStatus(){
   const notice=$('#storageStatus');
-  notice.textContent=storageProblem;
-  notice.classList.toggle('hidden',!storageProblem);
+  const pending=savedState?.storageVersion===1;
+  notice.textContent=storageProblem||(pending?'Previous versions stored progress globally. Open Settings to assign it to '+worldName(activeEntry(multi))+'.':'');
+  notice.classList.toggle('hidden',!storageProblem&&!pending);
 }
 
 function readableStorageError(error){
@@ -104,8 +141,8 @@ function readableStorageError(error){
   return error.message||'Browser storage could not be accessed.';
 }
 
-function readRecovery(current){
-  const raw=localStorage.getItem(RECOVERY_KEY);
+function readRecovery(current,key=RECOVERY_KEY){
+  const raw=localStorage.getItem(key);
   if(raw===null)return null;
   const entry=JSON.parse(raw);
   backupObject(entry,'Recovery record');
@@ -122,6 +159,17 @@ function readRecovery(current){
   return snapshot;
 }
 
+function readLegacyRecovery(){
+  const raw=localStorage.getItem(LEGACY_STATE_KEY);
+  let current=null;
+  if(raw!==null){
+    try{current=readState(raw,1)}catch{} // A valid snapshot can recover a damaged primary.
+  }
+  const snapshot=readRecovery(current,LEGACY_RECOVERY_KEY);
+  if(snapshot)backupChoice(snapshot.state.storageVersion,'Legacy snapshot version',[1]);
+  return snapshot;
+}
+
 async function commitState(change,{replacement=false,expectedRaw=savedRaw}={}){
   if(saving){alert('A save is already in progress. Wait and try again.');return false}
   if(!navigator.locks){alert('This browser cannot safely coordinate saved changes. Use a browser with Web Locks.');return false}
@@ -133,8 +181,14 @@ async function commitState(change,{replacement=false,expectedRaw=savedRaw}={}){
       }
       if(storageProblem&&!replacement)throw Error(storageProblem);
       const current=savedState;
+      if(current?.storageVersion===1){
+        if(!replacement)throw Error('Open Settings to migrate saved progress before editing.');
+        if(localStorage.getItem(LEGACY_STATE_KEY)!==legacyRaw){
+          throw Error('Another tab changed the legacy saved data. Reopen the app and review it before migrating.');
+        }
+      }
       const candidate=structuredClone(current||{
-        storageVersion:1,revision:id(),recoveryId:null,multiWorldDB:multi,librarians:owned,gearProgress:gear
+        storageVersion:2,revision:id(),recoveryId:null,multiWorldDB:multi
       });
       change(candidate,current);
       candidate.revision=id();
@@ -148,6 +202,7 @@ async function commitState(change,{replacement=false,expectedRaw=savedRaw}={}){
         if(storageProblem&&expectedRaw!==null)recovery.unreadable=expectedRaw;
       }
       validateSavedState(candidate);
+      backupChoice(candidate.storageVersion,'Saved data version',[2]);
       const raw=JSON.stringify(candidate);
       if(recovery)localStorage.setItem(RECOVERY_KEY,JSON.stringify(recovery));
       localStorage.setItem(STATE_KEY,raw);
@@ -165,6 +220,7 @@ async function commitState(change,{replacement=false,expectedRaw=savedRaw}={}){
     storageProblem='';
     displayState(savedState);
     showStorageStatus();
+    refreshProgress();
     return true;
   }catch(error){
     alert('Could not save. '+readableStorageError(error));
@@ -209,7 +265,7 @@ async function createWorld(){
   const name=prompt('New world name');
   if(!name||!name.trim())return;
   if(await commitState(candidate=>{
-    const world={id:id(),archived:false,data:freshDB()};
+    const world={id:id(),archived:false,data:freshDB(),progress:blankProgress()};
     world.data.profile.worldName=name.trim();
     candidate.multiWorldDB.worlds.push(world);
     candidate.multiWorldDB.activeWorldId=world.id;
@@ -234,7 +290,29 @@ async function archiveWorld(){
     renderTools();
   }
 }
-function worldPicker(){return `<label class="field"><span>Active world</span><select id="worldPicker"></select></label><div class="row"><button onclick="createWorld()">＋ Add World</button><button onclick="openProfile()">Edit World</button><button onclick="archiveWorld()">Archive World</button></div>`}
+async function restoreWorld(){
+  if(!activeEntry(multi).archived)return;
+  if(await commitState(candidate=>{activeEntry(candidate.multiWorldDB).archived=false})){
+    renderWorld();
+    renderTools();
+  }
+}
+
+async function deleteWorld(){
+  if(multi.worlds.length<2){alert('Create another world before deleting this one.');return}
+  const world=activeEntry(multi);
+  if(!confirm('Delete '+worldName(world)+' and its progress? Settings can restore the previous saved state.'))return;
+  if(await commitState(candidate=>{
+    if(candidate.storageVersion!==2)throw Error('Migrate saved progress before deleting a world.');
+    const model=candidate.multiWorldDB;
+    model.worlds=model.worlds.filter(item=>item.id!==world.id);
+    model.activeWorldId=(model.worlds.find(item=>!item.archived)||model.worlds[0]).id;
+  },{replacement:true})){
+    renderWorld();
+    renderTools();
+  }
+}
+function worldPicker(){return `<label class="field"><span>Active world</span><select id="worldPicker"></select></label><div class="row"><button onclick="createWorld()">＋ Add World</button><button onclick="openProfile()">Edit World</button>${activeEntry(multi).archived?'<button onclick="restoreWorld()">Restore World</button>':'<button onclick="archiveWorld()">Archive World</button>'}<button class="danger" onclick="deleteWorld()">Delete World</button></div>`}
 // v1.2.2: World Profile values are local-only. No world-specific recovery values are shipped in public source.
 let worldView='dashboard', worldFilter='Open', searchText=''; function statusBadge(s){return `<span class="badge">${esc(s)}</span>`} function priorityBadge(s){return `<span class="badge">${esc(s||'Normal')}</span>`}
 function renderWorld(){let root=$('#worldHome');if(!root)return;let open=db.tasks.filter(t=>!t.archived&&t.status!=='Complete'),blocked=open.filter(t=>t.status==='Blocked'),done=db.tasks.filter(t=>!t.archived&&t.status==='Complete'),activeP=db.projects.filter(p=>!p.archived&&p.status!=='Complete');root.innerHTML=`<div class="card">${worldPicker()}<div class="row"><button class="primary" onclick="openTask()">＋ Quick Task</button><button onclick="openProject()">＋ Project</button><button onclick="openProfile()">🌎 World Profile</button></div><div class="stat4"><div class="summarybox"><div class="kpi">${activeP.length}</div><span class="sub">Active projects</span></div><div class="summarybox"><div class="kpi">${open.length}</div><span class="sub">Open tasks</span></div><div class="summarybox"><div class="kpi">${blocked.length}</div><span class="sub">Blocked</span></div><div class="summarybox"><div class="kpi">${done.length}</div><span class="sub">Completed</span></div></div><div class="filters"><button class="${worldView==='dashboard'?'active':''}" onclick="worldView='dashboard';renderWorld()">Projects</button><button class="${worldView==='tasks'?'active':''}" onclick="worldView='tasks';renderWorld()">All Tasks</button><button class="${worldView==='locations'?'active':''}" onclick="worldView='locations';renderWorld()">Locations</button><button class="${worldView==='archive'?'active':''}" onclick="worldView='archive';renderWorld()">Archive</button></div></div>${worldView==='dashboard'?projectsHTML():worldView==='tasks'?tasksHTML():worldView==='locations'?locationsHTML():archiveHTML()}`;
@@ -455,26 +533,58 @@ function openProfile(){let p=db.profile;modal(`<h2>Private World Profile</h2><di
   },closeModal);
 }}
 function locFields(x={},i='new'){return `<div class="card" style="padding:10px"><input type="hidden" name="locId" value="${esc(x.id||'')}"><label class="field"><span>Name</span><input name="locName" value="${esc(x.name||'')}"></label><div class="twocol"><label class="field"><span>Dimension</span><select name="locDim">${opts(['Overworld','Nether','End'],x.dimension||'Overworld')}</select></label><label class="field"><span>Coordinates</span><input name="locCoords" value="${esc(x.coords||'')}"></label></div><label class="field"><span>Notes</span><input name="locNotes" value="${esc(x.notes||'')}"></label></div>`} function addLoc(){$('#locs').insertAdjacentHTML('beforeend',locFields())}
-function allBackup(){return {app:'Turtle Club Bedrock Companion',exportVersion:3,exportedAt:now(),multiWorldDB:multi,librarians:owned,gearProgress:gear}}
+function backupForState(state){
+  const legacy=state.storageVersion===1;
+  return {app:'Turtle Club Bedrock Companion',exportVersion:legacy?3:4,exportedAt:now(),
+    multiWorldDB:state.multiWorldDB,...(legacy?{librarians:state.librarians,gearProgress:state.gearProgress}:{})};
+}
+function allBackup(){return backupForState(savedState||{storageVersion:2,multiWorldDB:multi})}
+
+function assignWorldProgress(candidate,model){
+  candidate.storageVersion=2;
+  candidate.multiWorldDB=model;
+  delete candidate.librarians;
+  delete candidate.gearProgress;
+}
+
+function migrationDescription(model){
+  const world=activeEntry(model);
+  return 'Previous versions stored Library and God Gear progress globally. Assign it to '+worldName(world)
+    +(world.archived?' (archived)':'')+'; other worlds will start with zero progress.';
+}
+
+async function migrateSavedProgress(){
+  const previous=savedState;
+  if(previous?.storageVersion!==1)return;
+  const model=normalizeBackup(backupForState(previous));
+  if(!confirm(migrationDescription(model)))return;
+  if(await commitState(candidate=>assignWorldProgress(candidate,model),{replacement:true})){
+    refreshAfterRestore('World progress migrated. The previous state is available in Settings.');
+  }
+}
 function openSettings(){
-  let snapshot=null, recoveryMessage='No previous saved state is available.';
+  let snapshot=null, legacySnapshot=null, recoveryMessage='No previous saved state is available.';
   try{
     snapshot=readRecovery(savedState);
     if(snapshot)recoveryMessage='Snapshot saved '+new Date(snapshot.savedAt).toLocaleString()+'.';
   }catch{
     recoveryMessage='The recovery record could not be read.';
   }
-  modal(`<h2>⚙ Settings</h2><p>Version 1.3.0 • Offline-first • Data saved on this device</p>
+  try{legacySnapshot=readLegacyRecovery()}catch{}
+  modal(`<h2>⚙ Settings</h2><p>Version 1.3.1 • Offline-first • Data saved on this device</p>
     <div class="actions"><button class="primary" onclick="exportBackup()" ${storageProblem?'disabled':''}>⬇ Export all-world backup</button>
     <button onclick="$('#importFile').click()">⬆ Restore backup</button><input class="hidden" id="importFile" type="file" accept="application/json,.json" onchange="importBackup(this.files[0])"></div>
+    ${savedState?.storageVersion===1?'<button onclick="migrateSavedProgress()">Migrate saved progress</button>':''}
     <h3>Recovery</h3><p class="sub">Restore worlds, Library and God Gear together. ${esc(recoveryMessage)}</p>
     <div class="actions"><button id="restorePrevious" ${snapshot?'':'disabled'}>Restore previous state</button>
-    ${storageProblem&&savedRaw!==null?'<button id="downloadUnreadable">Download unreadable saved data</button>':''}</div>
+    ${storageProblem&&savedRaw!==null?'<button id="downloadUnreadable">Download unreadable saved data</button>':''}
+    ${legacySnapshot?'<button id="restoreLegacyPrevious">Restore legacy recovery snapshot</button>':''}</div>
     <button id="showPwaUpdate" ${waitingUpdate?'':'hidden'}>Show app update</button>
     <h3>Preferences</h3><p class="sub">Family synchronization is not enabled. Each device has its own data.</p>
     <button onclick="navigate('updates');closeModal()">Bedrock update notes</button><button onclick="closeModal()">Close</button>`);
   $('#showPwaUpdate').addEventListener('click',()=>{closeModal();renderUpdate(true)});
   if(snapshot)$('#restorePrevious').addEventListener('click',()=>restorePrevious(snapshot));
+  if(legacySnapshot)$('#restoreLegacyPrevious').addEventListener('click',()=>restorePrevious(legacySnapshot,true));
   $('#downloadUnreadable')?.addEventListener('click',()=>downloadData(savedRaw,'turtle-club-unreadable-state.json'));
 }
 function openBackup(){openSettings()}
@@ -642,17 +752,19 @@ function normalizeBackup(backup){
   if(backup.app!=='Turtle Club Bedrock Companion'){
     invalidBackup('Backup','not a Turtle Club Bedrock Companion backup.');
   }
-  backupChoice(backup.exportVersion,'Backup version',[1,3]);
+  backupChoice(backup.exportVersion,'Backup version',[1,3,4]);
   optionalBackupField(backup,'exportedAt','Backup',backupTimestamp);
   let multiWorld;
-  if(backup.exportVersion===3){
+  if(backup.exportVersion!==1){
     multiWorld=backup.multiWorldDB;
     const path='multiWorldDB';
     backupObject(multiWorld,path);
-    backupChoice(multiWorld.schemaVersion,path+'.schemaVersion',[3]);
+    backupChoice(multiWorld.schemaVersion,path+'.schemaVersion',[backup.exportVersion]);
     const worlds=backupRecords(multiWorld.worlds,path+'.worlds',(world,itemPath)=>{
       backupBoolean(world.archived,itemPath+'.archived');
       validateBackupWorld(world.data,itemPath+'.data');
+      if(backup.exportVersion===4)validateProgress(world.progress,itemPath+'.progress');
+      else if(Object.hasOwn(world,'progress'))invalidBackup(itemPath+'.progress','requires backup version 4.');
     });
     backupReference(multiWorld.activeWorldId,path+'.activeWorldId',worlds);
     optionalBackupField(multiWorld,'createdAt',path,backupTimestamp);
@@ -667,27 +779,40 @@ function normalizeBackup(backup){
       worlds:[{id:worldId,archived:false,data:backup.worldDB}],migratedFrom:'backup-v1'};
   }
 
-  backupArray(backup.librarians,'librarians');
+  if(backup.exportVersion===4){
+    if(Object.hasOwn(backup,'librarians')||Object.hasOwn(backup,'gearProgress')){
+      invalidBackup('Backup','version 4 stores progress inside each world.');
+    }
+    return multiWorld;
+  }
+  validateProgress(backup);
+  return {...multiWorld,schemaVersion:4,worlds:multiWorld.worlds.map(world=>({
+    ...world,progress:world.id===multiWorld.activeWorldId
+      ? {librarians:backup.librarians,gearProgress:backup.gearProgress} : blankProgress()
+  }))};
+}
+
+function validateProgress(progress,path=''){
+  const prefix=path?path+'.':'';
+  backupObject(progress,path||'Backup progress');
+  backupArray(progress.librarians,prefix+'librarians');
   const acquired=new Set();
-  backup.librarians.forEach((trade,index)=>{
-    const path='librarians['+index+']';
+  progress.librarians.forEach((trade,index)=>{
+    const path=prefix+'librarians['+index+']';
     backupChoice(trade,path,LIBS);
     if(acquired.has(trade))invalidBackup(path,'duplicate librarian trade.');
     acquired.add(trade);
   });
-  backupObject(backup.gearProgress,'gearProgress');
+  backupObject(progress.gearProgress,prefix+'gearProgress');
   const gearKeys=new Set(DATA.flatMap(item=>item.best.map(enchantment=>key(item.name,enchantment))));
-  Object.entries(backup.gearProgress).forEach(([gearKey,value],index)=>{
-    const path='gearProgress entry '+(index+1);
+  Object.entries(progress.gearProgress).forEach(([gearKey,value],index)=>{
+    const path=prefix+'gearProgress entry '+(index+1);
     if(!gearKeys.has(gearKey))invalidBackup(path,'unknown equipment or enchantment.');
     backupBoolean(value,path);
   });
-  return multiWorld;
 }
 function refreshAfterRestore(message){
   closeModal();
-  rt();
-  ri();
   renderWorld();
   renderTools();
   alert(message);
@@ -707,11 +832,10 @@ async function importBackup(file){
     const detail=storageProblem&&expectedRaw!==null
       ? 'This explicitly replaces the unreadable test data. Download that record first if you want a separate copy.'
       : 'This replaces the current worlds, Library and God Gear. Export a backup first.';
-    if(!confirm(`Restore ${worlds.worlds.length} world(s)? ${detail}`))return;
+    const migration=backup.exportVersion===4?'':(' '+migrationDescription(worlds));
+    if(!confirm(`Restore ${worlds.worlds.length} world(s)? ${detail}${migration}`))return;
     const ok=await commitState(candidate=>{
-      candidate.multiWorldDB=worlds;
-      candidate.librarians=backup.librarians;
-      candidate.gearProgress=backup.gearProgress;
+      assignWorldProgress(candidate,worlds);
     },{replacement:true,expectedRaw});
     if(ok)refreshAfterRestore('Backup restored. Verify your worlds, Library, and God Gear.');
   }catch(error){
@@ -721,16 +845,16 @@ async function importBackup(file){
   }
 }
 
-async function restorePrevious(snapshot){
-  if(!confirm('Restore previous state? This replaces your current worlds, Library and God Gear together.'))return;
+async function restorePrevious(snapshot,fromLegacy=false){
+  const model=normalizeBackup(backupForState(snapshot.state));
+  const migration=snapshot.state.storageVersion===1?' '+migrationDescription(model):'';
+  if(!confirm('Restore previous state? This replaces your current worlds, Library and God Gear together.'+migration))return;
   const ok=await commitState((candidate,current)=>{
-    const latest=readRecovery(current);
+    const latest=fromLegacy?readLegacyRecovery():readRecovery(current);
     if(!latest||JSON.stringify(latest)!==JSON.stringify(snapshot)){
       throw Error('The recovery snapshot changed. Reopen Settings and review it before trying again.');
     }
-    candidate.multiWorldDB=latest.state.multiWorldDB;
-    candidate.librarians=latest.state.librarians;
-    candidate.gearProgress=latest.state.gearProgress;
+    assignWorldProgress(candidate,model);
   },{replacement:true});
   if(ok)refreshAfterRestore('Previous state restored. Worlds, Library and God Gear were restored together.');
 }

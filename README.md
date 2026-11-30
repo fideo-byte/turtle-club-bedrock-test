@@ -65,3 +65,27 @@ An installed version serves its own cached HTML while the next worker prepares a
 The manifest retains the existing effective install ID at `/turtle-club-bedrock-test/`, relative start URL, standalone display, and original icons. Explicit scope is the test directory. The app name and icon are shared branding, so launcher labels can look alike even though the installed identity is path-specific.
 
 For each new shell, increment both `RELEASE` in `sw.js` and the `turtle-club-release` HTML metadata together. Serve the complete set together under the test path. An incomplete or mismatched release leaves the previous worker active. Run `node --test tests/*.test.cjs` with the Chromium setup described above. The PWA suite serves the test path on loopback, creates synthetic sibling caches and releases, and compares dashboard screenshots to the approved baseline. Android Chrome and installed-PWA acceptance require real-device testing.
+
+## V1.3.1 Phase 5A world-specific progress
+
+Library acquisitions and God Gear completion now belong to the selected world. Catalogs and application settings stay global. New worlds start empty. Archived worlds remain selectable for review. Restore an archived world to edit its progress. Deleting a world requires confirmation and captures a recovery snapshot first. The app requires a world to remain.
+
+The revised test app writes to `turtle-club:bedrock-test:state:v2` and `turtle-club:bedrock-test:recovery:v2`. It retains the shared test write lock so it can check both the revised destination and a pending legacy source before committing. The JSON state envelope advances to `storageVersion: 2`. Its `multiWorldDB.schemaVersion` is 4 and each `worlds[]` entry contains its existing `id`, `archived` and `data` plus `progress: { librarians, gearProgress }`. The version 4 export uses that same multi-world structure. Its envelope has `app`, `exportVersion: 4`, `exportedAt` and `multiWorldDB`. Global progress fields are absent. Releases accepting only backup versions 1 or 3 cannot import version 4.
+
+V1.2.1 imports use backup version 1. V1.3.0 and the deployed V1.3.1 release use backup version 3. For either legacy format, the confirmation names the active destination world and explains that other worlds start empty. Settings offers **Migrate saved progress** for an existing version 1 stored record. Until confirmed, the original is readable and exportable in its original version 3 format, and edits are blocked. Cancellation leaves both records untouched. A confirmed migration stages the original record in the recovery journal before committing version 2. An interrupted write can be retried. Settings offers **Restore legacy recovery snapshot** when the older journal contains a valid snapshot. Confirm the destination world and replacement to restore it. The revised recovery journal remains separate. A restore creates a new snapshot of the state it replaces. The page never adopts legacy shared-origin keys.
+
+Complete the worker update before migrating. Release `1.3.1-1` uses the original `:state:v1` and `:recovery:v1` keys. The revised release leaves those records untouched. A valid revised record takes precedence on return, even if the older release created or restored different data during rollback. An invalid revised record opens recovery without automatically falling back to legacy data. Export work done during rollback from the older release if you need to retain it. Importing that backup into the revised release is a confirmed replacement, with a revised recovery snapshot. There is no automatic merge or downgrade conversion. The visible version is V1.3.1 and the HTML and worker release markers are both `1.3.1-2`. Cache ownership and manifest identity carry forward.
+
+### Revised regression expectations
+
+- Legacy import checks still compare the world records and historical values, and now check progress inside the destination world. Export round trips expect version 4 and verify that a second world receives no copied progress.
+- Dashboard workflow and fresh-install assertions read the active world's progress. The switching regression now expects progress to stay separate between worlds. Recovery comparisons include progress through the complete multi-world record.
+- Offline saves assert progress in the selected world and empty progress in the other world. The synthetic update tests start at `1.3.1-2` and stage `1.3.1-3`. A separate test exercises the actual deployed `1.3.1-1` to `1.3.1-2` update.
+- Dashboard screenshot comparisons apply only the intentional version-label correction to the baseline before checking pixel equality at both sizes.
+
+
+### Rollback and forward recovery
+
+1. Export and verify a version 4 backup before a rollback. Preserve the browser profile to keep both recovery journals.
+2. If the hosted app is reverted, the older release reads and writes its own older records. Version 4 backups must be restored with the revised release. Export any new rollback-period work separately using the older app.
+3. Return to the revised release and confirm the latest revised progress is visible. Use the version 4 backup if revised storage needs recovery. A missing or corrupted record may still require explicit recovery. Both namespaces remain subject to browser eviction and same-origin access.

@@ -9,13 +9,18 @@ const { chromium } = require(process.env.PHASE1_PLAYWRIGHT || 'playwright');
 const root = path.join(__dirname, '..');
 const appPath = '/turtle-club-bedrock-test/';
 const cachePrefix = 'tc:bedrock-test:shell:';
-const stateKey = 'turtle-club:bedrock-test:state:v1';
-const recoveryKey = 'turtle-club:bedrock-test:recovery:v1';
-const release = '1.3.1-1';
-const nextRelease = '1.3.1-2';
+const stateKey = 'turtle-club:bedrock-test:state:v2';
+const recoveryKey = 'turtle-club:bedrock-test:recovery:v2';
+const legacyKeys = ['turtle-club:bedrock-test:state:v1', 'turtle-club:bedrock-test:recovery:v1'];
+const release = '1.3.1-2';
+const nextRelease = '1.3.1-3';
+const deployedRelease = '1.3.1-1';
+const deployedCommit = '44c8638bb56a9d52883ac5e53339900e03b4a6c2';
 const baseline = 'dda035a35e5ffdf6461983351c141a1cc6d1a652';
 const app = readFileSync(path.join(root, 'index.html'), 'utf8');
 const worker = readFileSync(path.join(root, 'sw.js'), 'utf8');
+const deployedApp = execFileSync('git', ['show', deployedCommit + ':index.html'], { cwd: root });
+const deployedWorker = execFileSync('git', ['show', deployedCommit + ':sw.js'], { cwd: root });
 const manifest = readFileSync(path.join(root, 'manifest.webmanifest'));
 const assets = new Map([
   ['manifest.webmanifest', ['application/manifest+json', manifest]],
@@ -37,11 +42,11 @@ function serve(request, response) {
   const url = new URL(request.url, origin);
   if (url.pathname === appPath || url.pathname === appPath + 'index.html') {
     response.writeHead(200, { 'Content-Type': 'text/html', 'Cache-Control': 'no-store' });
-    return response.end(app.replace(release, shellRelease));
+    return response.end(shellRelease === deployedRelease ? deployedApp : app.replace(release, shellRelease));
   }
   if (url.pathname === appPath + 'sw.js') {
     response.writeHead(200, { 'Content-Type': 'text/javascript', 'Cache-Control': 'no-store' });
-    return response.end(worker.replace(release, servedRelease));
+    return response.end(servedRelease === deployedRelease ? deployedWorker : worker.replace(release, servedRelease));
   }
   const name = url.pathname.startsWith(appPath) && url.pathname.slice(appPath.length);
   if (assets.has(name) && name !== missing) {
@@ -106,7 +111,9 @@ async function start(page) {
 }
 
 const cacheNames = page => page.evaluate(() => caches.keys());
-const savedRecords = page => page.evaluate(keys => keys.map(key => localStorage.getItem(key)), [stateKey, recoveryKey]);
+const records = (page, keys) => page.evaluate(keys => keys.map(key => localStorage.getItem(key)), keys);
+const savedRecords = page => records(page, [stateKey, recoveryKey]);
+const legacyRecords = page => records(page, legacyKeys);
 const shellVersion = page => page.locator('meta[name="turtle-club-release"]').getAttribute('content');
 const settings = page => page.getByRole('button', { name: 'Settings', exact: true }).click();
 const back = page => page.getByRole('button', { name: 'Back', exact: false }).click();
@@ -154,7 +161,7 @@ test('worker scope and cache cleanup only affect its own release caches', async 
   });
 });
 
-test('offline startup, internal navigation, and saved world and global progress', async () => {
+test('offline startup, internal navigation, and per-world progress', async () => {
   await withPwa(async ({ page, context }) => {
     await start(page);
     await context.setOffline(true);
@@ -180,8 +187,9 @@ test('offline startup, internal navigation, and saved world and global progress'
     const saved = JSON.parse((await savedRecords(freshWindow))[0]);
     assert.deepEqual(await savedRecords(freshWindow), offlineState);
     assert.equal(saved.multiWorldDB.worlds.length, 2);
-    assert.deepEqual(saved.librarians, ['Mending']);
-    assert.deepEqual(saved.gearProgress, { 'Helmet|Protection IV': true });
+    const active = saved.multiWorldDB.worlds.find(world => world.id === saved.multiWorldDB.activeWorldId);
+    assert.deepEqual(active.progress, { librarians: ['Mending'], gearProgress: { 'Helmet|Protection IV': true } });
+    assert.deepEqual(saved.multiWorldDB.worlds[0].progress, { librarians: [], gearProgress: {} });
   });
 });
 
@@ -330,7 +338,7 @@ test('dashboard matches the approved baseline at mobile and desktop widths', asy
     const context = await browser.newContext({ viewport });
     try {
       const before = await context.newPage();
-      await before.route(origin + appPath, route => route.fulfill({ contentType: 'text/html', body: original.toString().replace("navigator.serviceWorker.register('./sw.js')", 'void 0') }));
+      await before.route(origin + appPath, route => route.fulfill({ contentType: 'text/html', body: original.toString().replace("Companion • v1.3.0", "Companion • v1.3.1").replace("navigator.serviceWorker.register('./sw.js')", 'void 0') }));
       await before.goto(origin + appPath);
       const approvedScreenshot = await before.screenshot();
       await before.close();
@@ -377,4 +385,115 @@ test('public shell assets do not contain the known fixture profiles or backup re
     }
   }
   assert.doesNotMatch(shell, /tests\/fixtures\/|v1\.2\.1-historical-sanitized\.json/);
+});
+
+test('actual deployed 1.3.1-1 updates to 1.3.1-2 with data and recovery retained', async () => {
+  await withPwa(async ({ page, context }) => {
+    servedRelease = shellRelease = deployedRelease;
+    await start(page);
+    await restoreFixture(page, 'v1.2.1');
+    await restoreFixture(page, 'v1.3.0');
+    const before = await legacyRecords(page);
+    assert.equal(JSON.parse(before[0]).storageVersion, 1);
+    assert.ok(before[1]);
+    servedRelease = shellRelease = release;
+    await page.evaluate(async () => (await navigator.serviceWorker.ready).update());
+    await page.getByRole('button', { name: 'Update now' }).waitFor();
+    assert.equal(await shellVersion(page), deployedRelease);
+    await Promise.all([page.waitForEvent('load'), page.getByRole('button', { name: 'Update now' }).click()]);
+    assert.equal(await shellVersion(page), release);
+    assert.match(await page.locator('header').innerText(), /v1\.3\.1/);
+    assert.deepEqual(await legacyRecords(page), before);
+    assert.deepEqual(await savedRecords(page), [null, null]);
+    await context.setOffline(true);
+    await settings(page);
+    assert.match(await page.getByRole('dialog').innerText(), /Version 1\.3\.1/);
+    assert.equal(await page.getByRole('button', { name: 'Restore legacy recovery snapshot' }).isEnabled(), true);
+    await page.getByRole('button', { name: 'Migrate saved progress' }).click();
+    await page.locator('#modalRoot .modal').waitFor({ state: 'detached' });
+    const [raw, recovery] = await savedRecords(page);
+    assert.equal(JSON.parse(raw).storageVersion, 2);
+    assert.deepEqual(await legacyRecords(page), before);
+    assert.deepEqual(JSON.parse(recovery).snapshot.state, JSON.parse(before[0]));
+    await page.reload();
+    assert.equal(await shellVersion(page), release);
+    assert.deepEqual(await savedRecords(page), [raw, recovery]);
+  });
+});
+
+test('5B repeated actual rollback writes stay isolated and forward recovery keeps world progress', async () => {
+  await withPwa(async ({ page }) => {
+    async function activate(target) {
+      servedRelease = shellRelease = target;
+      await page.evaluate(async () => (await navigator.serviceWorker.ready).update());
+      const button = page.getByRole('button', { name: 'Update now' });
+      await button.waitFor();
+      await Promise.all([page.waitForEvent('load'), button.click()]);
+      assert.equal(await shellVersion(page), target);
+    }
+    async function toggle(panel, selector) {
+      await page.getByRole('button', { name: panel }).click();
+      await page.locator(selector).click();
+      await page.locator(selector + ':checked').waitFor();
+      await back(page);
+    }
+    servedRelease = shellRelease = deployedRelease;
+    await start(page);
+    await restoreFixture(page, 'v1.2.1');
+    await restoreFixture(page, 'v1.3.0');
+    const originals = await legacyRecords(page);
+    await activate(release);
+    await settings(page);
+    await page.getByRole('button', { name: 'Migrate saved progress' }).click();
+    await page.locator('#modalRoot .modal').waitFor({ state: 'detached' });
+    assert.deepEqual(await legacyRecords(page), originals);
+    await toggle(/Library/, '#t1');
+    await toggle(/God Gear/, '#g0');
+    await page.getByRole('button', { name: /My World/ }).click();
+    await page.locator('#worldPicker').selectOption({ label: 'Fixture Beta' });
+    await page.waitForFunction(() => document.querySelector('#worldPicker').value === 'fixture-world-beta');
+    await back(page);
+    await toggle(/Library/, '#t2');
+    await toggle(/God Gear/, '#g1');
+    const revised = await savedRecords(page);
+    const originalWorlds = JSON.parse(revised[0]).multiWorldDB.worlds;
+    assert.notDeepEqual(originalWorlds[0].progress.librarians, originalWorlds[1].progress.librarians);
+    assert.notDeepEqual(originalWorlds[0].progress.gearProgress, originalWorlds[1].progress.gearProgress);
+    await settings(page);
+    const download = page.waitForEvent('download');
+    await page.getByRole('button', { name: /Export all-world backup/ }).click();
+    const backup = readFileSync(await (await download).path());
+    assert.equal(JSON.parse(backup).exportVersion, 4);
+    await page.getByRole('button', { name: 'Close', exact: true }).click();
+
+    await activate(deployedRelease);
+    await settings(page);
+    const rejected = page.waitForEvent('dialog', { predicate: dialog => dialog.type() === 'alert' });
+    await page.locator('#importFile').setInputFiles({ name: 'synthetic-v4.json', mimeType: 'application/json', buffer: backup });
+    assert.match((await rejected).message(), /Backup version.*unsupported value/);
+    assert.deepEqual(await savedRecords(page), revised);
+    await page.getByRole('button', { name: 'Close', exact: true }).click();
+    for (const version of ['v1.2.1', 'v1.3.0', 'v1.2.1-historical-sanitized']) {
+      await restoreFixture(page, version);
+      assert.deepEqual(await savedRecords(page), revised);
+    }
+    await toggle(/Library/, '#t15');
+    await settings(page);
+    await page.getByRole('button', { name: 'Restore previous state' }).click();
+    await page.locator('#modalRoot .modal').waitFor({ state: 'detached' });
+    assert.deepEqual(await savedRecords(page), revised);
+    assert.notDeepEqual(await legacyRecords(page), originals);
+
+    await activate(release);
+    assert.deepEqual(await savedRecords(page), revised);
+    await activate(deployedRelease);
+    await activate(release);
+    assert.deepEqual(await savedRecords(page), revised);
+    await settings(page);
+    assert.equal(await page.getByRole('button', { name: 'Migrate saved progress' }).count(), 0);
+    await page.locator('#importFile').setInputFiles({ name: 'synthetic-v4.json', mimeType: 'application/json', buffer: backup });
+    await page.locator('#importFile').waitFor({ state: 'detached' });
+    await page.reload();
+    assert.deepEqual(JSON.parse((await savedRecords(page))[0]).multiWorldDB.worlds, originalWorlds);
+  });
 });
