@@ -1,5 +1,5 @@
 const APP_PATH = '/turtle-club-bedrock-test/';
-const RELEASE = '1.3.1-2';
+const RELEASE = '1.3.1-3';
 const CACHE_PREFIX = 'tc:bedrock-test:shell:';
 const CACHE = CACHE_PREFIX + RELEASE;
 const OWNED_CACHE = /^tc:bedrock-test:shell:\d+\.\d+\.\d+-\d+$/;

@@ -12,15 +12,19 @@ const cachePrefix = 'tc:bedrock-test:shell:';
 const stateKey = 'turtle-club:bedrock-test:state:v2';
 const recoveryKey = 'turtle-club:bedrock-test:recovery:v2';
 const legacyKeys = ['turtle-club:bedrock-test:state:v1', 'turtle-club:bedrock-test:recovery:v1'];
-const release = '1.3.1-2';
-const nextRelease = '1.3.1-3';
+const release = '1.3.1-3';
+const nextRelease = '1.3.1-4';
 const deployedRelease = '1.3.1-1';
 const deployedCommit = '44c8638bb56a9d52883ac5e53339900e03b4a6c2';
+const currentHostedRelease = '1.3.1-2';
+const currentHostedCommit = '4a63d3c8fcdea8f2d3a2e1380fcb0b51229395c5';
 const baseline = 'dda035a35e5ffdf6461983351c141a1cc6d1a652';
 const app = readFileSync(path.join(root, 'index.html'), 'utf8');
 const worker = readFileSync(path.join(root, 'sw.js'), 'utf8');
 const deployedApp = execFileSync('git', ['show', deployedCommit + ':index.html'], { cwd: root });
 const deployedWorker = execFileSync('git', ['show', deployedCommit + ':sw.js'], { cwd: root });
+const hostedApp = execFileSync('git', ['show', currentHostedCommit + ':index.html'], { cwd: root });
+const hostedWorker = execFileSync('git', ['show', currentHostedCommit + ':sw.js'], { cwd: root });
 const manifest = readFileSync(path.join(root, 'manifest.webmanifest'));
 const assets = new Map([
   ['manifest.webmanifest', ['application/manifest+json', manifest]],
@@ -42,11 +46,13 @@ function serve(request, response) {
   const url = new URL(request.url, origin);
   if (url.pathname === appPath || url.pathname === appPath + 'index.html') {
     response.writeHead(200, { 'Content-Type': 'text/html', 'Cache-Control': 'no-store' });
-    return response.end(shellRelease === deployedRelease ? deployedApp : app.replace(release, shellRelease));
+    return response.end(shellRelease === deployedRelease ? deployedApp :
+      shellRelease === currentHostedRelease ? hostedApp : app.replace(release, shellRelease));
   }
   if (url.pathname === appPath + 'sw.js') {
     response.writeHead(200, { 'Content-Type': 'text/javascript', 'Cache-Control': 'no-store' });
-    return response.end(servedRelease === deployedRelease ? deployedWorker : worker.replace(release, servedRelease));
+    return response.end(servedRelease === deployedRelease ? deployedWorker :
+      servedRelease === currentHostedRelease ? hostedWorker : worker.replace(release, servedRelease));
   }
   const name = url.pathname.startsWith(appPath) && url.pathname.slice(appPath.length);
   if (assets.has(name) && name !== missing) {
@@ -387,7 +393,7 @@ test('public shell assets do not contain the known fixture profiles or backup re
   assert.doesNotMatch(shell, /tests\/fixtures\/|v1\.2\.1-historical-sanitized\.json/);
 });
 
-test('actual deployed 1.3.1-1 updates to 1.3.1-2 with data and recovery retained', async () => {
+test('actual deployed 1.3.1-1 updates to 1.3.1-3 with data and recovery retained', async () => {
   await withPwa(async ({ page, context }) => {
     servedRelease = shellRelease = deployedRelease;
     await start(page);
@@ -495,5 +501,39 @@ test('5B repeated actual rollback writes stay isolated and forward recovery keep
     await page.locator('#importFile').waitFor({ state: 'detached' });
     await page.reload();
     assert.deepEqual(JSON.parse((await savedRecords(page))[0]).multiWorldDB.worlds, originalWorlds);
+  });
+});
+
+test('DEF-005 actual hosted update preserves existing unnamed progress offline', async () => {
+  await withPwa(async ({ page, context }) => {
+    servedRelease = shellRelease = currentHostedRelease;
+    await start(page);
+    await page.getByRole('button', { name: /Library/ }).click();
+    await page.locator('#t0').click();
+    await page.locator('#t0:checked').waitFor();
+    await back(page);
+    await page.getByRole('button', { name: /God Gear/ }).click();
+    await page.locator('#g0').click();
+    await page.locator('#g0:checked').waitFor();
+    const initial = await savedRecords(page);
+    const world = JSON.parse(initial[0]).multiWorldDB.worlds[0];
+    assert.equal(world.data.profile.worldName, '');
+    assert.deepEqual(world.progress, { librarians: ['Mending'], gearProgress: { 'Helmet|Protection IV': true } });
+    servedRelease = shellRelease = release;
+    await page.evaluate(async () => (await navigator.serviceWorker.ready).update());
+    await page.getByRole('button', { name: 'Update now' }).waitFor();
+    await Promise.all([page.waitForEvent('load'), page.getByRole('button', { name: 'Update now' }).click()]);
+    assert.equal(await shellVersion(page), release);
+    assert.deepEqual(await savedRecords(page), initial);
+    await context.setOffline(true);
+    await page.reload();
+    await page.getByRole('button', { name: /Library/ }).click();
+    assert.equal(await page.locator('#t0').isEnabled(), true);
+    assert.equal(await page.locator('#t0').isChecked(), true);
+    await back(page);
+    await page.getByRole('button', { name: /God Gear/ }).click();
+    assert.equal(await page.locator('#g0').isEnabled(), true);
+    assert.equal(await page.locator('#g0').isChecked(), true);
+    assert.deepEqual(await savedRecords(page), initial);
   });
 });

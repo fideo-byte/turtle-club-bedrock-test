@@ -4,7 +4,7 @@ const { createServer } = require('node:http');
 const path = require('node:path');
 const { after, before, test } = require('node:test');
 
-const { chromium } = require(process.env.PHASE1_PLAYWRIGHT || 'playwright');
+const { chromium, devices } = require(process.env.PHASE1_PLAYWRIGHT || 'playwright');
 const app = readFileSync(path.join(__dirname, '../index.html'));
 const fixture = version => JSON.parse(readFileSync(path.join(__dirname, 'fixtures', version + '.json')));
 let browser;
@@ -30,11 +30,12 @@ after(async () => {
   await new Promise(resolve => server.close(resolve));
 });
 
-async function withApp(run, init) {
+async function withApp(run, init, profile = {}) {
   // These regressions cover app code with service workers and external requests blocked.
   const context = await browser.newContext({
     serviceWorkers: 'block',
-    viewport: { width: 390, height: 844 }
+    viewport: { width: 390, height: 844 },
+    ...profile
   });
   await context.route('**/*', route => {
     return new URL(route.request().url()).origin === url ? route.continue() : route.abort();
@@ -405,7 +406,7 @@ test('storage read denial shows an unsaved recovery view', async () => {
   await withApp(async ({ page, dialogs }) => {
     assert.match(await page.locator('#storageStatus').innerText(), /could not be read.*empty view is unsaved/);
     await draftProfile(page, 'Synthetic unsaved edit');
-    const failure = page.waitForEvent('dialog');
+    const failure = page.waitForEvent('dialog', { predicate: dialog => dialog.type() === 'alert' });
     await page.getByRole('button', { name: 'Save Profile' }).click();
     assert.match((await failure).message(), /Browser storage is unavailable/);
     assert.equal(await page.locator('input[name="worldName"]').inputValue(), 'Synthetic unsaved edit');
@@ -583,7 +584,7 @@ test('missing primary state with a retained snapshot opens recovery instead of s
 test('browsers without Web Locks can read but cannot make an uncoordinated save', async () => {
   await withApp(async ({ page, dialogs }) => {
     await draftProfile(page, 'Synthetic draft without locks');
-    const failure = page.waitForEvent('dialog');
+    const failure = page.waitForEvent('dialog', { predicate: dialog => dialog.type() === 'alert' });
     await page.getByRole('button', { name: 'Save Profile' }).click();
     assert.match((await failure).message(), /Web Locks/);
     assert.equal(await page.locator('input[name="worldName"]').inputValue(), 'Synthetic draft without locks');
@@ -1021,5 +1022,164 @@ test('5B historical recovery remains independently available with explicit migra
     assert.equal(afterRestore[LEGACY_STATE_KEY], before[LEGACY_STATE_KEY]);
     assert.equal(afterRestore[LEGACY_RECOVERY_KEY], before[LEGACY_RECOVERY_KEY]);
     assert.deepEqual(JSON.parse(afterRestore[RECOVERY_KEY]).snapshot.state, migrated);
+  });
+});
+
+for (const [device, profile] of [['desktop', {}], ['Android emulation', devices['Pixel 7']]]) {
+  test('DEF-005 fresh ' + device + ' can browse both catalogs without creating progress records', async () => {
+    await withApp(async ({ page }) => {
+      assert.deepEqual(await state(page), {});
+      const observations = [];
+      for (const [panel, check, guidance] of [
+        [/Library/, '#t0', '#libraryWorld'],
+        [/God Gear/, '#g0', '#gearWorld']
+      ]) {
+        await page.getByRole('button', { name: panel }).click();
+        const checkbox = page.locator(check);
+        const disabled = await checkbox.isDisabled();
+        observations.push({ disabled, guidance: await page.locator(guidance).innerText() });
+        // Invoke the registered change handler even if the native input is disabled.
+        await checkbox.evaluate(input => {
+          input.checked = true;
+          input.dispatchEvent(new Event('change', { bubbles: true }));
+        });
+        await page.waitForFunction(() => !saving);
+        await page.getByRole('button', { name: /Back/ }).click();
+      }
+      await page.getByRole('button', { name: /God Gear/ }).click();
+      await page.locator('#items .item').nth(1).click();
+      assert.equal(await page.locator('#detail h2').innerText(), 'Chestplate');
+      assert.deepEqual(Object.keys(await state(page)), []);
+      assert.deepEqual(observations.map(item => item.disabled), [true, true]);
+      for (const { guidance } of observations) assert.match(guidance, /create a world|add a world/i);
+      await page.reload();
+      await page.getByRole('button', { name: /Library/ }).click();
+      assert.equal(await page.locator('#t0').isChecked(), false);
+      await page.getByRole('button', { name: /Back/ }).click();
+      await page.getByRole('button', { name: /God Gear/ }).click();
+      assert.equal(await page.locator('#g0').isChecked(), false);
+      assert.deepEqual(await state(page), {});
+    }, undefined, profile);
+  });
+}
+
+test('DEF-005 pending world stays locked after other saved edits; confirmed unnamed profile enables progress', async () => {
+  await withApp(async ({ page, dialogs, setConfirmation }) => {
+    assert.equal(await page.evaluate(() => commitWorldProgress(() => { throw Error('mutation ran'); })), false);
+    assert.match(dialogs.at(-1), /Create or select a usable world/);
+    assert.deepEqual(await state(page), {});
+    await page.getByRole('button', { name: /My World/ }).click();
+    await page.getByRole('button', { name: /＋ Project/ }).click();
+    await page.locator('#pf [name="name"]').fill('Synthetic pending project');
+    await page.getByRole('button', { name: 'Save Project' }).click();
+    await page.locator('#pf').waitFor({ state: 'detached' });
+    const pending = await persisted(page);
+    assert.equal(pending.multiWorldDB.worlds[0].setupPending, true);
+    await page.reload();
+    await page.getByRole('button', { name: /Library/ }).click();
+    assert.equal(await page.locator('#t0').isDisabled(), true);
+    await page.getByRole('button', { name: /Back/ }).click();
+    await page.getByRole('button', { name: /My World/ }).click();
+    await page.getByRole('button', { name: 'Edit World' }).click();
+    setConfirmation(false);
+    await page.getByRole('button', { name: 'Save Profile' }).click();
+    assert.equal(await page.locator('#profilef').isVisible(), true);
+    assert.deepEqual(await persisted(page), pending);
+    setConfirmation(true);
+    await page.getByRole('button', { name: 'Save Profile' }).click();
+    await page.locator('#profilef').waitFor({ state: 'detached' });
+    const confirmed = (await persisted(page)).multiWorldDB.worlds[0];
+    assert.equal(confirmed.id, pending.multiWorldDB.activeWorldId);
+    assert.equal(confirmed.data.profile.worldName, '');
+    assert.equal(Object.hasOwn(confirmed, 'setupPending'), false);
+    assert.equal(confirmed.data.projects[0].name, 'Synthetic pending project');
+    await page.getByRole('button', { name: /Back/ }).click();
+    await page.getByRole('button', { name: /Library/ }).click();
+    await page.locator('#t0').click();
+    await page.locator('#t0:checked').waitFor();
+    await page.getByRole('button', { name: /Back/ }).click();
+    await page.getByRole('button', { name: /God Gear/ }).click();
+    await page.locator('#g0').click();
+    await page.locator('#g0:checked').waitFor();
+    await page.reload();
+    assert.deepEqual(activeProgress(await persisted(page)),
+      { librarians: ['Mending'], gearProgress: { 'Helmet|Protection IV': true } });
+    const before = await state(page);
+    await page.getByRole('button', { name: /My World/ }).click();
+    await page.getByRole('button', { name: 'Archive World' }).click();
+    assert.match(dialogs.at(-1), /Create another active world/);
+    await page.getByRole('button', { name: 'Delete World' }).click();
+    assert.match(dialogs.at(-1), /Create another world/);
+    assert.deepEqual(await state(page), before);
+  });
+});
+
+test('DEF-005 existing unnamed world retains its identity, data and progress through export, import and undo', async () => {
+  await withApp(async ({ page, dialogs }) => {
+    const legacy = fixture('v1.3.0');
+    const unnamed = legacy.multiWorldDB.worlds[0];
+    unnamed.data.profile.worldName = '';
+    const expected = { ...unnamed, progress: { librarians: legacy.librarians, gearProgress: legacy.gearProgress } };
+    const backup = { app: legacy.app, exportVersion: 4, multiWorldDB: {
+      ...legacy.multiWorldDB, schemaVersion: 4,
+      worlds: [expected, { ...legacy.multiWorldDB.worlds[1], progress: emptyProgress }]
+    } };
+    await page.evaluate(([key, data]) => localStorage.setItem(key, JSON.stringify(data)), [STATE_KEY, {
+      storageVersion: 2, revision: 'synthetic-existing-unnamed', recoveryId: null, multiWorldDB: backup.multiWorldDB
+    }]);
+    await page.reload();
+    assert.deepEqual((await persisted(page)).multiWorldDB.worlds[0], expected);
+    await page.getByRole('button', { name: /Library/ }).click();
+    assert.equal(await page.locator('#t0').isEnabled(), true);
+    assert.equal(await page.locator('#t0').isChecked(), true);
+    await page.getByRole('button', { name: /Back/ }).click();
+    await page.getByRole('button', { name: /God Gear/ }).click();
+    assert.equal(await page.locator('#g0').isEnabled(), true);
+    await openSettings(page);
+    const download = page.waitForEvent('download');
+    await page.getByRole('button', { name: /Export all-world backup/ }).click();
+    const exported = readFileSync(await (await download).path(), 'utf8');
+    assert.deepEqual(JSON.parse(exported).multiWorldDB.worlds[0], expected);
+    await expectRestored(page, dialogs, fixture('v1.2.1'));
+    await restorePreviousState(page, dialogs);
+    assert.deepEqual((await persisted(page)).multiWorldDB.worlds[0], expected);
+    await expectRestored(page, dialogs, exported);
+    await page.reload();
+    assert.deepEqual((await persisted(page)).multiWorldDB.worlds[0], expected);
+  });
+});
+
+test('DEF-005 legacy migration rejects an unconfirmed destination and accepts a confirmed selection', async () => {
+  await withApp(async ({ page, dialogs, setConfirmation }) => {
+    const legacy = fixture('v1.3.0');
+    legacy.multiWorldDB.worlds[0].setupPending = true;
+    await expectRejected(page, dialogs, legacy, /choose a confirmed world/);
+    const original = deployedState();
+    original.multiWorldDB.worlds[0].setupPending = true;
+    await page.evaluate(([key, data]) => localStorage.setItem(key, JSON.stringify(data)), [LEGACY_STATE_KEY, original]);
+    await page.reload();
+    assert.match(await page.locator('#storageStatus').innerText(), /Legacy saved data could not be read/);
+    await openSettings(page);
+    assert.equal(await page.getByRole('button', { name: 'Migrate saved progress' }).count(), 0);
+    assert.equal(Object.hasOwn(await state(page), STATE_KEY), false);
+    assert.equal(Object.hasOwn(await state(page), RECOVERY_KEY), false);
+    assert.deepEqual(JSON.parse((await state(page))[LEGACY_STATE_KEY]), original);
+    // Select a confirmed destination in the legacy model, then explicitly approve migration.
+    original.multiWorldDB.activeWorldId = original.multiWorldDB.worlds[1].id;
+    await page.evaluate(([key, data]) => localStorage.setItem(key, JSON.stringify(data)), [LEGACY_STATE_KEY, original]);
+    await page.reload();
+    await openSettings(page);
+    setConfirmation(false);
+    await page.getByRole('button', { name: 'Migrate saved progress' }).click();
+    assert.match(dialogs.at(-1), /Assign it to Fixture Beta/);
+    assert.equal(Object.hasOwn(await state(page), STATE_KEY), false);
+    setConfirmation(true);
+    await page.getByRole('button', { name: 'Migrate saved progress' }).click();
+    await page.locator('#modalRoot .modal').waitFor({ state: 'detached' });
+    const saved = await persisted(page);
+    assert.deepEqual(activeProgress(saved), { librarians: original.librarians, gearProgress: original.gearProgress });
+    assert.deepEqual(saved.multiWorldDB.worlds[0].progress, emptyProgress);
+    assert.equal(saved.multiWorldDB.worlds[0].setupPending, true);
+    assert.deepEqual(JSON.parse((await state(page))[LEGACY_STATE_KEY]), original);
   });
 });
