@@ -8,3 +8,5 @@
 - 3f4477d4: Phase 5C confirmed world setup.
 - Transition Phase 3: documentation and CI; 76/76 verified at 23a6d59.
 - Transition Phase 4: procedure documentation only; no application release.
+- Transition Phase 4 verified: 76/76 at d09a473; non-deployment scope complete.
+- Transition Phase 5: backlog prioritization and release-readiness proposal; no application release.
