@@ -22,4 +22,7 @@ jobs:
           npm install --no-save --no-package-lock playwright@1.51.1
           npx playwright install --with-deps chromium
       - name: Run regression suite
-        run: node --test tests/*.test.cjs
+        run: |
+          export PHASE1_CHROMIUM="$(node -p "require('playwright').chromium.executablePath()")"
+          test -x "$PHASE1_CHROMIUM"
+          node --test tests/*.test.cjs
