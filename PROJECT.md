@@ -1,0 +1,2 @@
+# Turtle Club Bedrock Companion
+Mobile-first Android-oriented local-first Minecraft Bedrock PWA hosted on GitHub Pages. Four-card home: My World, Library, God Gear, World Tools; Settings in header. Test repository fideo-byte/turtle-club-bedrock-test; production fideo-byte/turtle-club-bedrock-companion. No account or synchronization currently. Goal: single-conversation development with GitHub as source of truth. Owner approves significant design and production releases and performs real-device acceptance. Existing README retains historical details.

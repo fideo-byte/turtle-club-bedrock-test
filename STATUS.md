@@ -1,0 +1,2 @@
+# Status — 2026-12-09
+Production baseline V1.2.1 recovery (efba19f); test main V1.3.1 Phase 5C (3f4477d); tagged baseline v1.3.0-tested. Transition audit and repository handover performed; isolated infrastructure branch authorized. Existing application code unchanged by infrastructure work. Regression tests exist but current passing status and Android acceptance are unverified. CI configuration and execution must be verified separately. No merge or deployment authorized. Original roadmap beyond 5C not recovered.
