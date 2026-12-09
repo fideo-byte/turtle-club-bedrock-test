@@ -1,6 +1,7 @@
-# Backlog (provisional priorities)
-Critical: validate branch write access and CI; run existing regression suite; design and validate production migration before release.
-High: persistent documentation; confirm Phase 5C Android acceptance; historical backup variants; Android hardware Back; installed PWA update behavior.
-Medium: validate external finder URL parameters.
-Deferred proposals, not approved features: player-specific progress, modularization, synchronization.
-No GitHub issue backlog found during handover. Recover original roadmap if available; do not infer next feature from phase numbering.
+# Backlog
+Completed: branch write access, persistent documentation, CI setup, baseline regression 76/76.
+Current: validate documentation-only development cycle and review release/rollback gates.
+Critical before production: design and validate production migration and obtain explicit approval.
+High: Phase 5C Android acceptance, historical backup variants, hardware Back, installed PWA updates.
+Medium: external finder URL parameters.
+Deferred proposals (not approved): player-specific progress, modularization, synchronization. Original roadmap beyond 5C not recovered.
