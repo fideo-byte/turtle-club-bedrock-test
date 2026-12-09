@@ -11,3 +11,6 @@ Candidate source: 3f4477d415232413c5ca526f19794c27e58b3539, shell 1.3.1-3. Pages
 Report PASS/FAIL/NOT TESTED per step, exact symptoms, screenshots if useful (redact seed/coordinates). Stop on data loss or wrong environment. No production changes.
 ## Source review finding
 Navigation uses historyStack and popstate but no pushState/replaceState. Potential Android system Back mismatch; reproduce before changing behavior. Existing automated navigation tests do not establish real-device system Back. No confirmed regression requiring code changes yet.
+
+## Owner result A
+Online launch, version, dashboard and in-app Back passed. System Back from My World exited; Library/Gear not tested. Candidate fix requires CI and separately authorized test deployment before Android retest.

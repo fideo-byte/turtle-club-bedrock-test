@@ -12,8 +12,8 @@ const cachePrefix = 'tc:bedrock-test:shell:';
 const stateKey = 'turtle-club:bedrock-test:state:v2';
 const recoveryKey = 'turtle-club:bedrock-test:recovery:v2';
 const legacyKeys = ['turtle-club:bedrock-test:state:v1', 'turtle-club:bedrock-test:recovery:v1'];
-const release = '1.3.1-3';
-const nextRelease = '1.3.1-4';
+const release = '1.3.1-4';
+const nextRelease = '1.3.1-5';
 const deployedRelease = '1.3.1-1';
 const deployedCommit = '44c8638bb56a9d52883ac5e53339900e03b4a6c2';
 const currentHostedRelease = '1.3.1-2';
@@ -393,7 +393,7 @@ test('public shell assets do not contain the known fixture profiles or backup re
   assert.doesNotMatch(shell, /tests\/fixtures\/|v1\.2\.1-historical-sanitized\.json/);
 });
 
-test('actual deployed 1.3.1-1 updates to 1.3.1-3 with data and recovery retained', async () => {
+test('actual deployed 1.3.1-1 updates to 1.3.1-4 with data and recovery retained', async () => {
   await withPwa(async ({ page, context }) => {
     servedRelease = shellRelease = deployedRelease;
     await start(page);

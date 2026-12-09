@@ -1183,3 +1183,37 @@ test('DEF-005 legacy migration rejects an unconfirmed destination and accepts a 
     assert.deepEqual(JSON.parse((await state(page))[LEGACY_STATE_KEY]), original);
   });
 });
+
+// Browser history traversal is a desktop Chromium proxy for Android system Back.
+test('system Back returns from each dashboard card and stays synchronized with in-app Back', async () => {
+  await withApp(async ({page}) => {
+    for(const name of ['My World','Library','God Gear','World Tools']){
+      await page.getByRole('button',{name:new RegExp(name)}).click();
+      await page.goBack();
+      await page.locator('#home.active').waitFor();
+    }
+    await page.getByRole('button',{name:/My World/}).click();
+    await page.getByRole('button',{name:/Back/}).click();
+    await page.locator('#home.active').waitFor();
+    await page.getByRole('button',{name:/Library/}).click();
+    await page.goBack();
+    await page.locator('#home.active').waitFor();
+  });
+});
+test('system Back from a card editor respects draft cancellation before leaving the card', async () => {
+  await withApp(async ({page,setConfirmation}) => {
+    await page.getByRole('button',{name:/My World/}).click();
+    await page.getByRole('button',{name:/World Profile/}).click();
+    await page.locator('input[name="worldName"]').fill('Unsaved draft');
+    setConfirmation(false);
+    await page.goBack();
+    await page.locator('dialog[open]').waitFor();
+    assert.equal(await page.locator('input[name="worldName"]').inputValue(),'Unsaved draft');
+    setConfirmation(true);
+    await page.goBack();
+    await page.locator('dialog').waitFor({state:'detached'});
+    await page.locator('#world.active').waitFor();
+    await page.goBack();
+    await page.locator('#home.active').waitFor();
+  });
+});
